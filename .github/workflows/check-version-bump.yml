@@ -1,4 +1,4 @@
-name: PR Checks
+name: PR Check for Version Bump
 
 on:
   pull_request:

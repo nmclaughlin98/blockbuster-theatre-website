@@ -1,4 +1,4 @@
-name: On PR Merge
+name: Draft Release on PR Merge 
 
 on:
   pull_request:
