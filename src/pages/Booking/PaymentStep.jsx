@@ -80,7 +80,7 @@ export function PaymentStep({
         email: customer.email,
         customerName: `${customer.firstName} ${customer.surname}`,
         tickets,
-        maxTickets: config.limits.maxTickets,
+        maxTickets: config.maxTickets || 10,
         ...(initialData.selection.type === 'offer'
           ? { offerId: initialData.selection.offerId }
           : {}),
