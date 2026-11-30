@@ -8,5 +8,5 @@ export { Login } from './Login/Login';
 export { NowShowing } from './NowShowing/NowShowing';
 export { Signup } from './Login/Signup';
 export { Timetable } from './Timetable/Timetable';
-export { useMovies } from './shared/useMovies';
+export { retrieveMovies } from '../utils/retrieve-movies';
 export { Account } from './Account/Account';

@@ -1,17 +1,17 @@
 import styles from './Timetable.module.css';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { movieId, movieSlug } from '../../components/movies';
-import { CenteredHeadingBlock, Layout, ShowtimeChip } from '../../components/shared';
+import { movieId, movieSlug } from '../../components/MoviePoster';
+import { CenteredHeadingBlock, Layout, ShowtimeChip } from '../../components';
 import {
     getMoviesForDates,
     getUpcomingScreeningDates,
     getWeekdayForDate,
     isShowtimeIdForDate,
-} from '../shared/bookingApi';
+} from '../../api/booking-api';
 import { createBookingHref } from '../shared/showtimeNavigation';
-import { useMovies } from '../shared/useMovies';
-import { openTimetablePdf } from './timetablePdf';
+import { retrieveMovies } from '../../utils/retrieve-movies';
+import { openTimetablePdf } from '../../utils/create-time-timetable-utils';
 import { TimetableSkeleton } from './TimetableSkeleton';
 import { useConfig } from '../../context/ConfigContext';
 
@@ -157,7 +157,7 @@ export function Timetable() {
     const days = screeningDates.slice(0, -1).map(getWeekdayForDate);
     const [day, setDay] = useState(days[0]);
     const screeningDate = screeningDates.find((date) => getWeekdayForDate(date) === day);
-    const { movies, loading, error } = useMovies(screeningDate);
+    const { movies, loading, error } = retrieveMovies(screeningDate);
     const [search, setSearch] = useState('');
     const [downloadMessage, setDownloadMessage] = useState('');
     const [downloadError, setDownloadError] = useState(false);

@@ -61,7 +61,7 @@ test('confirms the backend booking reference and total when confirmation email f
     assert.ok(markup.includes(expectedCode));
     assert.doesNotMatch(markup, /REF: 559924_2026-11-01_1215/);
     assert.match(markup, /D1, D2, F11/);
-    const { TicketQRCode } = await vite.ssrLoadModule('/src/components/shared/TicketQRCode/TicketQRCode.jsx');
+    const { TicketQRCode } = await vite.ssrLoadModule('/src/components/TicketQRCode/TicketQRCode.jsx');
     const customCode = renderToStaticMarkup(createElement(TicketQRCode, {
       bookingRef: 'BBT-736257', size: 96, className: 'custom-ticket-qr',
     }));
@@ -82,7 +82,7 @@ test('allows the ticket confirmation indicator to be hidden', async () => {
   });
 
   try {
-    const { TicketPass } = await vite.ssrLoadModule('/src/components/shared/TicketPass/TicketPass.jsx');
+    const { TicketPass } = await vite.ssrLoadModule('/src/components/TicketPass/TicketPass.jsx');
     const props = {
       movieTitle: 'Inception', date: '2026-11-01', time: '12:15', screen: '5',
       seats: ['D1'], bookingRef: 'BBT-883214', headerAction: createElement('button', null, 'Close'),

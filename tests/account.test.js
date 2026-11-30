@@ -25,9 +25,9 @@ const vite = await createServer({
 });
 const { Account } = await vite.ssrLoadModule('/src/pages/account/Account.jsx');
 const { ConfigProvider } = await vite.ssrLoadModule('/src/context/ConfigContext.jsx');
-const { TicketDownloadButton } = await vite.ssrLoadModule('/src/components/shared/TicketDownloadButton/TicketDownloadButton.jsx');
-const { Header } = await vite.ssrLoadModule('/src/components/shared/Header/Header.jsx');
-const { UserAvatar } = await vite.ssrLoadModule('/src/components/shared/UserAvatar/UserAvatar.jsx');
+const { TicketDownloadButton } = await vite.ssrLoadModule('/src/components/TicketDownloadButton/TicketDownloadButton.jsx');
+const { Header } = await vite.ssrLoadModule('/src/components/Header/Header.jsx');
+const { UserAvatar } = await vite.ssrLoadModule('/src/components/UserAvatar/UserAvatar.jsx');
 const { getAccountBookings } = await vite.ssrLoadModule('/src/pages/shared/bookingApi.js');
 const { getAccountBookingHistory } = await vite.ssrLoadModule('/src/pages/shared/bookingApi.js');
 const { COGNITO_AUTH_STATE_CHANGE_EVENT } = await vite.ssrLoadModule('/src/auth/cognitoAuth.js');

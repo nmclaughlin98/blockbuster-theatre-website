@@ -1,4 +1,4 @@
-import { SkeletonBlock } from '../../components/shared/SkeletonBlock/SkeletonBlock';
+import { SkeletonBlock } from '../../components/SkeletonBlock/SkeletonBlock';
 import styles from '../shared/PageSkeletons.module.css';
 
 const SHOWTIME_COUNTS = [1, 2, 2, 3, 1];

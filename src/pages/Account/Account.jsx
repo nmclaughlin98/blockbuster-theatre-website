@@ -6,10 +6,10 @@ import {
   cognitoAuth,
   getCognitoFullName,
 } from '../../auth/cognitoAuth';
-import { Button, Layout, TicketDownloadButton, TicketModal, UserAvatar } from '../../components/shared';
-import { EyeIcon } from '../../components/shared/Button/icons';
-import { getPosterUrl } from '../../utils/posterImages';
-import { getAccountBookings, getMovieDetail } from '../shared/bookingApi';
+import { Button, Layout, TicketDownloadButton, TicketModal, UserAvatar } from '../../components';
+import { EyeIcon } from '../../components/Button/icons';
+import { getPosterUrl } from '../../utils/post-image-utils';
+import { getAccountBookings, getMovieDetail } from '../../api/booking-api';
 import styles from './Account.module.css';
 
 function theatreCutoff(now) {
@@ -71,21 +71,19 @@ function Profile({ profile }) {
       <div className={styles.profileFields}>
         <div className={styles.field}>
           <span>Full name</span>
-          <strong>{profile.name || 'Not available'}</strong>
+          <p>{profile.name || 'Not available'}</p>
         </div>
         <div className={styles.field}>
           <span>Email address</span>
-          <strong>{profile.email || 'Not available'}</strong>
+          <p>{profile.email || 'Not available'}</p>
         </div>
-        {profile.phone && (
-          <div className={styles.field}>
-            <span>Phone number</span>
-            <strong>{profile.phone}</strong>
-          </div>
-        )}
+        <div className={styles.field}>
+          <span>Phone number</span>
+          <p>{profile.phone || 'Not available'}</p>
+        </div>
         <div className={styles.field}>
           <span>Member since</span>
-          <strong>{formatMemberSince(profile.memberSince)}</strong>
+          <p>{formatMemberSince(profile.memberSince)}</p>
         </div>
       </div>
     </section>

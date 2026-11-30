@@ -7,12 +7,12 @@ Successfully refactored button styles across the React codebase into a unified, 
 
 ### 1. Created New Button Component System
 **Component Files:**
-- `src/components/shared/Button/Button.jsx` — Main button component
-- `src/components/shared/Button/ButtonLink.jsx` — Link variant  
-- `src/components/shared/Button/Button.module.css` — Scoped styles
-- `src/components/shared/Button/icons.jsx` — Reusable SVG icons
-- `src/components/shared/Button/index.js` — Barrel export
-- `src/components/shared/Button/README.md` — Usage guide
+- `src/components/Button/Button.jsx` — Main button component
+- `src/components/Button/ButtonLink.jsx` — Link variant  
+- `src/components/Button/Button.module.css` — Scoped styles
+- `src/components/Button/icons.jsx` — Reusable SVG icons
+- `src/components/Button/index.js` — Barrel export
+- `src/components/Button/README.md` — Usage guide
 
 **Component API:**
 ```jsx
@@ -123,7 +123,7 @@ The Button component uses existing CSS variables from the design system:
 
 ### Created (6 files):
 ```
-src/components/shared/Button/
+src/components/Button/
   ├── Button.jsx               (45 lines) - Main component
   ├── Button.module.css        (80 lines) - Scoped styles
   ├── ButtonLink.jsx           (40 lines) - Link variant
@@ -243,7 +243,7 @@ Future enhancements to consider:
 
 ## Documentation
 
-- 📖 [Component README](src/components/shared/Button/README.md) — Usage examples, API reference
+- 📖 [Component README](src/components/Button/README.md) — Usage examples, API reference
 - 📋 [Refactoring Summary](BUTTON_REFACTORING_SUMMARY.md) — Implementation details, design tokens
 - 💾 [Git Commit](https://github.com/nmclaughlin98/blockbuster-theatre-website/commit/29bc47f) — Full changeset
 

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { asset, DirectionalButton, TicketPass } from '../../components/shared';
+import { asset, DirectionalButton, TicketPass } from '../../components';
 import {
   convertGuestAccount,
   getApiErrorMessage,
   sortSeatIds,
-} from '../shared/bookingApi';
+} from '../../api/booking-api';
 import { StepHeader } from './BookingStepComponents';
 
 const walletPassesEnabled = import.meta.env.VITE_ENABLE_WALLET_PASSES === 'true';

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { asset } from '../../components/shared';
-import { getBookedSeatDetails, sortSeatIds } from '../shared/bookingApi';
+import { asset } from '../../components';
+import { getBookedSeatDetails, sortSeatIds } from '../../api/booking-api';
 import { BookingLoader, StepActions, StepHeader } from './BookingStepComponents';
 
 const accessibleSeats = new Set(['A1', 'A5', 'A6', 'A10']);

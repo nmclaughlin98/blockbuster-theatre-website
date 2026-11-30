@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Layout } from '../../components/shared';
-import { Toast } from '../../components/shared/Toast/Toast';
-import { useToast } from '../../components/shared/Toast/useToast';
+import { Layout } from '../../components';
+import { Toast } from '../../components/Toast/Toast';
+import { useToast } from '../../components/Toast/useToast';
 import {
   COGNITO_AUTH_STATE_CHANGE_EVENT,
   cognitoAuth,

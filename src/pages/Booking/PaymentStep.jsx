@@ -5,8 +5,8 @@ import {
   createGuestBookingPayload,
   getBookedSeats,
   sortSeatIds,
-} from '../shared/bookingApi';
-import { DirectionalButton } from '../../components/shared';
+} from '../../api/booking-api';
+import { DirectionalButton } from '../../components';
 import { BookingLoader, StepHeader } from './BookingStepComponents';
 
 function formatScreeningDate(date, time) {

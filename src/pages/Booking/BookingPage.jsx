@@ -1,9 +1,9 @@
 import styles from './BookingPage.module.css';
 import { useEffect, useState } from 'react';
 import { cognitoAuth, getCognitoCustomer } from '../../auth/cognitoAuth';
-import { CenteredHeadingBlock, Layout } from '../../components/shared';
-import { Toast } from '../../components/shared/Toast/Toast';
-import { useToast } from '../../components/shared/Toast/useToast';
+import { CenteredHeadingBlock, Layout } from '../../components';
+import { Toast } from '../../components/Toast/Toast';
+import { useToast } from '../../components/Toast/useToast';
 import { BookingConfirmation } from './BookingConfirmation';
 import { GuestDetails } from './GuestDetails';
 import { PaymentStep } from './PaymentStep';

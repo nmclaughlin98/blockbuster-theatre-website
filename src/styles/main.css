@@ -98,7 +98,6 @@ body {
     flex: 1;
     flex-direction: column;
     min-height: 100vh;
-    min-height: 100svh;
     padding-top: var(--header-height);
 }
 

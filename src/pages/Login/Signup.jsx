@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cognitoAuth } from '../../auth/cognitoAuth';
-import { Layout } from '../../components/shared';
-import { Toast } from '../../components/shared/Toast/Toast';
-import { useToast } from '../../components/shared/Toast/useToast';
+import { Layout } from '../../components';
+import { Toast } from '../../components/Toast/Toast';
+import { useToast } from '../../components/Toast/useToast';
 import styles from './Signup.module.css';
 
 function getSignupErrorMessage(error) {

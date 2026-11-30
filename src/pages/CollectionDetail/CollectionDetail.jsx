@@ -1,8 +1,8 @@
 import styles from './CollectionDetail.module.css';
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { MovieGrid } from '../../components/movies';
-import { DirectionalButton, Layout, SectionHeader } from '../../components/shared';
+import { MovieGrid } from '../../components/MoviePoster';
+import { DirectionalButton, Layout, SectionHeader } from '../../components';
 import { CollectionArtwork } from '../Collections/CollectionArtwork';
 import { sortMoviesByReleaseDate } from '../Collections/collectionSort';
 import { useCollection } from '../Collections/useCollection';

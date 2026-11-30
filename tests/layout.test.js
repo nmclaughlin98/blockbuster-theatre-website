@@ -12,7 +12,7 @@ const vite = await createServer({
   appType: 'custom',
   logLevel: 'silent',
 });
-const { Layout } = await vite.ssrLoadModule('/src/components/shared/Layout/Layout.jsx');
+const { Layout } = await vite.ssrLoadModule('/src/components/Layout/Layout.jsx');
 after(() => vite.close());
 
 function renderLayout(pathname, current) {

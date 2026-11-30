@@ -1,7 +1,7 @@
 import styles from './About.module.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Layout, SectionHeader, asset } from '../../components/shared';
+import { Layout, SectionHeader, asset } from '../../components';
 
 const faqs = [
   {
