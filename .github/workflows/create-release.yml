@@ -11,6 +11,6 @@ permissions:
 jobs:
   draft-release:
     if: github.event.pull_request.merged == true
-    uses: nmclaughlin98/shared-gh-actions-workflows/.github/workflows/draft-release-on-merge.yml@main
+    uses: nmclaughlin98/shared-gh-actions-workflows/.github/workflows/create-release-on-merge.yml@main
     with:
       release-body: ${{ github.event.pull_request.body }}
