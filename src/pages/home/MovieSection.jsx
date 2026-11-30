@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MovieGrid } from '../../components/movies';
-import { ButtonLink, SectionHeader } from '../../components/shared';
-import { ChevronRightIcon } from '../../components/shared/Button/icons';
+import { MovieGrid } from '../../components/MoviePoster';
+import { ButtonLink, SectionHeader } from '../../components';
+import { ChevronRightIcon } from '../../components/Button/icons';
 
 export function MovieSection({
   title,

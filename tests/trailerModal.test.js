@@ -24,7 +24,7 @@ const vite = await createServer({
   appType: 'custom',
   logLevel: 'silent',
 });
-const { TrailerModal } = await vite.ssrLoadModule('/src/components/shared/TrailerModal/TrailerModal.jsx');
+const { TrailerModal } = await vite.ssrLoadModule('/src/components/TrailerModal/TrailerModal.jsx');
 after(() => vite.close());
 
 function TrailerModalHarness() {

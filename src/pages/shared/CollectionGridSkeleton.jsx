@@ -1,4 +1,4 @@
-import { SkeletonBlock } from '../../components/shared/SkeletonBlock/SkeletonBlock';
+import { SkeletonBlock } from '../../components/SkeletonBlock/SkeletonBlock';
 import styles from './PageSkeletons.module.css';
 
 export function CollectionGridSkeleton({ count = 7 }) {

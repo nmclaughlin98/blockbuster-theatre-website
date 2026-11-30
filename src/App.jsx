@@ -21,10 +21,10 @@ import {
   Timetable,
 } from './pages';
 import { COGNITO_AUTH_STATE_CHANGE_EVENT } from './auth/cognitoAuth';
-import { Toast } from './components/shared/Toast/Toast';
-import { useToast } from './components/shared/Toast/useToast';
+import { Toast } from './components/Toast/Toast';
+import { useToast } from './components/Toast/useToast';
 import { useConfig } from './context/ConfigContext';
-import { StatusScreen } from './components/shared/StatusScreen/StatusScreen';
+import { StatusScreen } from './components/StatusScreen/StatusScreen';
 
 function FeatureRoute({ enabled, children }) {
   if (!enabled) {

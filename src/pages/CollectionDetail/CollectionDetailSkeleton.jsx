@@ -1,4 +1,4 @@
-import { SkeletonBlock } from '../../components/shared/SkeletonBlock/SkeletonBlock';
+import { SkeletonBlock } from '../../components/SkeletonBlock/SkeletonBlock';
 import { MovieGridSkeleton } from '../shared/MovieGridSkeleton';
 import styles from '../shared/PageSkeletons.module.css';
 

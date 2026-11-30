@@ -6,10 +6,10 @@ import {
   cognitoAuth,
   getCognitoFullName,
 } from '../../auth/cognitoAuth';
-import { Button, Layout, TicketDownloadButton, TicketModal, UserAvatar } from '../../components/shared';
-import { EyeIcon } from '../../components/shared/Button/icons';
-import { getPosterUrl } from '../../utils/posterImages';
-import { getAccountBookings, getMovieDetail } from '../shared/bookingApi';
+import { Button, Layout, TicketDownloadButton, TicketModal, UserAvatar } from '../../components';
+import { EyeIcon } from '../../components/Button/icons';
+import { getPosterUrl } from '../../utils/post-image-utils';
+import { getAccountBookings, getMovieDetail } from '../../api/booking-api';
 import styles from './Account.module.css';
 
 function theatreCutoff(now) {

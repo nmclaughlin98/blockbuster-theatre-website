@@ -1,8 +1,8 @@
 import styles from './Home.module.css';
 import { useEffect } from 'react';
-import { Layout } from '../../components/shared';
-import { useMovies } from '../shared/useMovies';
-import { HeroCarousel } from '../../components/shared/HeroCarousel/HeroCarousel';
+import { Layout } from '../../components';
+import { retrieveMovies } from '../../utils/retrieve-movies';
+import { HeroCarousel } from '../../components/HeroCarousel/HeroCarousel';
 import { HomeSkeleton } from './HomeSkeleton';
 import { MovieSection } from './MovieSection';
 import { Offers } from './Offers';
@@ -15,7 +15,7 @@ export function Home() {
     document.title = 'Blockbuster Theatre';
   }, []);
 
-  const { movies, loading, error } = useMovies();
+  const { movies, loading, error } = retrieveMovies();
   useEffect(() => {
     if (!loading) return undefined;
 

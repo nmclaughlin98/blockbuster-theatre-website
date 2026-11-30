@@ -5,7 +5,7 @@ Successfully refactored button styles across the React codebase into a reusable,
 
 ## Components Created
 
-### 1. **Button** (`src/components/shared/Button/Button.jsx`)
+### 1. **Button** (`src/components/Button/Button.jsx`)
 - Unified button component with configurable variants and shapes
 - Supports optional leading and trailing icons
 - Semantic HTML structure (standard `<button>` element)
@@ -25,7 +25,7 @@ Successfully refactored button styles across the React codebase into a reusable,
 />
 ```
 
-### 2. **ButtonLink** (`src/components/shared/Button/ButtonLink.jsx`)
+### 2. **ButtonLink** (`src/components/Button/ButtonLink.jsx`)
 - Link variant of Button for `<a>` and React Router `<Link>` elements
 - Accepts `as` prop to change rendered component
 - Maintains Button styling and icon support
@@ -41,7 +41,7 @@ Successfully refactored button styles across the React codebase into a reusable,
 <ButtonLink as={Link} to="/booking">Book Now</ButtonLink>
 ```
 
-### 3. **Icon Components** (`src/components/shared/Button/icons.jsx`)
+### 3. **Icon Components** (`src/components/Button/icons.jsx`)
 Reusable SVG icons with semantic purposes:
 - **EyeIcon** — View/visibility (View Ticket)
 - **DownloadIcon** — Download action (Download Ticket)
@@ -170,7 +170,7 @@ All icons:
 
 ### Basic Buttons
 ```jsx
-import { Button } from '../../components/shared';
+import { Button } from '../../components';
 
 // Primary action
 <Button onClick={handleSubmit}>Book Now</Button>
@@ -187,8 +187,8 @@ import { Button } from '../../components/shared';
 
 ### With Icons
 ```jsx
-import { Button } from '../../components/shared';
-import { EyeIcon, DownloadIcon, ChevronRightIcon } from '../../components/shared/Button/icons';
+import { Button } from '../../components';
+import { EyeIcon, DownloadIcon, ChevronRightIcon } from '../../components/Button/icons';
 
 // Leading icon (semantic action)
 <Button leftIcon={<EyeIcon />}>View Details</Button>
@@ -200,7 +200,7 @@ import { EyeIcon, DownloadIcon, ChevronRightIcon } from '../../components/shared
 
 ### Links
 ```jsx
-import { ButtonLink } from '../../components/shared';
+import { ButtonLink } from '../../components';
 import { Link } from 'react-router-dom';
 
 // Anchor link

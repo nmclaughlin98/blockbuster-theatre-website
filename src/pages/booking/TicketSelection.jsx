@@ -10,12 +10,12 @@ import {
   selectionDisplayLabel,
   selectionKey,
   validateCheckout,
-} from '../shared/bookingApi';
-import { movieSlug } from '../../components/movies';
-import { DatePicker, DirectionalButton, ShowtimeChip } from '../../components/shared';
+} from '../../api/booking-api';
+import { movieSlug } from '../../components/MoviePoster';
+import { DatePicker, DirectionalButton, ShowtimeChip } from '../../components';
 import styles from './BookingPage.module.css';
 import { AvailabilityIndicator } from './AvailabilityIndicator';
-import { getFirstAvailableDate, getSingleAvailableShowtime } from './bookingDates';
+import { getFirstAvailableDate, getSingleAvailableShowtime } from '../../utils/booking-showtrime-utils';
 import { StepHeader } from './BookingStepComponents';
 import { TicketTypeCard } from './TicketTypeCard/TicketTypeCard';
 

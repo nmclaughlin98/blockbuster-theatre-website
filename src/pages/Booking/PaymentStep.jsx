@@ -5,8 +5,8 @@ import {
   createGuestBookingPayload,
   getBookedSeats,
   sortSeatIds,
-} from '../shared/bookingApi';
-import { DirectionalButton } from '../../components/shared';
+} from '../../api/booking-api';
+import { DirectionalButton } from '../../components';
 import { BookingLoader, StepHeader } from './BookingStepComponents';
 
 function formatScreeningDate(date, time) {
@@ -80,7 +80,7 @@ export function PaymentStep({
         email: customer.email,
         customerName: `${customer.firstName} ${customer.surname}`,
         tickets,
-        maxTickets: config.limits.maxTickets,
+        maxTickets: config.maxTickets || 10,
         ...(initialData.selection.type === 'offer'
           ? { offerId: initialData.selection.offerId }
           : {}),

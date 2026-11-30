@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useNetworkSpeed } from '../../utils/useNetworkSpeed';
-import { getFilmSelections } from '../shared/bookingApi';
-import { SectionHeader } from '../../components/shared';
-import { OfferCard } from '../../components/shared/OfferCard/OfferCard';
+import { useNetworkSpeed } from '../../utils/network-speed-utils';
+import { getFilmSelections } from '../../api/booking-api';
+import { SectionHeader } from '../../components';
+import { OfferCard } from '../../components/OfferCard/OfferCard';
 
 export function Offers({ movies = [] }) {
   const isSlowConnection = useNetworkSpeed();

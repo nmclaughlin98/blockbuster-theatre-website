@@ -1,13 +1,13 @@
 import styles from './NowShowing.module.css';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { MovieGrid } from '../../components/movies';
-import { DirectionalButton, Layout, SectionHeader } from '../../components/shared';
+import { MovieGrid } from '../../components/MoviePoster';
+import { DirectionalButton, Layout, SectionHeader } from '../../components';
 import { CollectionsView } from '../Collections/Collections';
 import { NowShowingSkeleton } from './NowShowingSkeleton';
 import { NowShowingSwitch } from './NowShowingSwitch';
 import { useCollections } from '../Collections/useCollections';
-import { useMovies } from '../shared/useMovies';
+import { retrieveMovies } from '../../utils/retrieve-movies';
 
 function getMovieGenres(movie) {
     return [...(Array.isArray(movie.genres) ? movie.genres : []), movie.genre]
@@ -72,7 +72,7 @@ export function NowShowing({ initialView }) {
         document.title = `Blockbuster Theatre - ${view === 'collections' ? 'Collections' : 'Now Showing'}`;
     }, [view]);
 
-    const { movies, loading, error } = useMovies();
+    const { movies, loading, error } = retrieveMovies();
     const collectionState = useCollections(true);
     const [search, setSearch] = useState('');
     const [sort, setSort] = useState('title-asc');

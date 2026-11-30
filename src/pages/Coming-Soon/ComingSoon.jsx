@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
-import { MovieGrid } from '../../components/movies';
-import { Layout, SectionHeader } from '../../components/shared';
-import { useMovies } from '../shared/useMovies';
+import { MovieGrid } from '../../components/MoviePoster';
+import { Layout, SectionHeader } from '../../components';
+import { retrieveMovies } from '../../utils/retrieve-movies';
 import { ComingSoonSkeleton } from './ComingSoonSkeleton';
 
 export function ComingSoon() {
-  const { movies, loading, error } = useMovies();
+  const { movies, loading, error } = retrieveMovies();
   useEffect(() => {
     document.title = 'Blockbuster Theatre - Coming Soon';
   }, []);

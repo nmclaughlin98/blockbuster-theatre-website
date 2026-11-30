@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { movieSlug } from '../../components/movies/movieId.js';
+import { movieSlug } from '../../utils/movie-id-utils.js';
 import {
   getMovieDetail,
   getMovies,
   getShowtimesForDate,
   getWeekdayForDate,
-} from '../shared/bookingApi.js';
+} from '../../api/booking-api.js';
 
 export async function resolveMovieId(identifier, signal) {
   if (/^\d+$/.test(identifier)) return identifier;

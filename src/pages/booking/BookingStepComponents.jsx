@@ -1,4 +1,4 @@
-import { DirectionalButton } from '../../components/shared';
+import { DirectionalButton } from '../../components';
 
 const steps = ['Tickets', 'Select Seats', 'Guest Info', 'Review', 'Confirmed'];
 
