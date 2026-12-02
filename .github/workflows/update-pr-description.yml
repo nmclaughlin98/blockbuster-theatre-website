@@ -4,12 +4,13 @@ on:
   pull_request_target:
     types: [opened, reopened, synchronize]
   workflow_run:
-    workflows: ['PR Checks'] # Must match the exact `name:` of your PR check workflow
+    workflows: ['PR Checks']
     types: [completed]
 
 permissions:
   actions: read
   contents: read
+  models: read
   pull-requests: write
 
 jobs:
