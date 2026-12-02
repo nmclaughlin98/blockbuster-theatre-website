@@ -6,7 +6,7 @@ import styles from './UserDropdown.module.css';
 
 const CLOSE_ANIMATION_DURATION_MS = 180;
 
-export function UserDropdown({ account, authClient }) {
+export function UserDropdown({ account, authClient, mobile = false }) {
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
     const [menuMounted, setMenuMounted] = useState(false);
@@ -91,17 +91,27 @@ export function UserDropdown({ account, authClient }) {
     }
 
     return (
-        <div className={styles.userMenu} ref={menuRef}>
+        <div className={`${styles.userMenu} ${mobile ? styles.mobile : ''}`} ref={menuRef}>
             <button
                 type="button"
-                className={styles.avatarTrigger}
+                className={`${styles.avatarTrigger} ${mobile ? styles.mobileTrigger : ''}`}
                 ref={triggerRef}
                 aria-label={`Open account menu for ${account.displayName || 'signed-in user'}`}
                 aria-haspopup="menu"
                 aria-expanded={menuOpen}
                 onClick={() => (menuOpen ? closeMenu() : openMenu())}
             >
-                <UserAvatar name={account.displayName} imageUrl={account.imageUrl} size="nav" />
+                <UserAvatar
+                    name={account.displayName}
+                    imageUrl={account.imageUrl}
+                    size="nav"
+                    className={mobile ? styles.mobileAvatar : ''}
+                />
+                {mobile && (
+                    <svg className={styles.chevron} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                        <path d="m5 7.5 5 5 5-5" />
+                    </svg>
+                )}
             </button>
             {menuMounted && (
                 <div

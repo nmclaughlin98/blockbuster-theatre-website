@@ -3,6 +3,7 @@
 }
 
 .avatarTrigger {
+    position: relative;
     display: grid;
     place-items: center;
     width: 2.5rem;
@@ -12,6 +13,39 @@
     border-radius: 50%;
     background: transparent;
     cursor: pointer;
+}
+
+.mobileTrigger {
+    width: 2.875rem;
+    height: 2.875rem;
+}
+
+.mobileAvatar {
+    width: 2.625rem;
+    height: 2.625rem;
+    font-size: 1rem;
+}
+
+.chevron {
+    position: absolute;
+    right: -0.05rem;
+    bottom: -0.05rem;
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 50%;
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.chevron path {
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .avatarTrigger:focus-visible {
@@ -34,6 +68,18 @@
     box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 18px var(--accent-red-hover-transparent);
     box-sizing: border-box;
     animation: slideOpen 180ms ease-out both;
+}
+
+.mobile .dropdown {
+    top: calc(100% + 0.5rem);
+    right: auto;
+    left: 0;
+    width: min(22rem, calc(100vw - 2 * var(--page-gutter)));
+    max-width: calc(100vw - 2 * var(--page-gutter));
+    max-height: calc(100vh - var(--header-height) - 1rem);
+    max-height: calc(100dvh - var(--header-height) - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .closing {

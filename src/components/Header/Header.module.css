@@ -211,6 +211,10 @@ header {
     display: none;
 }
 
+.mobile-account {
+    display: none;
+}
+
 .hamburger {
     display: none;
     flex-direction: column;
@@ -371,6 +375,33 @@ header {
         display: none;
     }
 
+    .mobile-account {
+        position: absolute;
+        top: 50%;
+        left: var(--page-gutter);
+        z-index: 1001;
+        display: block;
+        transform: translateY(-50%);
+    }
+
+    .header-box {
+        position: absolute;
+        left: 50%;
+        max-width: calc(100% - 8rem);
+        gap: 0.4rem;
+        transform: translateX(-50%);
+    }
+
+    .logo {
+        height: clamp(2.2rem, 9vw, 2.75rem);
+        max-width: 2.8rem;
+    }
+
+    .header-text {
+        font-size: clamp(0.75rem, 3.8vw, 1rem);
+        letter-spacing: 0.08em;
+    }
+
     .primary-nav .nav-mobile-auth {
         display: grid;
         justify-items: center;
@@ -412,39 +443,9 @@ header {
         height: clamp(1.3rem, 2.4vw, 1.5rem);
     }
 
-    .nav-mobile-profile {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        max-width: 100%;
-        color: var(--text-primary);
-        text-decoration: none;
-        -webkit-tap-highlight-color: transparent;
-    }
-
-    .nav-mobile-profile-text {
-        display: grid;
-        gap: 0.25rem;
-        min-width: 0;
-        text-align: left;
-    }
-
-    .nav-mobile-profile-text strong {
-        overflow: hidden;
-        font-family: var(--font-heading);
-        font-size: 1.2rem;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .nav-mobile-profile-text>span {
-        color: var(--text-secondary);
-        font-size: 0.95rem;
-    }
-
     .hamburger {
         display: flex;
+        margin-left: auto;
     }
 }
 
@@ -606,6 +607,16 @@ header {
 
     .hamburger {
         display: none;
+    }
+
+    .mobile-account {
+        display: none;
+    }
+
+    .header-box {
+        position: static;
+        max-width: none;
+        transform: none;
     }
 
     .ham-overlay,
