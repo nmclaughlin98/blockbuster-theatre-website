@@ -64,7 +64,7 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    background: var(--bg-main);
+    background: var(--bg-main-content);
 }
 
 .inner {
@@ -84,7 +84,7 @@
     right: 0;
     bottom: 0;
     height: 12px;
-    background: var(--bg-main);
+    background: var(--bg-main-content);
     z-index: 25;
     pointer-events: none;
 }
@@ -92,7 +92,6 @@
 .item {
     position: absolute;
     inset: 0;
-
     visibility: hidden;
     z-index: 1;
     transform: translateX(100%);
@@ -171,8 +170,8 @@
             rgba(12, 13, 18, 0.2) 0%,
             rgba(12, 13, 18, 0.5) 50%,
             rgba(12, 13, 18, 0.96) 89%,
-            var(--bg-main) 98%,
-            var(--bg-main) 100%);
+            var(--bg-main-content) 98%,
+            var(--bg-main-content) 100%);
     pointer-events: none;
 }
 
@@ -240,7 +239,6 @@
     touch-action: manipulation;
 }
 
-/* Replace the .indicators li rules in HeroCarousel.module.css with these */
 .indicators li {
     position: relative;
     overflow: hidden;
@@ -304,11 +302,20 @@
     touch-action: manipulation;
 }
 
-.control:hover {
+@media (hover: hover) and (pointer: fine) {
+    .control:hover {
+        background: var(--accent-red-transparent);
+        box-shadow: 0 0 20px var(--accent-glow);
+        color: #fff;
+        transform: translateY(-50%) scale(1.2);
+    }
+}
+
+.control:hover:active {
     background: var(--accent-red-transparent);
     box-shadow: 0 0 20px var(--accent-glow);
     color: #fff;
-    transform: translateY(-50%) scale(1.2);
+    transition-duration: 0.2s;
 }
 
 .controlLeft {
@@ -356,8 +363,8 @@
     }
 
     .caption {
-        left: var(--page-gutter);
-        right: var(--page-gutter);
+        left: var(--page-gutter-left);
+        right: var(--page-gutter-right);
         bottom: clamp(2.5rem, 8vw, 3.5rem);
         max-width: none;
     }
@@ -372,7 +379,6 @@
     .item {
         height: clamp(21rem, 58svh, 32rem);
     }
-
 }
 
 @media (max-width: 650px) {
@@ -427,17 +433,12 @@
 
     .actions :global(.button) {
         padding: 8px 12px;
-        font-size: 1px;
+        font-size: 0.8rem;
     }
 
     .indicators {
         bottom: 0;
         padding: 12px 14px 10px;
-    }
-
-    .control {
-        width: 35px;
-        height: 35px;
     }
 }
 
@@ -447,7 +448,6 @@
     .item {
         height: clamp(14rem, 100svh, 19rem);
     }
-
 
     .caption h2 {
         font-size: clamp(2rem, 5vw, 2.6rem);
@@ -459,7 +459,6 @@
         line-height: 1.3;
         margin-bottom: 24px;
     }
-
 }
 
 @media (orientation: landscape) and (max-width: 570px) {
@@ -487,11 +486,6 @@
         padding: 12px 14px 10px;
     }
 
-    .control {
-        width: 35px;
-        height: 35px;
-    }
-
     .caption h2 {
         font-size: clamp(1.6rem, 4vw, 2.4rem);
         margin-bottom: 8px;
@@ -503,24 +497,49 @@
     }
 }
 
-@media (orientation: landscape) and (max-height: 500px) and (min-width: 769px) {
-    .caption {
-        bottom: 28px;
-        left: 80px;
-        right: 60px;
-    }
-}
-
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 481px) {
     .caption h2 {
         margin-bottom: 20px;
     }
 }
 
+/* Mobile-only (touch devices): smaller arrows & inset caption so arrows never cover text */
+@media (hover: none) and (pointer: coarse) {
+    .control {
+        width: 40px;
+        height: 40px;
+    }
+
+    .control:hover {
+        transform: translateY(-50%) scale(1.08);
+    }
+
+    .controlLeft {
+        left: calc(0.1rem + env(safe-area-inset-left, 0px));
+    }
+
+    .controlRight {
+        right: calc(0.1rem + env(safe-area-inset-right, 0px));
+    }
+}
+
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+    .caption {
+        bottom: 28px;
+        left: calc(0.65rem + env(safe-area-inset-left, 0px) + 44px);
+        right: calc(0.65rem + env(safe-area-inset-right, 0px) + 44px);
+        max-width: none;
+    }
+
+    .caption h2 {
+        margin-bottom: 10px;
+    }
+}
+
 :global(.home-skeleton-hero) {
     position: relative;
     height: clamp(21rem, 58svh, 38rem);
-    background: linear-gradient(180deg, #292a30 0%, #17181d 66%, var(--bg-main) 100%);
+    background: linear-gradient(180deg, #292a30 0%, #17181d 66%, var(--bg-main-content) 100%);
 }
 
 :global(.home-skeleton-hero-caption) {

@@ -48,11 +48,6 @@
     border-radius: var(--radius-full);
 }
 
-.root :global(.offers) {
-    background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-surface) 100%);
-    border-bottom: 1px solid var(--border-subtle);
-}
-
 .root :global(.offers-grid),
 .root :global(.offers) :global(.col-container) {
     display: grid;

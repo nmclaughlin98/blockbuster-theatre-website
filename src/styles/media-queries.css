@@ -108,6 +108,12 @@
 
 }
 
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+    :root {
+        --page-gutter-base: clamp(1rem, 2.5vw, 1.5rem);
+    }
+}
+
 @media only screen and (min-width: 900px) and (max-width: 980px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 3) {
 
     .movie-body-layout {

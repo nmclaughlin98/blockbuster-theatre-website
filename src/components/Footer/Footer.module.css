@@ -1,6 +1,5 @@
 .footer {
-    background: var(--glass-bg);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: var(--bg-body);
     border-top: 1px solid var(--border-subtle);
     margin-top: auto;
     padding: 15px clamp(16px, 5vw, 60px);

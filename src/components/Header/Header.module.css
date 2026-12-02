@@ -12,10 +12,10 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-inline: var(--page-gutter);
+    padding-left: var(--page-gutter-left);
+    padding-right: var(--page-gutter-right);
     z-index: 1000;
     transition: background-color var(--transition-smooth), box-shadow var(--transition-smooth);
-    height: var(--header-height);
 }
 
 .header-box {
@@ -53,12 +53,12 @@ header {
 
 .header-box:active .logo {
     transform: scale(1.1) rotate(-6deg);
-    transition-duration: 0.1s;
+    transition-duration: 0.2s;
 }
 
 .header-box:active .header-text::after {
     opacity: 1;
-    transition-duration: 0.1s;
+    transition-duration: 0.2s;
 }
 
 .header-text {
@@ -283,10 +283,7 @@ header {
 }
 
 /* ==========================================================================
-   Responsive Header & Navigation Rules (Extracted from media-queries.css)
-   Note: Classes toggled as plain strings in Header.jsx (.open, .line,
-   .transition, .ham-overlay, .show) and html.nav-menu-open are wrapped in
-   :global() so CSS Modules doesn't hash them.
+   Responsive Header & Navigation Rules
    ========================================================================== */
 
 @media (max-width: 1400px) {
@@ -378,7 +375,7 @@ header {
     .mobile-account {
         position: absolute;
         top: 50%;
-        left: var(--page-gutter);
+        left: var(--page-gutter-left);
         z-index: 1001;
         display: block;
         transform: translateY(-50%);
@@ -534,7 +531,6 @@ header {
         transform: translateY(-7px) rotate(-45deg);
     }
 
-
     .primary-nav .menu>li>a {
         padding: 7px 12px;
         font-size: 0.75rem;
@@ -546,7 +542,7 @@ header {
     }
 }
 
-@media only screen and (min-width: 900px) and (max-width: 980px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 3) {
+@media only screen and (min-width: 840px) and (max-width: 980px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 3) {
     :global(html.nav-menu-open) {
         overflow-y: auto;
     }
@@ -626,7 +622,6 @@ header {
 }
 
 @media print {
-
     #root {
         padding-top: 0;
     }
@@ -637,5 +632,4 @@ header {
     .back-to-top {
         display: none !important;
     }
-
 }

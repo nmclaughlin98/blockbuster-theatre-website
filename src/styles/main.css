@@ -2,7 +2,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap');
 
 :root {
-    --bg-main: #08090d;
+    --bg-body: #0c0d12;
+    --bg-main-content: #090a0e;
     --bg-surface: #13151f;
     --bg-surface-elevated: #1a1d2e;
     --bg-card: rgba(22, 25, 38, 0.85);
@@ -43,7 +44,10 @@
     --radius-full: 9999px;
 
     --header-height: 4.6rem;
-    --page-gutter: clamp(1rem, 4vw, 2.5rem);
+    --page-gutter-base: clamp(1rem, 4vw, 2.5rem);
+    --page-gutter-left: calc(var(--page-gutter-base) + env(safe-area-inset-left, 0px));
+    --page-gutter-right: calc(var(--page-gutter-base) + env(safe-area-inset-right, 0px));
+    --page-gutter: max(var(--page-gutter-left), var(--page-gutter-right));
     --section-space: clamp(2.25rem, 5vw, 4.375rem);
     --content-width: 75rem;
     --content-width-wide: 90rem;
@@ -81,7 +85,7 @@ html {
 }
 
 body {
-    background-color: var(--bg-main);
+    background-color: var(--bg-body);
     color: var(--text-primary);
     font-family: var(--font-body);
     font-size: clamp(1rem, calc(0.98rem + 0.1vw), 1.0625rem);
@@ -276,10 +280,11 @@ h3 {
 
 main {
     flex: 1;
+    background-color: var(--bg-main-content);
 }
 
 section {
-    padding: 2.2rem var(--page-gutter);
+    padding: 2.2rem var(--page-gutter-right) 2.2rem var(--page-gutter-left);
     position: relative;
 }
 
@@ -550,7 +555,6 @@ html.seat-selection-dragging {
     overscroll-behavior-y: none;
 }
 
-
 .form-button.previous {
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--border-subtle);
@@ -585,7 +589,7 @@ html.seat-selection-dragging {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: var(--layout-gap);
-    padding: var(--section-space) var(--page-gutter);
+    padding: var(--section-space) var(--page-gutter-right) var(--section-space) var(--page-gutter-left);
 }
 
 .synopsis-box h2 {
@@ -797,8 +801,84 @@ html:not(.home-route) #root>.home-skeleton-page {
     animation: home-skeleton-shimmer 1.5s ease-in-out infinite;
 }
 
+.home-skeleton-hero {
+    position: relative;
+    height: clamp(21rem, 58svh, 38rem);
+    background: linear-gradient(180deg, #292a30 0%, #17181d 66%, var(--bg-main-content) 100%);
+}
+
+.home-skeleton-hero-caption {
+    position: absolute;
+    right: clamp(20px, 6vw, 80px);
+    bottom: 50px;
+    left: clamp(20px, 6vw, 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.home-skeleton-title {
+    width: min(42vw, 26rem);
+    height: clamp(2rem, 5vw, 3.75rem);
+}
+
+.home-skeleton-tagline {
+    width: min(26vw, 13rem);
+    height: 0.9rem;
+}
+
+.home-skeleton-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.home-skeleton-action {
+    width: 7rem;
+    height: 2.5rem;
+}
+
+.home-skeleton-action-secondary {
+    width: 7.5rem;
+}
+
+.home-skeleton-action-short {
+    width: 4.5rem;
+}
+
+.home-skeleton-carousel-control {
+    position: absolute;
+    top: 50%;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+}
+
+.home-skeleton-carousel-control-left {
+    left: 0.75rem;
+}
+
+.home-skeleton-carousel-control-right {
+    right: 0.75rem;
+}
+
+.home-skeleton-indicators {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    display: flex;
+    gap: 0.5rem;
+    transform: translateX(-50%);
+}
+
+.home-skeleton-indicators .home-skeleton {
+    width: 1.5rem;
+    height: 0.25rem;
+}
+
 .home-skeleton-section {
-    padding: var(--section-space) var(--page-gutter);
+    padding: var(--section-space) var(--page-gutter-right) var(--section-space) var(--page-gutter-left);
 }
 
 .home-skeleton-section-header {

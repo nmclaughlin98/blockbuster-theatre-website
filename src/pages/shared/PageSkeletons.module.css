@@ -184,7 +184,7 @@
 }
 
 .collectionHero .collectionHeroArtwork {
-    background: linear-gradient(180deg, #292a30 0%, #17181d 66%, var(--bg-main) 100%);
+    background: linear-gradient(180deg, #292a30 0%, #17181d 66%, var(--bg-main-content) 100%);
 }
 
 .collectionHero .collectionHeroArtwork::after {
@@ -233,7 +233,7 @@
     position: absolute;
     inset: 0;
     border-radius: 0;
-    background: linear-gradient(180deg, #292a30 0%, #17181d 66%, var(--bg-main) 100%);
+    background: linear-gradient(180deg, #292a30 0%, #17181d 66%, var(--bg-main-content) 100%);
 }
 
 .detailHeroArtwork::after {
