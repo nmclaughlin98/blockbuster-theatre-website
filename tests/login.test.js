@@ -103,16 +103,23 @@ test('account dropdown highlight appears only while the menu is open', async () 
   const trigger = container.querySelector('[aria-label^="Open account menu"]');
 
   assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+  assert.equal([...trigger.classList].some((className) => className.includes('open')), false);
   assert.equal([...trigger.classList].some((className) => className.includes('active')), false);
 
   await act(async () => {
     trigger.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   });
   assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+  assert.equal([...trigger.classList].some((className) => className.includes('open')), true);
   assert.equal([...trigger.classList].some((className) => className.includes('active')), false);
   const currentLink = container.querySelector('[role="menuitem"][aria-current="page"]');
   assert.equal(currentLink.getAttribute('href'), '/signup');
   assert.ok(currentLink.className.includes('currentPage'));
+
+  await act(async () => {
+    trigger.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  });
+  assert.equal([...trigger.classList].some((className) => className.includes('open')), false);
 
   await act(async () => root.unmount());
   container.remove();
