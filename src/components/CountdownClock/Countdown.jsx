@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import './Countdown.module.css';
+import styles from './Countdown.module.css';
 
 const labels = ['Days', 'Hours', 'Mins', 'Secs'];
 
 export function Countdown({ movie, className = '' }) {
     const target = movie.countdownTarget || movie.releaseDate;
     const [diff, setDiff] = useState(NaN);
-    const countdownClassName = ['countdown-timer', className].filter(Boolean).join(' ');
+    const countdownClassName = [styles['countdown-timer'], className].filter(Boolean).join(' ');
 
     useEffect(() => {
         if (!target) return undefined;
@@ -16,8 +16,12 @@ export function Countdown({ movie, className = '' }) {
         return () => clearInterval(timer);
     }, [target]);
 
-    if (Number.isNaN(diff)) return <div className={`${countdownClassName} is-unavailable`}>Release date coming soon</div>;
-    if (diff <= 0) return <div className={`${countdownClassName} is-live`}>Now showing</div>;
+    if (Number.isNaN(diff)) {
+        return <div className={`${countdownClassName} ${styles['is-unavailable']}`}>Release date coming soon</div>;
+    }
+    if (diff <= 0) {
+        return <div className={`${countdownClassName} ${styles['is-live']}`}>Now showing</div>;
+    }
 
     const values = [
         Math.floor(diff / 86400000),
@@ -28,12 +32,12 @@ export function Countdown({ movie, className = '' }) {
 
     return (
         <div className={countdownClassName}>
-            { values.map((value, index) => (
-                <span className="countdown-unit" key={ labels[index] }>
-          <span className="countdown-value">{ String(value).padStart(index ? 2 : 1, '0') }</span>
-          <span className="countdown-label">{ labels[index] }</span>
-        </span>
-            )) }
+            {values.map((value, index) => (
+                <span className={styles['countdown-unit']} key={labels[index]}>
+                    <span className={styles['countdown-value']}>{String(value).padStart(index ? 2 : 1, '0')}</span>
+                    <span className={styles['countdown-label']}>{labels[index]}</span>
+                </span>
+            ))}
         </div>
     );
 }
