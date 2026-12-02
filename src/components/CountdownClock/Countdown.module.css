@@ -1,0 +1,92 @@
+:global(.countdown-timer) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+    margin-bottom: 10px;
+}
+
+:global(.countdown-unit) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 7px 3px 6px;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(160deg, rgba(251, 191, 36, 0.26), rgba(255, 51, 75, 0.12));
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+:global(.countdown-value) {
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1.1px;
+    line-height: 1;
+    text-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+}
+
+:global(.countdown-label) {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+:global(.countdown-timer.is-live),
+:global(.countdown-timer.is-unavailable) {
+    display: block;
+    padding: 8px 10px;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: var(--radius-sm);
+    background: rgba(251, 191, 36, 0.12);
+    color: var(--accent-gold);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+@media (max-width: 965px) {
+    :global(.countdown-timer) {
+        font-size: 1rem;
+    }
+
+    :global(.countdown-unit) {
+        padding: 6px 2px 5px;
+    }
+
+    :global(.countdown-label) {
+        font-size: 0.48rem;
+    }
+}
+
+@media (max-width: 650px) {
+    :global(.countdown-timer) {
+        gap: 3px;
+    }
+
+    :global(.countdown-value) {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    :global(.countdown-label) {
+        letter-spacing: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    :global(.countdown-label) {
+        font-size: 0.45rem;
+    }
+}

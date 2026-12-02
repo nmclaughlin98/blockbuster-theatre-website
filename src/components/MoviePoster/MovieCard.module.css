@@ -17,13 +17,31 @@
     flex-direction: column;
 }
 
-.posterCardContainer:hover .posterColumn,
+@media (hover: hover) and (pointer: fine) {
+
+    .posterCardContainer:hover .posterColumn,
+    .posterCardContainer:focus-within .posterColumn {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
+        border-color: var(--border-accent);
+        border-width: 1px;
+        color: inherit;
+        transform: scale(1.05);
+        filter: brightness(0.9);
+    }
+}
+
+.posterCardContainer:active .posterColumn,
 .posterCardContainer:focus-within .posterColumn {
     transform: translateY(-8px);
     box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
     border-color: var(--border-accent);
     border-width: 1px;
     color: inherit;
+    transform: scale(1.05);
+    filter: brightness(0.9);
+    transition-duration: 0.2s;
+
 }
 
 .poster {
@@ -32,12 +50,6 @@
     object-fit: cover;
     transition: transform var(--transition-smooth), filter var(--transition-smooth);
     touch-action: manipulation;
-}
-
-.posterCardContainer:hover .poster,
-.posterCardContainer:focus-within .poster {
-    transform: scale(1.05);
-    filter: brightness(0.9);
 }
 
 .overlay {
@@ -83,19 +95,34 @@
     z-index: 1;
 }
 
-.posterCardContainer:hover .overlay::before,
-.posterCardContainer:focus-within .overlay::before {
-    opacity: 0;
+@media (hover: hover) and (pointer: fine) {
+
+    .posterCardContainer:hover .overlay::before,
+    .posterCardContainer:focus-within .overlay::before {
+        opacity: 0;
+    }
+
+    .posterCardContainer:hover .overlay::after,
+    .posterCardContainer:focus-within .overlay::after {
+        opacity: 1;
+    }
 }
 
-.posterCardContainer:hover .overlay::after,
+.posterCardContainer:active .overlay::before,
+.posterCardContainer:focus-within .overlay::before {
+    opacity: 0;
+    transition-duration: 0.2s;
+}
+
+.posterCardContainer:active .overlay::after,
 .posterCardContainer:focus-within .overlay::after {
     opacity: 1;
+    transition-duration: 0.2s;
 }
 
 .overlayText {
     font-family: var(--font-heading);
-    font-size: clamp(0.95rem, 10cqi, 1.55rem);
+    font-size: clamp(1.4rem, 10cqi, 2rem);
     font-weight: 700;
     color: #fff;
     line-height: 1.2;
@@ -108,7 +135,7 @@
 }
 
 .runtime {
-    font-size: clamp(0.72rem, 6cqi, 0.9rem);
+    font-size: clamp(0.8rem, 6cqi, 1.3rem);
     font-weight: 550;
     color: var(--text-secondary);
     display: flex;
@@ -121,19 +148,6 @@
     font-family: 'Material Symbols Outlined';
     content: 'clock_loader_20';
     font-size: clamp(0.85rem, 6.5cqi, 1rem);
-}
-
-.rating {
-    height: 50px;
-    width: auto;
-    object-fit: contain;
-    margin-bottom: 8px;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    shape-rendering: geometricPrecision;
 }
 
 .comingSoonReleaseDate {
@@ -154,11 +168,5 @@
     .posterCardContainer {
         max-width: none;
         justify-self: stretch;
-    }
-}
-
-@media (max-width: 530px) {
-    .rating {
-        height: 35px;
     }
 }

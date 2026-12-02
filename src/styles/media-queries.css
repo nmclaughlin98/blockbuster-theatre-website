@@ -1,130 +1,27 @@
 /* Responsive rules for site-wide and reused components. */
-@media (min-width: 1920px) {
-
-    .poster-section,
-    .grid,
-    .home-skeleton-movies {
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-    }
-
-}
-
 @media (max-width: 965px) {
-
-    .countdown-timer {
-        font-size: 1.0rem;
-    }
-
-    .countdown-unit {
-        padding: 6px 2px 5px;
-    }
-
-    .countdown-label {
-        font-size: 0.48rem;
-    }
-
     .form-group {
         font-size: 1.25rem;
         width: 100%;
     }
-
-}
-
-@media (max-width: 530px) {
-
-    .poster-section>h1 {
-        line-height: 1.0;
-        font-size: clamp(1.2rem, 6.7vw, 2rem);
-    }
-
-}
-
-.movie-body-layout>* {
-    min-width: 0;
-}
-
-.movie-body-layout {
-    width: 100%;
-}
-
-.back-to-top {
-    right: clamp(0.75rem, 3vw, 1.75rem);
-    bottom: clamp(0.75rem, 3vw, 1.75rem);
-    width: clamp(2.625rem, 5vw, 3rem);
-    height: clamp(2.625rem, 5vw, 3rem);
-}
-
-@media (max-width: 974px) {
-    .movie-body-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: clamp(1.5rem, 4vw, 2.5rem);
-    }
 }
 
 @media (max-width: 650px) {
-
-    .countdown-timer {
-        gap: 3px;
-    }
-
-    .countdown-value {
-        font-size: 1rem;
-    }
-
     .btn,
     .button,
     .form-button {
         font-size: clamp(0.8rem, 3.7vw, 1rem);
     }
-
-    .collection-lookup {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .collection-lookup .button {
-        width: 100%;
-    }
-
 }
 
 @media (max-width: 480px) {
-
     select {
         font-size: 1rem;
     }
-
-    .countdown-label {
-        letter-spacing: 0;
-    }
-
-}
-
-@media (max-width: 380px) {
-
-    .countdown-label {
-        font-size: 0.45rem;
-    }
-
 }
 
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) {
     :root {
         --page-gutter-base: clamp(1rem, 2.5vw, 1.5rem);
     }
-
-    .poster-section,
-    .grid,
-    .home-skeleton-movies {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-@media only screen and (min-width: 840px) and (max-width: 980px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 3) {
-
-    .movie-body-layout {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-        gap: var(--layout-gap);
-    }
-
 }

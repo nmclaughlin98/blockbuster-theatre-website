@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import './Countdown.module.css';
 
 const labels = ['Days', 'Hours', 'Mins', 'Secs'];
 
