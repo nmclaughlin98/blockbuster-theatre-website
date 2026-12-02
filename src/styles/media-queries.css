@@ -112,9 +112,15 @@
     :root {
         --page-gutter-base: clamp(1rem, 2.5vw, 1.5rem);
     }
+
+    .poster-section,
+    .grid,
+    .home-skeleton-movies {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
-@media only screen and (min-width: 900px) and (max-width: 980px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 3) {
+@media only screen and (min-width: 840px) and (max-width: 980px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 3) {
 
     .movie-body-layout {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);

@@ -3,6 +3,7 @@
     min-width: 0;
     max-width: none;
     justify-self: stretch;
+    container-type: inline-size;
 }
 
 .posterColumn {
@@ -45,7 +46,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: clamp(0.5rem, 2.5vw, 1rem);
+    padding: clamp(0.6rem, 6cqi, 1rem);
     background: none;
     z-index: 2;
     pointer-events: auto;
@@ -94,11 +95,11 @@
 
 .overlayText {
     font-family: var(--font-heading);
-    font-size: clamp(1.2rem, 6vw, 1.7rem);
+    font-size: clamp(0.95rem, 10cqi, 1.55rem);
     font-weight: 700;
     color: #fff;
-    line-height: 1.25;
-    margin-bottom: 6px;
+    line-height: 1.2;
+    margin-bottom: 5px;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -107,19 +108,19 @@
 }
 
 .runtime {
-    font-size: clamp(0.75rem, 2.2vw, 0.95rem);
+    font-size: clamp(0.72rem, 6cqi, 0.9rem);
     font-weight: 550;
     color: var(--text-secondary);
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 8px;
+    gap: 5px;
+    margin-bottom: 4px;
 }
 
 .runtime::before {
     font-family: 'Material Symbols Outlined';
     content: 'clock_loader_20';
-    font-size: 0.95rem;
+    font-size: clamp(0.85rem, 6.5cqi, 1rem);
 }
 
 .rating {
@@ -136,10 +137,10 @@
 }
 
 .comingSoonReleaseDate {
-    font-size: 1.4rem;
+    font-size: clamp(0.85rem, 8cqi, 1.3rem);
     font-weight: 700;
     color: var(--accent-gold);
-    margin: 20px 0;
+    margin: 12px 0;
 }
 
 .posterCardContainer:hover .rating,
@@ -159,17 +160,5 @@
 @media (max-width: 530px) {
     .rating {
         height: 35px;
-    }
-}
-
-@media (max-width: 965px) {
-    .comingSoonReleaseDate {
-        font-size: 1.2rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .comingSoonReleaseDate {
-        font-size: 1rem;
     }
 }
