@@ -316,7 +316,7 @@ export function Account({
   }, []);
 
   useEffect(() => {
-    document.title = 'Blockbuster Theatre - My Account';
+    document.title = 'Blockbuster Theatre - Account';
     let active = true;
     let requestId = 0;
     let controller;
@@ -452,11 +452,6 @@ export function Account({
               </Link>
             ))}
           </nav>
-        )}
-        {signedIn && config.features.allowLinkBookings && (
-          <p className="form-notice" role="status">
-            Guest bookings made with your verified account email may be linked automatically.
-          </p>
         )}
         {signOutError && <p role="alert" className={styles.error}>{signOutError}</p>}
         {account.status === 'loading' && <p role="status">Checking sign-in status...</p>}

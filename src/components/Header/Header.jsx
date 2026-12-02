@@ -7,7 +7,6 @@ import {
 } from '../../auth/cognitoAuth';
 import { useConfig } from '../../context/ConfigContext';
 import { asset } from '../asset/asset';
-import { UserAvatar } from '../UserAvatar/UserAvatar';
 import { UserDropdown } from './UserDropdown';
 import styles from './Header.module.css';
 
@@ -86,32 +85,14 @@ function Navigation({ current, open, onNavigate, account, authClient, loginEnabl
                 ))}
                 {showAuthControls && (
                     <li className={styles['nav-desktop-auth']}>
-                        {isAuthenticated ? (
-                            <UserDropdown account={account} authClient={authClient} />
-                        ) : (
-                            <SignInLink onClick={onNavigate} />
-                        )}
+                        <UserDropdown account={account} authClient={authClient} />
                     </li>
                 )}
             </ul>
-            {showAuthControls && (
+            {showAuthControls && !isAuthenticated && (
                 <div className={styles['nav-mobile-auth']}>
                     <div className={styles['nav-auth-divider']} />
-                    {isAuthenticated ? (
-                        <Link
-                            className={styles['nav-mobile-profile']}
-                            to="/account"
-                            onClick={(e) => handleBlurClick(e, onNavigate)}
-                        >
-                            <UserAvatar name={account.displayName} imageUrl={account.imageUrl} size="mobile" />
-                            <span className={styles['nav-mobile-profile-text']}>
-                                <strong>{account.displayName || 'Name unavailable'}</strong>
-                                <span>View Profile</span>
-                            </span>
-                        </Link>
-                    ) : (
-                        <SignInLink onClick={onNavigate} />
-                    )}
+                    <SignInLink onClick={onNavigate} />
                 </div>
             )}
         </nav>
@@ -139,6 +120,7 @@ export function Header({ current, authClient = cognitoAuth }) {
     const { loginEnabled } = config.features;
 
     const [open, setOpen] = useState(false);
+    const [accountMenuOpen, setAccountMenuOpen] = useState(false);
     const [account, setAccount] = useState({
         status: 'loading',
         isAuthenticated: false,
@@ -208,6 +190,16 @@ export function Header({ current, authClient = cognitoAuth }) {
         <>
             <header>
                 <Brand onClick={closeMenu} />
+                {loginEnabled && (
+                    <div className={styles['mobile-account']}>
+                        <UserDropdown
+                            account={account}
+                            authClient={authClient}
+                            mobile
+                            onMenuOpenChange={setAccountMenuOpen}
+                        />
+                    </div>
+                )}
                 <Navigation
                     current={current}
                     open={open}
@@ -221,6 +213,11 @@ export function Header({ current, authClient = cognitoAuth }) {
             <div
                 className={`${styles['ham-overlay']} ${open ? styles['show'] : ''}`}
                 onClick={closeMenu}
+            />
+            <div
+                className={`${styles['ham-overlay']} ${accountMenuOpen ? styles['show'] : ''}`}
+                aria-hidden={!accountMenuOpen}
+                onClick={() => setAccountMenuOpen(false)}
             />
         </>
     );

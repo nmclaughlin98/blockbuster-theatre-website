@@ -1,7 +1,9 @@
 /* Collections page styles, scoped to this page. */
-.root { display: contents; }
+.root {
+    display: contents;
+}
 
-.root :global(.collection-card-grid){
+.root :global(.collection-card-grid) {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(8.125rem, 38vw, 12.5rem)), 1fr));
     gap: clamp(0.8rem, 1.5vw, 0.9rem);
@@ -10,15 +12,15 @@
     margin: 0 auto;
 }
 
-.root :global(.collection-error-state) :global(.button){
+.root :global(.collection-error-state) :global(.button) {
     margin-top: 0.25rem;
 }
 
-.root :global(.collection-card-grid){
+.root :global(.collection-card-grid) {
     width: 100%;
 }
 
-.root :global(.collection-card){
+.root :global(.collection-card) {
     position: relative;
     display: block;
     aspect-ratio: 2 / 3;
@@ -33,18 +35,18 @@
 }
 
 .root :global(.collection-card):hover,
-.root :global(.collection-card):focus-visible{
+.root :global(.collection-card):focus-visible {
     transform: translateY(-4px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-lg), 0 0 24px rgba(255, 51, 75, 0.16);
 }
 
-.root :global(.collection-card):focus-visible{
+.root :global(.collection-card):focus-visible {
     outline: 3px solid var(--accent-red);
     outline-offset: 3px;
 }
 
-.root :global(.collection-card-artwork){
+.root :global(.collection-card-artwork) {
     position: absolute;
     inset: 0 0 auto;
     height: 42%;
@@ -52,7 +54,7 @@
     background: linear-gradient(135deg, var(--bg-surface-elevated), rgba(255, 51, 75, 0.2));
 }
 
-.root :global(.collection-card-image){
+.root :global(.collection-card-image) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -60,23 +62,23 @@
     object-fit: cover;
 }
 
-.root :global(.collection-card-image){
+.root :global(.collection-card-image) {
     transition: transform var(--transition-smooth);
 }
 
 .root :global(.collection-card):hover :global(.collection-card-image),
-.root :global(.collection-card):focus-visible :global(.collection-card-image){
+.root :global(.collection-card):focus-visible :global(.collection-card-image) {
     transform: scale(1.04);
 }
 
-.root :global(.collection-card-content){
+.root :global(.collection-card-content) {
     position: absolute;
     inset: 42% 0 0;
     overflow: hidden;
     padding: clamp(0.375rem, 1.5vw, 0.75rem);
 }
 
-.root :global(.collection-card-content) h2{
+.root :global(.collection-card-content) h2 {
     display: -webkit-box;
     overflow: hidden;
     margin-bottom: 1rem;
@@ -88,7 +90,7 @@
     line-clamp: 2;
 }
 
-.root :global(.collection-card-content) p{
+.root :global(.collection-card-content) p {
     display: -webkit-box;
     overflow: hidden;
     margin-bottom: 0;
@@ -100,31 +102,31 @@
     line-clamp: 7;
 }
 
-@media (min-width: 1920px){
+@media (min-width: 1920px) {
 
-.root :global(.collection-card-grid){
+    .root :global(.collection-card-grid) {
         grid-template-columns: repeat(7, minmax(0, 1fr));
     }
 
 }
 
-@media (max-width: 1200px){
+@media (max-width: 1200px) {
 
-.root :global(.collection-card-content) p{
+    .root :global(.collection-card-content) p {
         -webkit-line-clamp: 5;
         line-clamp: 5;
     }
 
 }
 
-@media (max-width: 380px){
+@media (max-width: 380px) {
 
-.root :global(.collection-card-content) h2{
+    .root :global(.collection-card-content) h2 {
         margin-bottom: 0.25rem;
         font-size: 0.85rem;
     }
 
-.root :global(.collection-card-content) p{
+    .root :global(.collection-card-content) p {
         font-size: 0.7rem;
         line-height: 1.15;
         -webkit-line-clamp: 5;

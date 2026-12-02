@@ -1,5 +1,5 @@
 /* About page styles, scoped to this page. */
-.root :global(.h3-with-icon){
+.root :global(.h3-with-icon) {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -10,7 +10,7 @@
     letter-spacing: 0.04em;
 }
 
-.root :global(.movie-hero-backdrop){
+.root :global(.movie-hero-backdrop) {
     position: relative;
     width: 100%;
     min-height: 480px;
@@ -20,7 +20,7 @@
     padding: 40px clamp(16px, 5vw, 60px);
 }
 
-.root :global(.movie-hero-backdrop) :global(.still){
+.root :global(.movie-hero-backdrop) :global(.still) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -31,7 +31,7 @@
     z-index: 0;
 }
 
-.root :global(.movie-hero-backdrop)::after{
+.root :global(.movie-hero-backdrop)::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -40,18 +40,18 @@
             rgba(12, 13, 18, 0.2) 0%,
             rgba(12, 13, 18, 0.5) 50%,
             rgba(12, 13, 18, 0.95) 90%,
-            var(--bg-main) 100%);
+            var(--bg-main-content) 100%);
     pointer-events: none;
 }
 
-.root :global(.movie-hero-content){
+.root :global(.movie-hero-content) {
     position: relative;
     z-index: 2;
     max-width: 800px;
     text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
 }
 
-.root :global(.movie-hero-content) h1{
+.root :global(.movie-hero-content) h1 {
     font-family: var(--font-display);
     font-size: clamp(2rem, 10vw, 4.5rem);
     text-transform: uppercase;
@@ -60,7 +60,7 @@
     margin-bottom: 12px;
 }
 
-.root :global(.movie-meta-bar){
+.root :global(.movie-meta-bar) {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -69,7 +69,7 @@
     margin-bottom: 15px;
 }
 
-.root :global(.rating-badge){
+.root :global(.rating-badge) {
     background: var(--accent-red);
     color: #fff;
     padding: 4px 10px;
@@ -78,19 +78,19 @@
     font-size: 0.85rem;
 }
 
-.root :global(.about-section-badge){
+.root :global(.about-section-badge) {
     color: var(--text-secondary);
     font-size: clamp(0.85rem, 1vw, 0.95rem);
     font-weight: 600;
 }
 
-.root :global(.about-grid-layout){
+.root :global(.about-grid-layout) {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: var(--layout-gap);
 }
 
-.root :global(.accordion){
+.root :global(.accordion) {
     width: 100%;
     background: var(--bg-surface-elevated);
     border: 1px solid var(--border-subtle);
@@ -109,37 +109,37 @@
     touch-action: manipulation;
 }
 
-.root :global(.accordion):hover{
+.root :global(.accordion):hover {
     background: var(--accent-red-hover-transparent);
     border-color: var(--border-highlight);
 }
 
-.root :global(.accordion):global(.active){
+.root :global(.accordion):global(.active) {
     background: #2b1119;
     border-color: rgba(255, 77, 99, 0.42);
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
 
-.root :global(.accordion):focus-visible{
+.root :global(.accordion):focus-visible {
     position: relative;
     z-index: 1;
     outline: 2px solid var(--accent-red);
     outline-offset: 3px;
 }
 
-.root :global(.accordion) :global(.chevron){
+.root :global(.accordion) :global(.chevron) {
     width: 18px;
     height: 18px;
     transition: transform var(--transition);
 }
 
-.root :global(.accordion):global(.active) :global(.chevron){
+.root :global(.accordion):global(.active) :global(.chevron) {
     transform: rotate(180deg);
     color: var(--accent-red-hover);
 }
 
-.root :global(.panel){
+.root :global(.panel) {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.35s ease;
@@ -150,75 +150,75 @@
     padding: 0 22px;
 }
 
-.root :global(.panel):global(.open){
+.root :global(.panel):global(.open) {
     padding: 20px 22px 22px;
     border: 1px solid rgba(255, 77, 99, 0.2);
     border-top: none;
     background: var(--bg-surface);
 }
 
-.root :global(.panel) p{
+.root :global(.panel) p {
     margin: 0;
     color: var(--text-secondary);
     font-size: 0.95rem;
     line-height: 1.7;
 }
 
-.root :global(.panel) a{
+.root :global(.panel) a {
     color: var(--accent-red-hover);
     text-decoration: underline;
     text-decoration-color: rgba(255, 77, 99, 0.45);
     text-underline-offset: 3px;
 }
 
-.root :global(.panel) a:hover{
+.root :global(.panel) a:hover {
     color: #fff;
     text-decoration-color: currentColor;
 }
 
-.root :global(.panel) strong{
+.root :global(.panel) strong {
     color: var(--text-primary);
 }
 
-.root :global(.contact-card){
+.root :global(.contact-card) {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     padding: clamp(1rem, 4vw, 2rem);
 }
 
-.root :global(.contact-card) h2{
+.root :global(.contact-card) h2 {
     margin-bottom: 20px;
 }
 
-.root :global(.about-content){
+.root :global(.about-content) {
     width: 100%;
     max-width: none;
     margin-inline: 0;
     padding: var(--section-space) var(--page-gutter);
 }
 
-.root :global(.about-section-heading){
+.root :global(.about-section-heading) {
     margin-bottom: 24px;
 }
 
-.root :global(.about-description){
+.root :global(.about-description) {
     color: var(--text-secondary);
     font-size: clamp(1rem, 3vw, 1.1rem);
     line-height: clamp(1.2, 3vw, 1.5);
     margin-bottom: 40px;
 }
 
-.root :global(.contact-intro){
+.root :global(.contact-intro) {
     margin-bottom: 24px;
 }
 
-.root :global(.contact-submit){
+.root :global(.contact-submit) {
     width: 100%;
     margin-top: 10px;
 }
 
-.root :global(.box-office-location){
+.root :global(.box-office-location) {
     margin-top: 0;
     padding: 24px;
     background: var(--bg-surface);
@@ -226,62 +226,58 @@
     border-radius: var(--radius-lg);
 }
 
-.root :global(.box-office-location) :global(.h3-with-icon){
+.root :global(.box-office-location) :global(.h3-with-icon) {
     margin-bottom: 10px;
     color: #fff;
 }
 
-.root :global(.box-office-location) p{
+.root :global(.box-office-location) p {
     color: var(--text-secondary);
     font-size: 0.95rem;
     line-height: 1.7;
 }
 
-@media (max-width: 965px){
+@media (max-width: 965px) {
 
-.root :global(.about-grid-layout){
+    .root :global(.about-grid-layout) {
         grid-template-columns: 1fr;
         gap: 28px;
     }
 
 }
 
-.root :global(.about-grid-layout)>*{
+.root :global(.about-grid-layout)>* {
     min-width: 0;
 }
 
-.root :global(.movie-hero-backdrop){
+.root :global(.movie-hero-backdrop) {
     min-height: clamp(25rem, 68svh, 42rem);
     margin-bottom: 10px;
     padding-bottom: 10px;
 }
 
-.root :global(.about-content){
+.root :global(.about-content) {
     margin-top: 10px;
     padding-top: 10px;
 }
 
-@media (max-width: 974px){
+@media (max-width: 974px) {
 
-.root :global(.about-grid-layout){
+    .root :global(.about-grid-layout) {
         grid-template-columns: minmax(0, 1fr);
     }
 
 }
 
-@media (max-width: 768px){
+@media (max-width: 768px) {
 
-.root :global(.about-grid-layout){
+    .root :global(.about-grid-layout) {
         gap: clamp(1.25rem, 4vw, 2rem);
     }
 
 }
 
-@media only screen
-    and (min-width: 900px)
-    and (max-width: 980px)
-    and (orientation: landscape)
-    and (-webkit-min-device-pixel-ratio: 3) {
+@media only screen and (min-width: 900px) and (max-width: 980px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 3) {
 
     .root :global(.about-grid-layout) {
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

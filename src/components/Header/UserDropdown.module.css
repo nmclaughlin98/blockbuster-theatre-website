@@ -3,20 +3,82 @@
 }
 
 .avatarTrigger {
+    position: relative;
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.875rem;
+    height: 2.875rem;
     padding: 0;
-    border: 0;
+    border: 2px solid transparent;
     border-radius: 50%;
     background: transparent;
+    box-sizing: border-box;
     cursor: pointer;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out;
 }
 
 .avatarTrigger:focus-visible {
     outline: 2px solid var(--text-primary);
     outline-offset: 3px;
+}
+
+.avatarTrigger.open {
+    background-color: var(--accent-red-transparent);
+    border-color: var(--accent-red);
+}
+
+.mobileTrigger {
+    width: 2.875rem;
+    height: 2.875rem;
+}
+
+.mobileAvatar {
+    width: 2.625rem;
+    height: 2.625rem;
+    font-size: 1rem;
+}
+
+.navIcon {
+    width: 2.2rem;
+    height: 2.2rem;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--text-primary);
+}
+
+.mobile .navIcon {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+.chevron {
+    position: absolute;
+    right: -0.3rem;
+    bottom: -0.3rem;
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 50%;
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    transform: rotate(0deg);
+    transition: transform 180ms ease-out;
+}
+
+.avatarTrigger.open .chevron {
+    transform: rotate(180deg);
+}
+
+.chevron path {
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .dropdown {
@@ -34,6 +96,18 @@
     box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 18px var(--accent-red-hover-transparent);
     box-sizing: border-box;
     animation: slideOpen 180ms ease-out both;
+}
+
+.mobile .dropdown {
+    top: calc(100% + 0.5rem);
+    right: auto;
+    left: 0;
+    width: min(22rem, calc(100vw - 2 * var(--page-gutter)));
+    max-width: calc(100vw - 2 * var(--page-gutter));
+    max-height: calc(100vh - var(--header-height) - 1rem);
+    max-height: calc(100dvh - var(--header-height) - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .closing {
@@ -70,6 +144,10 @@
     .dropdown,
     .closing {
         animation: none;
+    }
+
+    .chevron {
+        transition: none;
     }
 }
 
@@ -110,6 +188,7 @@
     color: var(--text-secondary);
     font-size: 0.95rem;
     font-weight: 600;
+    font-family: var(--font-body);
     letter-spacing: 0.04em;
     position: relative;
     text-decoration: none;
@@ -157,6 +236,37 @@
 .signOut:disabled {
     cursor: wait;
     opacity: 0.7;
+}
+
+.signInLink,
+.signUpLink {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 0.65rem;
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    position: relative;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all var(--transition);
+    box-sizing: border-box;
+}
+
+.signInLink:hover,
+.signUpLink:hover {
+    background: var(--accent-hover-grey);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.dropdownLink.currentPage,
+.signInLink.currentPage,
+.signUpLink.currentPage {
+    color: var(--accent-red);
+    font-weight: 700;
 }
 
 .signOutIcon {

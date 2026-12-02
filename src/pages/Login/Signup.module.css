@@ -1,12 +1,6 @@
-.root {
-    min-height: 100%;
-}
-
 .page {
     display: grid;
     place-items: center;
-    min-height: calc(100dvh - var(--header-height));
-    padding: clamp(1rem, 3vw, 2rem) var(--page-gutter);
 }
 
 .card {
