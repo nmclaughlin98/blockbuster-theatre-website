@@ -42,30 +42,7 @@ function Brand({ onClick }) {
     );
 }
 
-function SignInIcon() {
-    return (
-        <svg className={styles['nav-account-icon']} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="8" r="3.5" />
-            <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" />
-        </svg>
-    );
-}
-
-function SignInLink({ className = '', onClick }) {
-    return (
-        <Link
-            className={`${styles['nav-account-cta-btn']} ${className}`}
-            to="/login"
-            onClick={(e) => handleBlurClick(e, onClick)}
-        >
-            <SignInIcon />
-            <span>SIGN IN</span>
-        </Link>
-    );
-}
-
 function Navigation({ current, open, onNavigate, account, authClient, loginEnabled }) {
-    const isAuthenticated = account.isAuthenticated;
     const isLoading = account.status === 'loading';
     const showAuthControls = loginEnabled && !isLoading;
 
@@ -89,12 +66,6 @@ function Navigation({ current, open, onNavigate, account, authClient, loginEnabl
                     </li>
                 )}
             </ul>
-            {showAuthControls && !isAuthenticated && (
-                <div className={styles['nav-mobile-auth']}>
-                    <div className={styles['nav-auth-divider']} />
-                    <SignInLink onClick={onNavigate} />
-                </div>
-            )}
         </nav>
     );
 }
