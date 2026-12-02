@@ -28,6 +28,7 @@ const vite = await createServer({
 });
 const { Login } = await vite.ssrLoadModule('/src/pages/login/Login.jsx');
 const { Header } = await vite.ssrLoadModule('/src/components/Header/Header.jsx');
+const { UserDropdown } = await vite.ssrLoadModule('/src/components/Header/UserDropdown.jsx');
 const { COGNITO_AUTH_STATE_CHANGE_EVENT } = await vite.ssrLoadModule('/src/auth/cognitoAuth.js');
 after(() => vite.close());
 
@@ -85,6 +86,37 @@ async function renderHeader(authClient) {
     },
   };
 }
+
+test('account dropdown highlight appears only while the menu is open', async () => {
+  const container = document.createElement('div');
+  document.body.append(container);
+  const root = createRoot(container);
+  await act(async () => {
+    root.render(createElement(
+      MemoryRouter,
+      { initialEntries: ['/signup'] },
+      createElement(UserDropdown, {
+        account: { isAuthenticated: false, displayName: '', imageUrl: undefined },
+      }),
+    ));
+  });
+  const trigger = container.querySelector('[aria-label^="Open account menu"]');
+
+  assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+  assert.equal([...trigger.classList].some((className) => className.includes('active')), false);
+
+  await act(async () => {
+    trigger.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  });
+  assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+  assert.equal([...trigger.classList].some((className) => className.includes('active')), false);
+  const currentLink = container.querySelector('[role="menuitem"][aria-current="page"]');
+  assert.equal(currentLink.getAttribute('href'), '/signup');
+  assert.ok(currentLink.className.includes('currentPage'));
+
+  await act(async () => root.unmount());
+  container.remove();
+});
 
 test('toggles password visibility without clearing its value', async () => {
   const page = await renderLogin({

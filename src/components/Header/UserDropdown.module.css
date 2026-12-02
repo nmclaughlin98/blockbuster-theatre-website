@@ -6,18 +6,25 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.875rem;
+    height: 2.875rem;
     padding: 0;
     border: 0;
     border-radius: 50%;
     background: transparent;
     cursor: pointer;
+    transition: background-color 150ms ease-out;
 }
 
 .avatarTrigger:focus-visible {
     outline: 2px solid var(--text-primary);
     outline-offset: 3px;
+}
+
+.avatarTrigger.open {
+    background-color: var(--accent-red-transparent);
+    border: 2px solid var(--accent-red);
+    transition: background-color 150ms ease-out, border-color 150ms ease-out;
 }
 
 .mobileTrigger {
@@ -32,8 +39,8 @@
 }
 
 .navIcon {
-    width: 1.3rem;
-    height: 1.3rem;
+    width: 2.2rem;
+    height: 2.2rem;
     stroke: currentColor;
     stroke-width: 1.8;
     stroke-linecap: round;
@@ -41,10 +48,15 @@
     color: var(--text-primary);
 }
 
+.mobile .navIcon {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
 .chevron {
     position: absolute;
-    right: -0.05rem;
-    bottom: -0.05rem;
+    right: -0.3rem;
+    bottom: -0.3rem;
     display: grid;
     place-items: center;
     width: 1.2rem;
@@ -215,7 +227,8 @@
     opacity: 0.7;
 }
 
-.signInLink {
+.signInLink,
+.signUpLink {
     display: block;
     width: 100%;
     padding: 0.8rem 0.65rem;
@@ -231,10 +244,17 @@
     box-sizing: border-box;
 }
 
-.signInLink:hover {
+.signInLink:hover,
+.signUpLink:hover {
     background: var(--accent-hover-grey);
     color: var(--text-primary);
     transform: translateY(-2px);
+}
+
+.dropdownLink.currentPage,
+.signInLink.currentPage,
+.signUpLink.currentPage {
+    color: var(--accent-red);
 }
 
 .signOutIcon {

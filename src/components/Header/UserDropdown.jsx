@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { COGNITO_AUTH_STATE_CHANGE_EVENT } from '../../auth/cognitoAuth';
 import { UserAvatar } from '../UserAvatar/UserAvatar';
 import { NavAccountIcon } from '../UserAvatar/NavAccountIcon';
@@ -8,6 +8,7 @@ import styles from './UserDropdown.module.css';
 const CLOSE_ANIMATION_DURATION_MS = 180;
 
 export function UserDropdown({ account, authClient, mobile = false }) {
+    const location = useLocation();
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
     const [menuMounted, setMenuMounted] = useState(false);
@@ -17,6 +18,10 @@ export function UserDropdown({ account, authClient, mobile = false }) {
     const menuRef = useRef(null);
     const triggerRef = useRef(null);
     const closeTimerRef = useRef(null);
+    const currentTab = new URLSearchParams(location.search).get('tab');
+    const isOverviewCurrent = location.pathname === '/account' && (!currentTab || currentTab === 'overview');
+    const isBookingsCurrent = location.pathname === '/account' && currentTab === 'bookings';
+    const isSettingsCurrent = location.pathname === '/account' && currentTab === 'settings';
 
     const closeMenu = useCallback(() => {
         setMenuOpen(false);
@@ -95,7 +100,7 @@ export function UserDropdown({ account, authClient, mobile = false }) {
         <div className={`${styles.userMenu} ${mobile ? styles.mobile : ''}`} ref={menuRef}>
             <button
                 type="button"
-                className={`${styles.avatarTrigger} ${mobile ? styles.mobileTrigger : ''}`}
+                className={`${styles.avatarTrigger} ${mobile ? styles.mobileTrigger : ''} ${menuOpen ? styles.open : ''}`}
                 ref={triggerRef}
                 aria-label={`Open account menu for ${account.displayName || 'signed-in user'}`}
                 aria-haspopup="menu"
@@ -108,18 +113,11 @@ export function UserDropdown({ account, authClient, mobile = false }) {
                             name={account.displayName}
                             imageUrl={account.imageUrl}
                             size="nav"
-                            className={mobile ? styles.mobileAvatar : ''}
+                            className={styles.mobileAvatar}
                         />
-                        {mobile && (
-                            <svg className={styles.chevron} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-                                <path d="m5 7.5 5 5 5-5" />
-                            </svg>
-                        )}
-                        {!mobile && (
-                            <svg className={styles.chevron} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-                                <path d="m5 7.5 5 5 5-5" />
-                            </svg>
-                        )}
+                        <svg className={styles.chevron} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                            <path d="m5 7.5 5 5 5-5" />
+                        </svg>
                     </>
                 ) : (
                     <>
@@ -143,9 +141,9 @@ export function UserDropdown({ account, authClient, mobile = false }) {
                                 <strong>{account.displayName || 'Name unavailable'}</strong>
                                 <span>{account.email ? account.email.toLowerCase() : 'Email unavailable'}</span>
                             </div>
-                            <Link className={styles.dropdownLink} to="/account" role="menuitem" onClick={closeMenu}>Overview</Link>
-                            <Link className={styles.dropdownLink} to="/account?tab=bookings" role="menuitem" onClick={closeMenu}>My Bookings</Link>
-                            <Link className={styles.dropdownLink} to="/account?tab=settings" role="menuitem" onClick={closeMenu}>Account Settings</Link>
+                            <Link className={`${styles.dropdownLink} ${isOverviewCurrent ? styles.currentPage : ''}`} to="/account" role="menuitem" aria-current={isOverviewCurrent ? 'page' : undefined} onClick={closeMenu}>Overview</Link>
+                            <Link className={`${styles.dropdownLink} ${isBookingsCurrent ? styles.currentPage : ''}`} to="/account?tab=bookings" role="menuitem" aria-current={isBookingsCurrent ? 'page' : undefined} onClick={closeMenu}>My Bookings</Link>
+                            <Link className={`${styles.dropdownLink} ${isSettingsCurrent ? styles.currentPage : ''}`} to="/account?tab=settings" role="menuitem" aria-current={isSettingsCurrent ? 'page' : undefined} onClick={closeMenu}>Account Settings</Link>
                             {signOutError && <p className={styles.signOutError} role="alert">{signOutError}</p>}
                             <button
                                 type="button"
@@ -159,9 +157,14 @@ export function UserDropdown({ account, authClient, mobile = false }) {
                             </button>
                         </>
                     ) : (
-                        <Link className={styles.signInLink} to="/login" role="menuitem" onClick={closeMenu}>
-                            <span>Sign In</span>
-                        </Link>
+                        <>
+                            <Link className={`${styles.signInLink} ${location.pathname === '/login' ? styles.currentPage : ''}`} to="/login" role="menuitem" aria-current={location.pathname === '/login' ? 'page' : undefined} onClick={closeMenu}>
+                                <span>Sign In</span>
+                            </Link>
+                            <Link className={`${styles.signUpLink} ${location.pathname === '/signup' ? styles.currentPage : ''}`} to="/signup" role="menuitem" aria-current={location.pathname === '/signup' ? 'page' : undefined} onClick={closeMenu}>
+                                <span>Sign Up</span>
+                            </Link>
+                        </>
                     )}
                 </div>
             )}
