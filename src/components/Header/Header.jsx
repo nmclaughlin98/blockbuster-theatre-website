@@ -85,11 +85,7 @@ function Navigation({ current, open, onNavigate, account, authClient, loginEnabl
                 ))}
                 {showAuthControls && (
                     <li className={styles['nav-desktop-auth']}>
-                        {isAuthenticated ? (
-                            <UserDropdown account={account} authClient={authClient} />
-                        ) : (
-                            <SignInLink onClick={onNavigate} />
-                        )}
+                        <UserDropdown account={account} authClient={authClient} />
                     </li>
                 )}
             </ul>
@@ -193,7 +189,7 @@ export function Header({ current, authClient = cognitoAuth }) {
         <>
             <header>
                 <Brand onClick={closeMenu} />
-                {loginEnabled && account.isAuthenticated && (
+                {loginEnabled && (
                     <div className={styles['mobile-account']}>
                         <UserDropdown account={account} authClient={authClient} mobile />
                     </div>

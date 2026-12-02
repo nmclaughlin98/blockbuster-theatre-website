@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { COGNITO_AUTH_STATE_CHANGE_EVENT } from '../../auth/cognitoAuth';
 import { UserAvatar } from '../UserAvatar/UserAvatar';
+import { NavAccountIcon } from '../UserAvatar/NavAccountIcon';
 import styles from './UserDropdown.module.css';
 
 const CLOSE_ANIMATION_DURATION_MS = 180;
@@ -101,16 +102,32 @@ export function UserDropdown({ account, authClient, mobile = false }) {
                 aria-expanded={menuOpen}
                 onClick={() => (menuOpen ? closeMenu() : openMenu())}
             >
-                <UserAvatar
-                    name={account.displayName}
-                    imageUrl={account.imageUrl}
-                    size="nav"
-                    className={mobile ? styles.mobileAvatar : ''}
-                />
-                {mobile && (
-                    <svg className={styles.chevron} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-                        <path d="m5 7.5 5 5 5-5" />
-                    </svg>
+                {account.isAuthenticated ? (
+                    <>
+                        <UserAvatar
+                            name={account.displayName}
+                            imageUrl={account.imageUrl}
+                            size="nav"
+                            className={mobile ? styles.mobileAvatar : ''}
+                        />
+                        {mobile && (
+                            <svg className={styles.chevron} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                                <path d="m5 7.5 5 5 5-5" />
+                            </svg>
+                        )}
+                        {!mobile && (
+                            <svg className={styles.chevron} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                                <path d="m5 7.5 5 5 5-5" />
+                            </svg>
+                        )}
+                    </>
+                ) : (
+                    <>
+                        <NavAccountIcon className={styles.navIcon} />
+                        <svg className={styles.chevron} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                            <path d="m5 7.5 5 5 5-5" />
+                        </svg>
+                    </>
                 )}
             </button>
             {menuMounted && (
@@ -120,24 +137,32 @@ export function UserDropdown({ account, authClient, mobile = false }) {
                     aria-hidden={menuClosing}
                     inert={menuClosing}
                 >
-                    <div className={styles.header}>
-                        <strong>{account.displayName || 'Name unavailable'}</strong>
-                        <span>{account.email ? account.email.toLowerCase() : 'Email unavailable'}</span>
-                    </div>
-                    <Link className={styles.dropdownLink} to="/account" role="menuitem" onClick={closeMenu}>Overview</Link>
-                    <Link className={styles.dropdownLink} to="/account?tab=bookings" role="menuitem" onClick={closeMenu}>My Bookings</Link>
-                    <Link className={styles.dropdownLink} to="/account?tab=settings" role="menuitem" onClick={closeMenu}>Account Settings</Link>
-                    {signOutError && <p className={styles.signOutError} role="alert">{signOutError}</p>}
-                    <button
-                        type="button"
-                        role="menuitem"
-                        className={styles.signOut}
-                        onClick={handleSignOut}
-                        disabled={signingOut}
-                    >
-                        <span>{signingOut ? 'Signing Out...' : 'Sign Out'}</span>
-                        <span className={styles.signOutIcon} aria-hidden="true">logout</span>
-                    </button>
+                    {account.isAuthenticated ? (
+                        <>
+                            <div className={styles.header}>
+                                <strong>{account.displayName || 'Name unavailable'}</strong>
+                                <span>{account.email ? account.email.toLowerCase() : 'Email unavailable'}</span>
+                            </div>
+                            <Link className={styles.dropdownLink} to="/account" role="menuitem" onClick={closeMenu}>Overview</Link>
+                            <Link className={styles.dropdownLink} to="/account?tab=bookings" role="menuitem" onClick={closeMenu}>My Bookings</Link>
+                            <Link className={styles.dropdownLink} to="/account?tab=settings" role="menuitem" onClick={closeMenu}>Account Settings</Link>
+                            {signOutError && <p className={styles.signOutError} role="alert">{signOutError}</p>}
+                            <button
+                                type="button"
+                                role="menuitem"
+                                className={styles.signOut}
+                                onClick={handleSignOut}
+                                disabled={signingOut}
+                            >
+                                <span>{signingOut ? 'Signing Out...' : 'Sign Out'}</span>
+                                <span className={styles.signOutIcon} aria-hidden="true">logout</span>
+                            </button>
+                        </>
+                    ) : (
+                        <Link className={styles.signInLink} to="/login" role="menuitem" onClick={closeMenu}>
+                            <span>Sign In</span>
+                        </Link>
+                    )}
                 </div>
             )}
         </div>

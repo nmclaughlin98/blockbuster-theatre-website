@@ -15,6 +15,11 @@
     cursor: pointer;
 }
 
+.avatarTrigger:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
+}
+
 .mobileTrigger {
     width: 2.875rem;
     height: 2.875rem;
@@ -24,6 +29,16 @@
     width: 2.625rem;
     height: 2.625rem;
     font-size: 1rem;
+}
+
+.navIcon {
+    width: 1.3rem;
+    height: 1.3rem;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--text-primary);
 }
 
 .chevron {
@@ -46,11 +61,6 @@
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
-}
-
-.avatarTrigger:focus-visible {
-    outline: 2px solid var(--text-primary);
-    outline-offset: 3px;
 }
 
 .dropdown {
@@ -203,6 +213,28 @@
 .signOut:disabled {
     cursor: wait;
     opacity: 0.7;
+}
+
+.signInLink {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 0.65rem;
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    position: relative;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all var(--transition);
+    box-sizing: border-box;
+}
+
+.signInLink:hover {
+    background: var(--accent-hover-grey);
+    color: var(--text-primary);
+    transform: translateY(-2px);
 }
 
 .signOutIcon {
