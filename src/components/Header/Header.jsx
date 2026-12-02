@@ -120,6 +120,7 @@ export function Header({ current, authClient = cognitoAuth }) {
     const { loginEnabled } = config.features;
 
     const [open, setOpen] = useState(false);
+    const [accountMenuOpen, setAccountMenuOpen] = useState(false);
     const [account, setAccount] = useState({
         status: 'loading',
         isAuthenticated: false,
@@ -191,7 +192,12 @@ export function Header({ current, authClient = cognitoAuth }) {
                 <Brand onClick={closeMenu} />
                 {loginEnabled && (
                     <div className={styles['mobile-account']}>
-                        <UserDropdown account={account} authClient={authClient} mobile />
+                        <UserDropdown
+                            account={account}
+                            authClient={authClient}
+                            mobile
+                            onMenuOpenChange={setAccountMenuOpen}
+                        />
                     </div>
                 )}
                 <Navigation
@@ -207,6 +213,11 @@ export function Header({ current, authClient = cognitoAuth }) {
             <div
                 className={`${styles['ham-overlay']} ${open ? styles['show'] : ''}`}
                 onClick={closeMenu}
+            />
+            <div
+                className={`${styles['ham-overlay']} ${accountMenuOpen ? styles['show'] : ''}`}
+                aria-hidden={!accountMenuOpen}
+                onClick={() => setAccountMenuOpen(false)}
             />
         </>
     );

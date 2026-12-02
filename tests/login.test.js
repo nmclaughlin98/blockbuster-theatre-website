@@ -91,12 +91,14 @@ test('account dropdown highlight appears only while the menu is open', async () 
   const container = document.createElement('div');
   document.body.append(container);
   const root = createRoot(container);
+  const menuOpenStates = [];
   await act(async () => {
     root.render(createElement(
       MemoryRouter,
       { initialEntries: ['/signup'] },
       createElement(UserDropdown, {
         account: { isAuthenticated: false, displayName: '', imageUrl: undefined },
+        onMenuOpenChange: (isOpen) => menuOpenStates.push(isOpen),
       }),
     ));
   });
@@ -110,6 +112,7 @@ test('account dropdown highlight appears only while the menu is open', async () 
     trigger.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   });
   assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+  assert.deepEqual(menuOpenStates, [true]);
   assert.equal([...trigger.classList].some((className) => className.includes('open')), true);
   assert.equal([...trigger.classList].some((className) => className.includes('active')), false);
   const currentLink = container.querySelector('[role="menuitem"][aria-current="page"]');
@@ -120,6 +123,7 @@ test('account dropdown highlight appears only while the menu is open', async () 
     trigger.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   });
   assert.equal([...trigger.classList].some((className) => className.includes('open')), false);
+  assert.deepEqual(menuOpenStates, [true, false]);
 
   await act(async () => root.unmount());
   container.remove();

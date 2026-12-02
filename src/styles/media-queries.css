@@ -71,10 +71,6 @@
         font-size: 1rem;
     }
 
-    footer {
-        flex-direction: column;
-    }
-
     .btn,
     .button,
     .form-button {

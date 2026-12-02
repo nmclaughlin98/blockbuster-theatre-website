@@ -7,7 +7,7 @@ import styles from './UserDropdown.module.css';
 
 const CLOSE_ANIMATION_DURATION_MS = 180;
 
-export function UserDropdown({ account, authClient, mobile = false }) {
+export function UserDropdown({ account, authClient, mobile = false, onMenuOpenChange }) {
     const location = useLocation();
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
@@ -25,6 +25,7 @@ export function UserDropdown({ account, authClient, mobile = false }) {
 
     const closeMenu = useCallback(() => {
         setMenuOpen(false);
+        onMenuOpenChange?.(false);
         if (!menuMounted) return;
 
         setMenuClosing(true);
@@ -42,7 +43,7 @@ export function UserDropdown({ account, authClient, mobile = false }) {
             setMenuClosing(false);
             closeTimerRef.current = null;
         }, CLOSE_ANIMATION_DURATION_MS);
-    }, [menuMounted]);
+    }, [menuMounted, onMenuOpenChange]);
 
     const openMenu = useCallback(() => {
         window.clearTimeout(closeTimerRef.current);
@@ -50,7 +51,8 @@ export function UserDropdown({ account, authClient, mobile = false }) {
         setMenuClosing(false);
         setMenuMounted(true);
         setMenuOpen(true);
-    }, []);
+        onMenuOpenChange?.(true);
+    }, [onMenuOpenChange]);
 
     useEffect(() => {
         if (!menuOpen) return undefined;
