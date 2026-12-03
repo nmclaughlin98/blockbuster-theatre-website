@@ -14,7 +14,7 @@ header {
     justify-content: space-between;
     padding-left: var(--page-gutter-left);
     padding-right: var(--page-gutter-right);
-    z-index: 1000;
+    z-index: 1002;
     transition: background-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
