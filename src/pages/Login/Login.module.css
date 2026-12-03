@@ -95,10 +95,8 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .passwordToggle:hover {
-        color: var(--text-primary);
-    }
+:global(html[data-pointer="fine"]) .passwordToggle:hover {
+    color: var(--text-primary);
 }
 
 .passwordToggle:active {
@@ -145,11 +143,9 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .submit:hover {
-        background: var(--accent-red-hover);
-        transform: translateY(-2px);
-    }
+:global(html[data-pointer="fine"]) .submit:hover {
+    background: var(--accent-red-hover);
+    transform: translateY(-2px);
 }
 
 .submit:active {
@@ -186,10 +182,8 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .signupLink:hover {
-        color: var(--accent-red-hover);
-    }
+:global(html[data-pointer="fine"]) .signupLink:hover {
+    color: var(--accent-red-hover);
 }
 
 .signupLink:active {

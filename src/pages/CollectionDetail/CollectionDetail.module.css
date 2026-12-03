@@ -1,7 +1,7 @@
 /* Collection Detail page styles, scoped to this page. */
 .root :global(.collection-movies),
 .root :global(.collection-empty-state) {
-    padding: var(--section-space) var(--page-gutter);
+    padding: var(--section-space) var(--page-gutter-base);
 }
 
 .root :global(.collection-content) {
@@ -23,7 +23,7 @@
     align-items: flex-end;
     min-height: clamp(22rem, 48vw, 38rem);
     overflow: hidden;
-    padding: clamp(2rem, 6vw, 5rem) var(--page-gutter);
+    padding: clamp(2rem, 6vw, 5rem) var(--page-gutter-base);
     background: linear-gradient(135deg, var(--bg-surface-elevated), var(--bg-main-content));
 }
 

@@ -140,7 +140,7 @@
     gap: var(--layout-gap);
     width: 100%;
     max-width: none;
-    padding: clamp(1.5rem, 3vw, 2.5rem) var(--page-gutter);
+    padding: clamp(1.5rem, 3vw, 2.5rem) var(--page-gutter-base);
     margin: 0;
 }
 

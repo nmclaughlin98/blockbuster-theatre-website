@@ -17,22 +17,19 @@
     flex-direction: column;
 }
 
-@media (hover: hover) and (pointer: fine) {
-
-    .posterCardContainer:hover .posterColumn,
-    .posterCardContainer:focus-within .posterColumn {
-        transform: translateY(-8px);
-        box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
-        border-color: var(--border-accent);
-        border-width: 1px;
-        color: inherit;
-        transform: scale(1.05);
-        filter: brightness(0.9);
-    }
+:global(html[data-pointer="fine"]) .posterCardContainer:hover .posterColumn,
+:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .posterColumn {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
+    border-color: var(--border-accent);
+    border-width: 1px;
+    color: inherit;
+    transform: scale(1.05);
+    filter: brightness(0.9);
 }
 
-.posterCardContainer:active .posterColumn,
-.posterCardContainer:focus-within .posterColumn {
+:global(html[data-pointer="fine"]) .posterCardContainer:active .posterColumn,
+:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .posterColumn {
     transform: translateY(-8px);
     box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
     border-color: var(--border-accent);
@@ -95,27 +92,24 @@
     z-index: 1;
 }
 
-@media (hover: hover) and (pointer: fine) {
-
-    .posterCardContainer:hover .overlay::before,
-    .posterCardContainer:focus-within .overlay::before {
-        opacity: 0;
-    }
-
-    .posterCardContainer:hover .overlay::after,
-    .posterCardContainer:focus-within .overlay::after {
-        opacity: 1;
-    }
+:global(html[data-pointer="fine"]) .posterCardContainer:hover .overlay::before,
+:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .overlay::before {
+    opacity: 0;
 }
 
-.posterCardContainer:active .overlay::before,
-.posterCardContainer:focus-within .overlay::before {
+:global(html[data-pointer="fine"]) .posterCardContainer:hover .overlay::after,
+:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .overlay::after {
+    opacity: 1;
+}
+
+:global(html[data-pointer="fine"]) .posterCardContainer:active .overlay::before,
+:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .overlay::before {
     opacity: 0;
     transition-duration: 0.2s;
 }
 
-.posterCardContainer:active .overlay::after,
-.posterCardContainer:focus-within .overlay::after {
+:global(html[data-pointer="fine"]) .posterCardContainer:active .overlay::after,
+:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .overlay::after {
     opacity: 1;
     transition-duration: 0.2s;
 }

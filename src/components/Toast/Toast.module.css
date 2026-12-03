@@ -1,12 +1,12 @@
 .toastNotification {
     position: fixed;
-    right: var(--page-gutter);
-    bottom: var(--page-gutter);
+    right: var(--page-gutter-base);
+    bottom: var(--page-gutter-base);
     z-index: 9999;
     display: flex;
     align-items: center;
     gap: 12px;
-    max-width: calc(100vw - var(--page-gutter) - var(--page-gutter));
+    max-width: calc(100vw - var(--page-gutter-base) - var(--page-gutter-base));
     padding: 16px 24px;
     overflow-wrap: anywhere;
     border: 1.4px solid var(--border-accent);

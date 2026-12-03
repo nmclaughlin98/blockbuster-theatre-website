@@ -4,7 +4,7 @@
     z-index: 2000;
     display: grid;
     place-items: center;
-    padding: var(--page-gutter);
+    padding: var(--page-gutter-base);
     background: rgba(0, 0, 0, 0.85);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -12,7 +12,7 @@
 
 .dialog {
     width: min(100%, 32rem);
-    max-height: calc(100svh - 2 * var(--page-gutter));
+    max-height: calc(100svh - 2 * var(--page-gutter-base));
     overflow-y: auto;
     padding: 0;
     border-radius: var(--radius-lg);
