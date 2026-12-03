@@ -221,7 +221,7 @@
 
 .root :global(.timetable-controls),
 .root :global(.timetable-container) {
-    padding-inline: var(--page-gutter);
+    padding-inline: var(--page-gutter-base);
 }
 
 .root :global(.timetable-toolbar)>*,

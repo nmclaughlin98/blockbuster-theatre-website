@@ -1,10 +1,37 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { BookingTicket } from '../TicketPass/BookingTicket';
 import styles from './TicketModal.module.css';
 
+const CLOSE_ANIMATION_DURATION = 360;
+
 export function TicketModal({ booking, onClose, showQRCode = true }) {
   const closeButtonRef = useRef(null);
+  const closeTimerRef = useRef(null);
+  const isClosingRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  const [isClosing, setIsClosing] = useState(false);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  const requestClose = useCallback(() => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
+
+    if (!window.matchMedia
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      onCloseRef.current();
+      return;
+    }
+
+    setIsClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      onCloseRef.current();
+    }, CLOSE_ANIMATION_DURATION);
+  }, []);
 
   useEffect(() => {
     const previousFocus = document.activeElement;
@@ -15,7 +42,7 @@ export function TicketModal({ booking, onClose, showQRCode = true }) {
     function onKeyDown(event) {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        requestClose();
       } else if (event.key === 'Tab') {
         event.preventDefault();
         closeButtonRef.current?.focus();
@@ -25,24 +52,43 @@ export function TicketModal({ booking, onClose, showQRCode = true }) {
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
       if (!alreadyLocked) document.body.classList.remove('noScroll');
       if (previousFocus?.isConnected && typeof previousFocus.focus === 'function') previousFocus.focus();
     };
-  }, [onClose]);
+  }, [requestClose]);
 
   return createPortal(
     <div
-      className={styles.backdrop}
+      className={isClosing
+        ? `${styles.backdrop} ${styles.backdropClosing}`
+        : styles.backdrop}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) requestClose();
       }}
     >
-      <section className={styles.dialog} role="dialog" aria-modal="true" aria-label={showQRCode ? 'Your ticket' : 'Booking details'}>
+      <section
+        className={isClosing
+          ? `${styles.dialog} ${styles.dialogClosing}`
+          : styles.dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-label={showQRCode ? 'Your ticket' : 'Booking details'}
+      >
         <BookingTicket
           booking={booking}
           showQRCode={showQRCode}
           headerAction={(
-            <button ref={closeButtonRef} className={styles.close} type="button" onClick={onClose} aria-label={showQRCode ? 'Close ticket' : 'Close booking details'}>
+            <button
+              ref={closeButtonRef}
+              className={styles.close}
+              type="button"
+              onClick={requestClose}
+              aria-label={showQRCode ? 'Close ticket' : 'Close booking details'}
+            >
               &times;
             </button>
           )}

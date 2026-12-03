@@ -57,7 +57,8 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
     useEffect(() => {
         if (!menuOpen) return undefined;
 
-        function handlePointerDown(event) {
+        const outsideEventName = mobile ? 'click' : 'pointerdown';
+        function handleOutsideInteraction(event) {
             if (!menuRef.current?.contains(event.target)) closeMenu();
         }
         function handleKeyDown(event) {
@@ -67,13 +68,13 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
             }
         }
 
-        document.addEventListener('pointerdown', handlePointerDown);
+        document.addEventListener(outsideEventName, handleOutsideInteraction);
         document.addEventListener('keydown', handleKeyDown);
         return () => {
-            document.removeEventListener('pointerdown', handlePointerDown);
+            document.removeEventListener(outsideEventName, handleOutsideInteraction);
             document.removeEventListener('keydown', handleKeyDown);
         };
-    }, [menuOpen, closeMenu]);
+    }, [mobile, menuOpen, closeMenu]);
 
     useEffect(() => () => {
         window.clearTimeout(closeTimerRef.current);

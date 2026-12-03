@@ -14,7 +14,7 @@ header {
     justify-content: space-between;
     padding-left: var(--page-gutter-left);
     padding-right: var(--page-gutter-right);
-    z-index: 1000;
+    z-index: 1002;
     transition: background-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
@@ -41,14 +41,12 @@ header {
     transition: transform var(--transition-smooth), filter var(--transition-smooth);
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .header-box:hover .logo {
-        transform: scale(1.1) rotate(-6deg);
-    }
+:global(html[data-pointer="fine"]) .header-box:hover:not(:active) .logo {
+    transform: scale(1.1) rotate(-6deg);
+}
 
-    .header-box:hover .header-text::after {
-        opacity: 1;
-    }
+:global(html[data-pointer="fine"]) .header-box:hover:not(:active) .header-text::after {
+    opacity: 1;
 }
 
 .header-box:active .logo {
@@ -118,16 +116,14 @@ header {
     -webkit-tap-highlight-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .primary-nav .menu>li>a:hover {
-        color: var(--text-primary);
-        background: var(--accent-hover-grey);
-        transform: translateY(-2px) !important;
-    }
+:global(html[data-pointer="fine"]) .primary-nav .menu>li>a:hover:not(:active) {
+    color: var(--text-primary);
+    background: var(--accent-hover-grey);
+    transform: translateY(-2px) !important;
+}
 
-    .primary-nav .menu>li>a.current:hover {
-        background: var(--accent-red-hover);
-    }
+:global(html[data-pointer="fine"]) .primary-nav .menu>li>a.current:hover:not(:active) {
+    background: var(--accent-red-hover);
 }
 
 .primary-nav .menu>li>a:active {
@@ -187,12 +183,10 @@ header {
     stroke-linejoin: round;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .primary-nav .menu>li>.nav-account-cta-btn:hover {
-        background: var(--accent-red-hover-transparent);
-        color: #fff;
-        transform: translateY(-2px);
-    }
+:global(html[data-pointer="fine"]) .primary-nav .menu>li>.nav-account-cta-btn:hover:not(:active) {
+    background: var(--accent-red-hover-transparent);
+    color: #fff;
+    transform: translateY(-2px);
 }
 
 .primary-nav .menu>li>.nav-account-cta-btn:active {
@@ -233,10 +227,8 @@ header {
     -webkit-tap-highlight-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .hamburger:hover {
-        background: rgba(255, 255, 255, 0.1);
-    }
+:global(html[data-pointer="fine"]) .hamburger:hover:not(:active) {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .hamburger:active {

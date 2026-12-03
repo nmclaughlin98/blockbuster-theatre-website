@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import test, { after } from 'node:test';
-import { act, createElement } from 'react';
+import { act, createElement, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { JSDOM } from 'jsdom';
@@ -127,6 +127,60 @@ test('account dropdown highlight appears only while the menu is open', async () 
 
   await act(async () => root.unmount());
   container.remove();
+});
+
+test('mobile account overlay consumes the outside tap before dismissing', async () => {
+  let underlyingClicks = 0;
+  function MobileDropdownHarness() {
+    const [overlayOpen, setOverlayOpen] = useState(false);
+    return createElement(
+      MemoryRouter,
+      null,
+      createElement('button', { onClick: () => { underlyingClicks += 1; } }, 'Underlying action'),
+      createElement(UserDropdown, {
+        account: { isAuthenticated: false, displayName: '', imageUrl: undefined },
+        mobile: true,
+        onMenuOpenChange: setOverlayOpen,
+      }),
+      createElement('div', {
+        'data-overlay': true,
+        'aria-hidden': !overlayOpen,
+        onClick: () => setOverlayOpen(false),
+      }),
+    );
+  }
+  const container = document.createElement('div');
+  document.body.append(container);
+  const root = createRoot(container);
+
+  try {
+    await act(async () => root.render(createElement(MobileDropdownHarness)));
+    const trigger = container.querySelector('[aria-label^="Open account menu"]');
+    await act(async () => {
+      trigger.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    });
+
+    const overlay = container.querySelector('[data-overlay]');
+    assert.ok(overlay);
+    assert.ok(container.querySelector('[role="menu"]'));
+    assert.equal(overlay.getAttribute('aria-hidden'), 'false');
+
+    await act(async () => {
+      overlay.dispatchEvent(new window.MouseEvent('pointerdown', { bubbles: true }));
+    });
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+    assert.ok(container.contains(overlay));
+
+    await act(async () => {
+      overlay.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    });
+    assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+    assert.equal(overlay.getAttribute('aria-hidden'), 'true');
+    assert.equal(underlyingClicks, 0);
+  } finally {
+    await act(async () => root.unmount());
+    container.remove();
+  }
 });
 
 test('toggles password visibility without clearing its value', async () => {

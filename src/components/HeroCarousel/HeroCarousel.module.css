@@ -302,13 +302,11 @@
     touch-action: manipulation;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .control:hover {
-        background: var(--accent-red-transparent);
-        box-shadow: 0 0 20px var(--accent-glow);
-        color: #fff;
-        transform: translateY(-50%) scale(1.2);
-    }
+:global(html[data-pointer="fine"]) .control:hover {
+    background: var(--accent-red-transparent);
+    box-shadow: 0 0 20px var(--accent-glow);
+    color: #fff;
+    transform: translateY(-50%) scale(1.2);
 }
 
 .control:hover:active {
@@ -500,39 +498,6 @@
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 481px) {
     .caption h2 {
         margin-bottom: 20px;
-    }
-}
-
-/* Mobile-only (touch devices): smaller arrows & inset caption so arrows never cover text */
-@media (hover: none) and (pointer: coarse) {
-    .control {
-        width: 40px;
-        height: 40px;
-    }
-
-    .control:hover {
-        transform: translateY(-50%) scale(1.08);
-    }
-
-    .controlLeft {
-        left: calc(0.1rem + env(safe-area-inset-left, 0px));
-    }
-
-    .controlRight {
-        right: calc(0.1rem + env(safe-area-inset-right, 0px));
-    }
-}
-
-@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
-    .caption {
-        bottom: 28px;
-        left: calc(0.65rem + env(safe-area-inset-left, 0px) + 44px);
-        right: calc(0.65rem + env(safe-area-inset-right, 0px) + 44px);
-        max-width: none;
-    }
-
-    .caption h2 {
-        margin-bottom: 10px;
     }
 }
 

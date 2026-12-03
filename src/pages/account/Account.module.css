@@ -1,5 +1,5 @@
 .page {
-    width: min(100% - 2 * var(--page-gutter), 75rem);
+    width: min(100% - 2 * var(--page-gutter-base), 75rem);
     margin: 0 auto;
     padding: clamp(2.5rem, 6vw, 4.5rem) 0;
 }

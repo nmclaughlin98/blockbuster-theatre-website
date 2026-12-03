@@ -1,10 +1,25 @@
+.root {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--bg-ticket);
+    color: var(--text-primary);
+    max-width: 650px;
+}
+
 .header {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     padding: 20px clamp(15px, 2vw, 20px);
+    padding-right: calc(clamp(15px, 2vw, 20px) + 3rem);
     background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-dark) 100%);
 }
 
@@ -113,7 +128,25 @@
 
 @media (max-width: 480px) {
     .details {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.75rem, 3vw, 1rem);
+        margin: clamp(1.25rem, 5vw, 1.5rem) 0 1rem;
+    }
+
+    .detail:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .body {
+        padding: clamp(1rem, 4vw, 1.25rem);
+    }
+
+    .movieTitle {
+        font-size: clamp(1.25rem, 6vw, 1.5rem);
+    }
+
+    .detail strong {
+        font-size: clamp(0.875rem, 3.8vw, 1rem);
     }
 
     .fixedLayout .header {
