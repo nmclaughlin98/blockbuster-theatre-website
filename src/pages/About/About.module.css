@@ -195,7 +195,7 @@
     width: 100%;
     max-width: none;
     margin-inline: 0;
-    padding: var(--section-space) var(--page-gutter);
+    padding: var(--section-space) var(--page-gutter-base);
 }
 
 .root :global(.about-section-heading) {
