@@ -41,12 +41,12 @@ header {
     transition: transform var(--transition-smooth), filter var(--transition-smooth);
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .header-box:hover .logo {
+@media (hover: hover) and (any-pointer: fine) {
+    .header-box:hover:not(:active) .logo {
         transform: scale(1.1) rotate(-6deg);
     }
 
-    .header-box:hover .header-text::after {
+    .header-box:hover:not(:active) .header-text::after {
         opacity: 1;
     }
 }
@@ -118,14 +118,14 @@ header {
     -webkit-tap-highlight-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .primary-nav .menu>li>a:hover {
+@media (hover: hover) and (any-pointer: fine) {
+    .primary-nav .menu>li>a:hover:not(:active) {
         color: var(--text-primary);
         background: var(--accent-hover-grey);
         transform: translateY(-2px) !important;
     }
 
-    .primary-nav .menu>li>a.current:hover {
+    .primary-nav .menu>li>a.current:hover:not(:active) {
         background: var(--accent-red-hover);
     }
 }
@@ -187,8 +187,8 @@ header {
     stroke-linejoin: round;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .primary-nav .menu>li>.nav-account-cta-btn:hover {
+@media (hover: hover) and (any-pointer: fine) {
+    .primary-nav .menu>li>.nav-account-cta-btn:hover:not(:active) {
         background: var(--accent-red-hover-transparent);
         color: #fff;
         transform: translateY(-2px);
@@ -233,8 +233,8 @@ header {
     -webkit-tap-highlight-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .hamburger:hover {
+@media (hover: hover) and (any-pointer: fine) {
+    .hamburger:hover:not(:active) {
         background: rgba(255, 255, 255, 0.1);
     }
 }
