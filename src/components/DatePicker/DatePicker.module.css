@@ -7,16 +7,16 @@
     overflow: hidden;
 }
 
-.date-picker__wrapper .react-datepicker__input-container {
+.date-picker__wrapper :global(.react-datepicker__input-container) {
     position: relative;
 }
 
-.date-picker__wrapper .react-datepicker__input-container input.date-picker__input {
+.date-picker__wrapper :global(.react-datepicker__input-container) input.date-picker__input {
     padding-left: 1.125rem;
     padding-right: 2.5rem;
 }
 
-.date-picker__input.date-picker--booking {
+.date-picker__input:global(.date-picker--booking) {
     caret-color: transparent;
     cursor: pointer;
 }
@@ -36,7 +36,7 @@
     cursor: default;
 }
 
-.date-picker__wrapper--disabled .react-datepicker__input-container input.date-picker__input {
+.date-picker__wrapper:global(.date-picker__wrapper--disabled) :global(.react-datepicker__input-container) input.date-picker__input {
     background: #282a35;
     border-color: #3a3d49;
     color: #858a97;
@@ -44,138 +44,138 @@
     opacity: 0.7;
 }
 
-.date-picker__wrapper--disabled .date-picker__calendar-icon {
+.date-picker__wrapper:global(.date-picker__wrapper--disabled) .date-picker__calendar-icon {
     color: #858a97;
     opacity: 0.7;
     pointer-events: none;
     margin-right: 0.4rem;
 }
 
-.react-datepicker.date-picker__calendar {
+:global(.react-datepicker).date-picker__calendar {
     background: #171923;
 }
 
-.date-picker__calendar .react-datepicker__header {
+.date-picker__calendar :global(.react-datepicker__header) {
     background: #20222e;
     border-bottom-color: rgba(255, 255, 255, 0.12);
 }
 
-.date-picker__calendar .react-datepicker__day-name {
+.date-picker__calendar :global(.react-datepicker__day-name) {
     color: #f3f4f6;
     font-family: var(--font-heading);
     letter-spacing: 0.05em;
     font-weight: 600;
 }
 
-.date-picker__calendar .react-datepicker__current-month {
+.date-picker__calendar :global(.react-datepicker__current-month) {
     color: #f3f4f6;
     font-size: clamp(1rem, 1vw, 1.1rem);
 }
 
-.date-picker__calendar .react-datepicker__day,
-.date-picker__calendar .react-datepicker__day-name {
+.date-picker__calendar :global(.react-datepicker__day),
+.date-picker__calendar :global(.react-datepicker__day-name) {
     width: 2rem;
     line-height: 2rem;
     margin: 0.18rem;
 }
 
-.booking-date-popper {
+:global(.booking-date-popper) {
     z-index: 1001;
 }
 
-.booking-date-popper .react-datepicker__triangle {
+:global(.booking-date-popper) :global(.react-datepicker__triangle) {
     fill: #171923;
     color: #171923;
     stroke: rgba(255, 255, 255, 0.14);
 }
 
-.booking-date-calendar .react-datepicker__header {
+.date-picker__calendar:global(.booking-date-calendar) :global(.react-datepicker__header) {
     padding-top: 1rem;
     padding-bottom: 0.6rem;
 }
 
-.booking-date-calendar .react-datepicker__current-month {
+.date-picker__calendar:global(.booking-date-calendar) :global(.react-datepicker__current-month) {
     font-size: clamp(1.15rem, 3vw, 1.45rem);
 }
 
-.booking-date-calendar .react-datepicker__day,
-.booking-date-calendar .react-datepicker__day-name {
+.date-picker__calendar:global(.booking-date-calendar) :global(.react-datepicker__day),
+.date-picker__calendar:global(.booking-date-calendar) :global(.react-datepicker__day-name) {
     width: 2.75rem;
     line-height: 2.75rem;
     margin: clamp(0.05rem, 0.35vw, 0.2rem);
     font-size: 1.05rem;
 }
 
-.date-picker__calendar.booking-date-calendar .react-datepicker__navigation {
+.date-picker__calendar:global(.booking-date-calendar) :global(.react-datepicker__navigation) {
     top: 0.45rem;
 }
 
-.booking-date-calendar .booking-calendar-day-content {
+.date-picker__calendar:global(.booking-date-calendar) :global(.booking-calendar-day-content) {
     min-width: 2.75rem;
     min-height: 2.75rem;
 }
 
-.date-picker__calendar .react-datepicker__day {
+.date-picker__calendar :global(.react-datepicker__day) {
     color: #f3f4f6;
     border-radius: 8px;
-    background: #484a51;
+    background: #282a35;
     font-weight: 600;
 }
 
-.date-picker__calendar .react-datepicker__day:hover,
-.date-picker__calendar .react-datepicker__day--keyboard-selected {
+.date-picker__calendar :global(.react-datepicker__day):hover,
+.date-picker__calendar :global(.react-datepicker__day--keyboard-selected) {
     background: rgba(255, 255, 255, 0.12);
 }
 
-.date-picker__calendar .react-datepicker__day--selected,
-.date-picker__calendar .react-datepicker__day--selected:hover {
+.date-picker__calendar :global(.react-datepicker__day--selected),
+.date-picker__calendar :global(.react-datepicker__day--selected):hover {
     background: var(--accent-red);
     color: #fff;
 }
 
-.date-picker__calendar .react-datepicker__day--disabled,
-.date-picker__calendar .booking-calendar-day--none,
-.date-picker__calendar .booking-calendar-day--none:hover {
+.date-picker__calendar :global(.react-datepicker__day--disabled),
+.date-picker__calendar :global(.booking-calendar-day--none),
+.date-picker__calendar :global(.booking-calendar-day--none):hover {
     color: #737783;
     background: #171923;
-    opacity: 0.4;
+    opacity: 0.55;
     font-weight: 400;
     cursor: not-allowed;
 }
 
-.date-picker__calendar .react-datepicker__navigation-icon::before {
+.date-picker__calendar :global(.react-datepicker__navigation-icon)::before {
     border-color: #d1d5db;
 }
 
-.date-picker__calendar .react-datepicker__navigation {
+.date-picker__calendar :global(.react-datepicker__navigation) {
     top: 2px;
 }
 
-.date-picker__calendar .react-datepicker__navigation-icon {
+.date-picker__calendar :global(.react-datepicker__navigation-icon) {
     top: 0;
 }
 
-.date-picker__calendar .react-datepicker__navigation-icon--next {
+.date-picker__calendar :global(.react-datepicker__navigation-icon--next) {
     left: 0;
 }
 
-.date-picker__calendar .react-datepicker__navigation-icon--previous {
+.date-picker__calendar :global(.react-datepicker__navigation-icon--previous) {
     right: 0;
 }
 
-.date-picker__calendar .react-datepicker__navigation-icon--next::before {
+.date-picker__calendar :global(.react-datepicker__navigation-icon--next)::before {
     top: 50%;
     left: -4.5px;
     transform: translateY(-50%) rotate(45deg);
 }
 
-.date-picker__calendar .react-datepicker__navigation-icon--previous::before {
+.date-picker__calendar :global(.react-datepicker__navigation-icon--previous)::before {
     top: 50%;
     right: -4.5px;
     transform: translateY(-50%) rotate(225deg);
 }
 
-.booking-calendar-day-content {
+:global(.booking-calendar-day-content) {
     display: inline-flex;
     min-width: 2rem;
     min-height: 2rem;
@@ -184,33 +184,37 @@
     position: relative;
 }
 
-.booking-availability-indicator {
+:global(.booking-availability-indicator) {
     display: inline-block;
     width: 0.72rem;
     height: 0.72rem;
     border-radius: 50%;
 }
 
-.booking-calendar-day-content .booking-calendar-availability-indicator {
+:global(.booking-calendar-day-content) :global(.booking-calendar-availability-indicator) {
     position: absolute;
     right: -0.16rem;
     bottom: -0.08rem;
     border: 1px solid #171923;
 }
 
-.booking-availability-indicator--high {
+:global(.booking-availability-indicator--high) {
     background: #22c55e;
 }
 
-.booking-availability-indicator--medium {
+:global(.booking-availability-indicator--medium) {
     background: #f59e0b;
 }
 
-.booking-availability-indicator--low {
+:global(.booking-availability-indicator--low) {
     background: #ef4444;
 }
 
-.booking-showtime-availability-indicator {
+:global(.booking-showtime-chip) {
+    position: relative;
+}
+
+:global(.booking-showtime-availability-indicator) {
     position: absolute;
     right: -0.3rem;
     bottom: -0.2rem;
@@ -220,31 +224,30 @@
 }
 
 @media (max-width: 1024px) {
-
-    .booking-date-calendar .react-datepicker__day,
-    .booking-date-calendar .react-datepicker__day-name {
+    .date-picker__calendar:global(.booking-date-calendar) :global(.react-datepicker__day),
+    .date-picker__calendar:global(.booking-date-calendar) :global(.react-datepicker__day-name) {
         width: clamp(2.6rem, 8vw, 3.125rem);
         line-height: clamp(2.6rem, 8vw, 3.125rem);
         font-size: clamp(1rem, 2.5vw, 1.15rem);
     }
 
-    .booking-date-calendar .booking-calendar-day-content {
+    .date-picker__calendar:global(.booking-date-calendar) :global(.booking-calendar-day-content) {
         min-width: clamp(2.6rem, 8vw, 3.125rem);
         min-height: clamp(2.6rem, 8vw, 3.125rem);
     }
 
-    .booking-calendar-day-content .booking-calendar-availability-indicator {
+    :global(.booking-calendar-day-content) :global(.booking-calendar-availability-indicator) {
         width: 0.85rem;
         height: 0.85rem;
     }
 
-    .booking-showtime-availability-indicator {
+    :global(.booking-showtime-availability-indicator) {
         width: 0.85rem;
         height: 0.85rem;
     }
 }
 
-.booking-calendar-legend {
+:global(.booking-calendar-legend) {
     display: flex;
     flex-wrap: wrap;
     gap: 0.8rem;
@@ -253,19 +256,19 @@
     font-size: 0.8rem;
 }
 
-.booking-calendar-availability-note {
+:global(.booking-calendar-availability-note) {
     margin: 0.65rem 0 0;
     color: #b8bbc5;
     font-size: 0.78rem;
 }
 
-.booking-calendar-legend span {
+:global(.booking-calendar-legend) span {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
 }
 
-.booking-calendar-retry {
+:global(.booking-calendar-retry) {
     padding: 0;
     border: 0;
     background: none;
