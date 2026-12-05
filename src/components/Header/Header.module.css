@@ -209,33 +209,6 @@ header {
     display: none;
 }
 
-.hamburger {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
-    width: 44px;
-    height: 44px;
-    padding: 8px;
-    cursor: pointer;
-    border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-subtle);
-    z-index: 1001;
-    transition: background var(--transition-smooth);
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-}
-
-:global(html[data-pointer="fine"]) .hamburger:hover:not(:active) {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.hamburger:active {
-    background: rgba(255, 255, 255, 0.1);
-    transition-duration: 0.2s;
-}
-
 .hamburger .line {
     width: 100%;
     height: 2.5px;

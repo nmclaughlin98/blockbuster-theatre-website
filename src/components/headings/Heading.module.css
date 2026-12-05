@@ -1,0 +1,325 @@
+.h1,
+.h2 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  margin-bottom: 15px;
+}
+
+.h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+}
+
+.h2 {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+}
+
+/* Origin: src/pages/Login/Login.module.css and Signup.module.css .title. */
+.authTitle {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* Origin: src/components/SectionHeader/SectionHeader.module.css .title. */
+.sectionHeaderTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.sectionHeaderTitle::before {
+  display: inline-block;
+  flex: 0 0 6px;
+  width: 6px;
+  height: clamp(2rem, 3.5vw, 2.7rem);
+  border-radius: var(--radius-full);
+  background: var(--accent-red);
+  content: '';
+}
+
+/* Origin: src/pages/Home/Home.module.css .movie-section-header > h1. */
+.homeMovieSectionTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  align-self: stretch;
+}
+
+/* Origin: src/pages/Home/Home.module.css .offers > h1. */
+.homeOfferTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.7rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.homeOfferTitle::before {
+  display: inline-block;
+  width: 6px;
+  height: 0.85em;
+  border-radius: var(--radius-full);
+  background: var(--accent-red);
+  content: '';
+}
+
+/* Origin: src/components/CenteredHeadingBlock/CenteredHeadingBlock.module.css .banner > .title. */
+.centeredBannerTitle {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  color: #fff;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  background: linear-gradient(135deg, #fff 30%, #ffb0ba 55%, #ffd7d7 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Origin: src/components/OfferCard/OfferCard.module.css .title. */
+.offerTitle {
+  margin: 0 0 clamp(8px, 1vw, 12px);
+  margin-bottom: clamp(0.8rem, 2vw, 3rem);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 1.8vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Origin: src/pages/Account/Account.module.css .heading h1. */
+.accountTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+/* Origin: src/pages/About/About.module.css .contact-card h2. */
+.contactCardTitle {
+  margin-bottom: 20px;
+}
+
+/* Origin: src/pages/Account/Account.module.css .profileCard/.securityCard/.bookingsCard h2. */
+.accountCardTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+
+/* Origin: src/pages/About/About.module.css .movie-hero-content h1. */
+.aboutHeroTitle {
+  margin-bottom: 12px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 10vw, 4.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Origin: src/pages/CollectionDetail/CollectionDetail.module.css .collection-hero-content h1. */
+.collectionHeroTitle {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* Origin: src/pages/CollectionDetail/CollectionDetail.module.css .collection-empty-state h1. */
+.collectionEmptyTitle {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* Origin: src/pages/Collections/Collections.module.css .collection-card-content h2. */
+.collectionCardTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 4vw, 1.3rem);
+  line-height: 1.05;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* Origin: src/components/HeroCarousel/HeroCarousel.module.css .caption h2. */
+.heroCarouselTitle {
+  margin-bottom: 12px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* Origin: src/pages/MovieDetail/MovieDetail.module.css movie detail h1/h2 styles. */
+.movieDetailTitle {
+  margin-bottom: 20px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 12vw, 4.1875rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Origin: src/pages/MovieDetail/MovieDetail.module.css .col.col-1-3 h1. */
+.movieDetailScheduleTitle {
+  margin-bottom: clamp(12px, 1vw, 24px);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+/* Origin: src/pages/MovieDetail/MovieDetail.module.css .day-of-week. */
+.movieDetailDay {
+  color: #fff;
+  font-size: clamp(0.8rem, 6vw, 1.3rem);
+  font-weight: 600;
+}
+
+/* Origin: src/pages/MovieDetail/MovieDetail.module.css .showtimes-schedule .day-of-week. */
+.movieDetailScheduleDay {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.1rem, 1vw, 1.3rem);
+  font-weight: 600;
+}
+
+.movieDetailSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.7rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.movieDetailSynopsisTitle {
+  margin-bottom: 16px;
+}
+
+.movieDetailSectionTitle::before {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 0.85em;
+  border-radius: var(--radius-full);
+  background: var(--accent-red);
+  content: '';
+}
+
+/* Origin: src/pages/Booking/BookingPage.module.css .step-header h2. */
+.bookingStepTitle {
+  margin-bottom: 10px;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 4vw, 2.5rem);
+}
+
+/* Origin: src/components/StatusScreen/StatusScreen.css .status-screen__title. */
+.statusScreenTitle {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 380px) {
+  .collectionCardTitle {
+    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 530px) {
+  .sectionHeaderTitle {
+    font-size: clamp(1.2rem, 6.7vw, 2rem);
+    line-height: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .centeredBannerTitle {
+    font-size: clamp(1.65rem, 8vw, 2.5rem);
+  }
+}
+
+@media (max-width: 530px) {
+  .homeOfferTitle {
+    line-height: 1;
+    font-size: clamp(1.2rem, 6.7vw, 2rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .heroCarouselTitle {
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .heroCarouselTitle {
+    margin-bottom: 10px;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 1024px) and (max-height: 600px) {
+  .heroCarouselTitle {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    margin-bottom: 8px;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 570px) {
+  .heroCarouselTitle {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin-bottom: 8px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 481px) {
+  .heroCarouselTitle {
+    margin-bottom: 20px;
+  }
+}

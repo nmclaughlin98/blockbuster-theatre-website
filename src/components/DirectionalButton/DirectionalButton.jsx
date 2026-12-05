@@ -1,9 +1,11 @@
 import { forwardRef } from 'react';
+import { ElementButton } from '../buttons';
+import styles from '../buttons/ElementButton.module.css';
 
 function ChevronIcon({ direction }) {
   return (
     <svg
-      className={`directional-button__icon${direction === 'previous' ? ' directional-button__icon--previous' : ''}`}
+      className={`${styles.directionalIcon} ${direction === 'previous' ? styles.directionalIconPrevious : ''}`}
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
@@ -47,19 +49,29 @@ export const DirectionalButton = forwardRef(function DirectionalButton({
     componentProps.type = type;
   }
 
-  const componentClassName = [
-    'directional-button',
-    normalizedDirection && `directional-button--${normalizedDirection}`,
-    variant && `directional-button--${variant}`,
-    iconOnly && 'directional-button--icon-only',
-    className,
-  ].filter(Boolean).join(' ');
+  const requestedVariants = Array.isArray(variant) ? [...variant] : variant ? [variant] : [];
+  if (requestedVariants.includes('glass') && !requestedVariants.includes('primary')) {
+    requestedVariants.unshift('primary');
+  }
+  const elementVariants = [
+    ...requestedVariants,
+    normalizedDirection === 'previous' ? 'previous' : null,
+    'directional',
+    normalizedDirection === 'previous' ? 'directionalPrevious' : null,
+    iconOnly ? 'directionalIconOnly' : null,
+  ].filter(Boolean);
 
   return (
-    <Component {...componentProps} className={componentClassName} ref={ref}>
+    <ElementButton
+      {...componentProps}
+      as={Component}
+      variant={elementVariants}
+      className={className}
+      ref={ref}
+    >
       {normalizedDirection === 'previous' && <ChevronIcon direction={normalizedDirection} />}
       {children}
       {normalizedDirection === 'next' && <ChevronIcon direction={normalizedDirection} />}
-    </Component>
+    </ElementButton>
   );
 });

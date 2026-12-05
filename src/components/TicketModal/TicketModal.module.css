@@ -68,35 +68,6 @@
     animation: ticket-dialog-exit 360ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
-.close {
-    position: absolute;
-    top: 50%;
-    right: clamp(0.75rem, 2vw, 1.25rem);
-    z-index: 1;
-    display: grid;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    place-items: center;
-    transform: translateY(-50%);
-    border: 1px solid var(--border-highlight);
-    border-radius: 50%;
-    background: var(--bg-surface-elevated);
-    color: var(--text-primary);
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.close:hover {
-    border-color: #fff;
-}
-
-.close:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .backdrop,
     .dialog,

@@ -1,7 +1,7 @@
 import styles from './BookingPage.module.css';
 import { useEffect, useState } from 'react';
 import { cognitoAuth, getCognitoCustomer } from '../../auth/cognitoAuth';
-import { CenteredHeadingBlock, Layout } from '../../components';
+import { CenteredHeadingBlock, Form, Layout } from '../../components';
 import { Toast } from '../../components/Toast/Toast';
 import { useToast } from '../../components/Toast/useToast';
 import { BookingConfirmation } from './BookingConfirmation';
@@ -99,7 +99,7 @@ export function Booking({ authClient = cognitoAuth } = {}) {
           description="Reserve the best seats in the house with our interactive seat picker."
         />
         {isAuthResolved ? <ProgressBar currentStep={step} skipGuestInfo={skipGuestInfo} /> : null}
-        <form className="booking-form" onSubmit={(event) => event.preventDefault()}>
+        <Form variant="bookingForm" onSubmit={(event) => event.preventDefault()}>
           {!isAuthResolved && <BookingLoader>Checking your account...</BookingLoader>}
           {step === 0 && (
             isAuthResolved && <TicketSelection
@@ -145,7 +145,7 @@ export function Booking({ authClient = cognitoAuth } = {}) {
               onToast={setToastMessage}
             />
           )}
-        </form>
+        </Form>
         <Toast
           message={toast.message}
           type={toast.type}

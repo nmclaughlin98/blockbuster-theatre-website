@@ -1,6 +1,7 @@
 import styles from './Collections.module.css';
 import { CollectionCard } from './CollectionCard';
 import { CollectionsSkeleton } from './CollectionsSkeleton';
+import { ElementButton } from '../../components/buttons';
 
 export function CollectionsView({ collections, loading, error, onRetry }) {
   const activeCollections = collections.filter((collection) => collection.isActive !== false);
@@ -11,7 +12,7 @@ export function CollectionsView({ collections, loading, error, onRetry }) {
       <div className={styles.root}>
         <div className="collection-error-state">
           <p className="collection-message" role="alert">{error.message}</p>
-          <button className="button btn-glass" type="button" onClick={onRetry}>Try again</button>
+          <ElementButton variant={['primary', 'glass', 'collectionRetry']} type="button" onClick={onRetry}>Try again</ElementButton>
         </div>
       </div>
     );

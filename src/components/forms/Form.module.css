@@ -1,0 +1,39 @@
+/* Origin: src/pages/Login/Login.module.css and Signup.module.css .form. */
+.authForm {
+  display: grid;
+  gap: 0.95rem;
+}
+
+/* Origin: src/pages/Booking/BookingPage.module.css .booking-form. */
+.bookingForm {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(19px, 5vw, 20px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+  touch-action: manipulation;
+}
+
+.bookingForm fieldset {
+  width: 100%;
+  min-width: 0;
+}
+
+.bookingForm :global(.react-datepicker-wrapper),
+.bookingForm :global(.react-datepicker__input-container) {
+  display: block;
+  width: 100%;
+}
+
+.bookingForm :global(.react-datepicker__input-container) input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .bookingForm {
+    padding: 20px clamp(17px, 7vw, 20px);
+  }
+}

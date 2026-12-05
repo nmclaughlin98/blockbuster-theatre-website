@@ -51,15 +51,6 @@
     text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
 }
 
-.root :global(.movie-hero-content) h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 10vw, 4.5rem);
-    text-transform: uppercase;
-    color: #fff;
-    line-height: 1;
-    margin-bottom: 12px;
-}
-
 .root :global(.movie-meta-bar) {
     display: flex;
     align-items: center;
@@ -88,55 +79,6 @@
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: var(--layout-gap);
-}
-
-.root :global(.accordion) {
-    width: 100%;
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 18px 22px;
-    color: #fff;
-    font-weight: 600;
-    font-size: 1.05rem;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    transition: all var(--transition);
-    touch-action: manipulation;
-}
-
-.root :global(.accordion):hover {
-    background: var(--accent-red-hover-transparent);
-    border-color: var(--border-highlight);
-}
-
-.root :global(.accordion):global(.active) {
-    background: #2b1119;
-    border-color: rgba(255, 77, 99, 0.42);
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-}
-
-.root :global(.accordion):focus-visible {
-    position: relative;
-    z-index: 1;
-    outline: 2px solid var(--accent-red);
-    outline-offset: 3px;
-}
-
-.root :global(.accordion) :global(.chevron) {
-    width: 18px;
-    height: 18px;
-    transition: transform var(--transition);
-}
-
-.root :global(.accordion):global(.active) :global(.chevron) {
-    transform: rotate(180deg);
-    color: var(--accent-red-hover);
 }
 
 .root :global(.panel) {
@@ -187,10 +129,6 @@
     padding: clamp(1rem, 4vw, 2rem);
 }
 
-.root :global(.contact-card) h2 {
-    margin-bottom: 20px;
-}
-
 .root :global(.about-content) {
     width: 100%;
     max-width: none;
@@ -211,11 +149,6 @@
 
 .root :global(.contact-intro) {
     margin-bottom: 24px;
-}
-
-.root :global(.contact-submit) {
-    width: 100%;
-    margin-top: 10px;
 }
 
 .root :global(.box-office-location) {

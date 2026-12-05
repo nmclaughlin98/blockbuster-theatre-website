@@ -13,7 +13,7 @@ import {
   Booking,
   CollectionDetail,
   ComingSoon,
-  Detail,
+  MovieDetail,
   Home,
   Login,
   NowShowing,
@@ -160,8 +160,8 @@ export default function App() {
       <div className="app-shell" key={`${location.pathname}${location.search}`}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/movie/:slug" element={<Detail />} />
-          <Route path="/coming-soon/:slug" element={<Detail comingSoon />} />
+          <Route path="/movie/:slug" element={<MovieDetail />} />
+          <Route path="/coming-soon/:slug" element={<MovieDetail comingSoon />} />
           <Route
             path="/book-now"
             element={

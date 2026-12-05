@@ -133,11 +133,11 @@ export function PaymentStep({
       </p>
       {isSubmitting && <BookingLoader>{submissionStatus}</BookingLoader>}
       <div className="form-actions">
-        <DirectionalButton className="form-button previous" direction="previous" onClick={onBack} disabled={isSubmitting}>
+        <DirectionalButton variant={['primary', 'bookingAction']} direction="previous" onClick={onBack} disabled={isSubmitting}>
           Back
         </DirectionalButton>
         <DirectionalButton
-          className="form-button"
+          variant={['primary', 'bookingAction']}
           direction="next"
           onClick={confirmBooking}
           disabled={isSubmitting}

@@ -1,5 +1,10 @@
 import { MOVIES_API_URL } from '../../config.js';
 
+function throwLoggedError(message, logMessage = message) {
+  console.error(logMessage);
+  throw new Error(message);
+}
+
 export async function getCollections(signal) {
   const response = await fetch(`${MOVIES_API_URL}/collections`, { signal });
   let data;
@@ -7,11 +12,14 @@ export async function getCollections(signal) {
   try {
     data = await response.json();
   } catch {
-    throw new Error('The collections service returned an invalid response.');
+    throwLoggedError('The collections service returned an invalid response.');
   }
 
   if (!response.ok) {
-    throw new Error(data?.message || `Collections request failed (${response.status}).`);
+    throwLoggedError(
+      data?.message || `Collections request failed (${response.status}).`,
+      `Collections request failed (${response.status}).`,
+    );
   }
 
   if (
@@ -22,10 +30,10 @@ export async function getCollections(signal) {
       && !Array.isArray(collection)
       && typeof collection.collectionId === 'string'
       && /^\d+$/.test(collection.collectionId)
-      && typeof collection.name === 'string'
+      && typeof collection.collectionName === 'string'
       && typeof collection.description === 'string'
       && typeof collection.posterUrl === 'string'
-      && typeof collection.backdropUrl === 'string'
+      && typeof collection.heroImageUrl === 'string'
       && Number.isInteger(collection.movieCount)
       && collection.movieCount >= 0
       && (
@@ -37,7 +45,7 @@ export async function getCollections(signal) {
       )
     ))
   ) {
-    throw new Error('The collections service returned an invalid collection list.');
+    throwLoggedError('The collections service returned an invalid collection list.');
   }
 
   return data.collections;
@@ -45,7 +53,7 @@ export async function getCollections(signal) {
 
 export async function getCollection(collectionId, signal) {
   if (!/^\d+$/.test(collectionId)) {
-    throw new Error('A numeric collection ID is required.');
+    throwLoggedError('A numeric collection ID is required.');
   }
 
   const response = await fetch(
@@ -57,11 +65,14 @@ export async function getCollection(collectionId, signal) {
   try {
     data = await response.json();
   } catch {
-    throw new Error('The collections service returned an invalid response.');
+    throwLoggedError('The collections service returned an invalid response.');
   }
 
   if (!response.ok) {
-    throw new Error(data?.message || `Collection request failed (${response.status}).`);
+    throwLoggedError(
+      data?.message || `Collection request failed (${response.status}).`,
+      `Collection request failed (${response.status}).`,
+    );
   }
 
   const collection = data?.collection;
@@ -70,10 +81,10 @@ export async function getCollection(collectionId, signal) {
     || typeof collection !== 'object'
     || Array.isArray(collection)
     || collection.collectionId == null
-    || typeof collection.name !== 'string'
+    || typeof collection.collectionName !== 'string'
     || typeof collection.description !== 'string'
     || typeof collection.posterUrl !== 'string'
-    || typeof collection.backdropUrl !== 'string'
+    || typeof collection.heroImageUrl !== 'string'
     || (collection.isActive !== undefined && typeof collection.isActive !== 'boolean')
     || !Array.isArray(collection.movieIds)
     || !collection.movieIds.every((id) => typeof id === 'string' && /^\d+$/.test(id))
@@ -86,7 +97,7 @@ export async function getCollection(collectionId, signal) {
       && typeof movie.title === 'string'
     ))
   ) {
-    throw new Error('The collections service returned invalid collection data.');
+    throwLoggedError('The collections service returned invalid collection data.');
   }
 
   return { collection, movies: data.movies };

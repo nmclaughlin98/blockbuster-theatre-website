@@ -11,16 +11,6 @@
     position: relative;
 }
 
-.date-picker__wrapper :global(.react-datepicker__input-container) input.date-picker__input {
-    padding-left: 1.125rem;
-    padding-right: 2.5rem;
-}
-
-.date-picker__input:global(.date-picker--booking) {
-    caret-color: transparent;
-    cursor: pointer;
-}
-
 .date-picker__wrapper .date-picker__calendar-icon {
     position: absolute;
     top: 50%;
@@ -34,14 +24,6 @@
     color: #fff;
     fill: currentColor;
     cursor: default;
-}
-
-.date-picker__wrapper:global(.date-picker__wrapper--disabled) :global(.react-datepicker__input-container) input.date-picker__input {
-    background: #282a35;
-    border-color: #3a3d49;
-    color: #858a97;
-    cursor: not-allowed;
-    opacity: 0.7;
 }
 
 .date-picker__wrapper:global(.date-picker__wrapper--disabled) .date-picker__calendar-icon {
