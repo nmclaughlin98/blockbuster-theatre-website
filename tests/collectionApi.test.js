@@ -146,6 +146,26 @@ test('rejects non-numeric IDs without making a request', async () => {
   }
 });
 
+test('logs thrown errors without logging potentially sensitive API messages', async () => {
+  const originalConsoleError = console.error;
+  const loggedMessages = [];
+  console.error = (message) => loggedMessages.push(message);
+  const restoreFetch = mockFetch(async () => new Response(
+    JSON.stringify({ message: 'Sensitive backend detail' }),
+    { status: 500 },
+  ));
+
+  try {
+    await assert.rejects(getCollections(), /Sensitive backend detail/);
+    assert.deepEqual(loggedMessages, ['Collections request failed (500).']);
+    await assert.rejects(getCollection('not-an-id'), /numeric collection ID/);
+    assert.equal(loggedMessages[1], 'A numeric collection ID is required.');
+  } finally {
+    restoreFetch();
+    console.error = originalConsoleError;
+  }
+});
+
 test('surfaces API errors and rejects malformed collection data', async () => {
   const responses = [
     new Response(JSON.stringify({ message: 'TMDB list collection not found.' }), { status: 404 }),
