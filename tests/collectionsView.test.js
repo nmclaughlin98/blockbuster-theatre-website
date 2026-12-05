@@ -20,10 +20,10 @@ test('shows collections unless they are explicitly inactive', async () => {
     );
     const collection = (collectionId, name, isActive) => ({
       collectionId,
-      name,
+      collectionName: name,
       description: `${name} description.`,
       posterUrl: '',
-      backdropUrl: '',
+      heroImageUrl: '',
       ...(isActive === undefined ? {} : { isActive }),
     });
     const markup = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(CollectionsView, {

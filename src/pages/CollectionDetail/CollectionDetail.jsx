@@ -14,8 +14,8 @@ export function CollectionDetail() {
   const orderedMovies = useMemo(() => sortMoviesByReleaseDate(movies), [movies]);
 
   useEffect(() => {
-    document.title = `Blockbuster Theatre - ${collection?.name || 'Collections'}`;
-  }, [collection?.name]);
+    document.title = `Blockbuster Theatre - ${collection?.collectionName || 'Collections'}`;
+  }, [collection?.collectionName]);
 
   if (loading) {
     return (
