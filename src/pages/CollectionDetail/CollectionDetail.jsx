@@ -2,7 +2,7 @@ import styles from './CollectionDetail.module.css';
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { MovieGrid } from '../../components/MoviePoster';
-import { DirectionalButton, Layout, SectionHeader } from '../../components';
+import { DirectionalButton, Heading, Layout, SectionHeader } from '../../components';
 import { CollectionArtwork } from '../Collections/CollectionArtwork';
 import { sortMoviesByReleaseDate } from '../Collections/collectionSort';
 import { useCollection } from '../Collections/useCollection';
@@ -30,11 +30,13 @@ export function CollectionDetail() {
       {!collectionId || error ? (
         <section className="collection-empty-state">
           <div className="collection-content">
-            <h1>{collectionId ? 'Collection unavailable' : 'No collection selected'}</h1>
+            <Heading level={1} variant="collectionEmptyTitle">
+              {collectionId ? 'Collection unavailable' : 'No collection selected'}
+            </Heading>
             <p role={error ? 'alert' : undefined}>
               {error?.message || 'Choose a collection from the Collections tab in Now Showing.'}
             </p>
-            <DirectionalButton as={Link} to="/now-showing?view=collections" className="button btn-glass" direction="previous" variant="glass">
+            <DirectionalButton as={Link} to="/now-showing?view=collections" direction="previous" variant="glass">
               Back to Collections
             </DirectionalButton>
           </div>
@@ -49,18 +51,19 @@ export function CollectionDetail() {
             />
             <div className="collection-hero-content">
               <p className="collection-eyebrow">Film Collection</p>
-              <h1 id="collection-title">{collection.collectionName}</h1>
+              <Heading level={1} variant="collectionHeroTitle" id="collection-title">
+                {collection.collectionName}
+              </Heading>
               {collection.description && <p>{collection.description}</p>}
             </div>
           </section>
           <section className="collection-movies">
             <div className="collection-content">
               <DirectionalButton
-                className="button btn-glass collection-back-button"
                 to="/now-showing?view=collections"
                 as={Link}
                 direction="previous"
-                variant="glass"
+                variant={['glass', 'collectionBack']}
               >
                 Back to Collections
               </DirectionalButton>

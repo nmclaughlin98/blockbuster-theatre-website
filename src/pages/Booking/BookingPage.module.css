@@ -17,11 +17,6 @@
     }
 }
 
-.root :global(.booking-form) :global(.form-button) {
-    min-height: 3.5rem;
-    line-height: 1;
-}
-
 .root :global(.wallet-badge-btn) {
     background-color: transparent;
     border: none;
@@ -177,32 +172,10 @@
     box-shadow: 0 0 10px var(--accent-green);
 }
 
-.root :global(.booking-form) {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-xl);
-    padding: clamp(19px, 5vw, 20px);
-    box-shadow: var(--shadow-lg);
-    position: relative;
-    overflow: hidden;
-    touch-action: manipulation;
-}
-
 .root :global(.date-time-group) {
     display: grid;
     grid-template-columns: 1fr 1.3fr;
     gap: 2rem;
-}
-
-.root :global(.date-time-group) :global(.react-datepicker-wrapper),
-.root :global(.date-time-group) :global(.react-datepicker__input-container) {
-    display: block;
-    width: 100%;
-}
-
-.root :global(.date-time-group) :global(.react-datepicker__input-container) input {
-    box-sizing: border-box;
-    width: 100%;
 }
 
 .root :global(.step-header) {
@@ -210,41 +183,13 @@
     text-align: center;
 }
 
-.root :global(.step-header) h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(1.3rem, 4vw, 2.5rem);
-    color: #fff;
-    margin-bottom: 10px;
-}
-
 .root :global(.step-header) p {
     color: var(--text-secondary);
     font-size: clamp(0.9rem, 2vw, 1.1rem);
 }
 
-.root :global(.form-control) {
-    max-width: 100%;
-    width: 100%;
-    padding: 14px 18px;
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    color: #fff;
-    font-size: clamp(0.9rem, 2vw, 1rem);
-    outline: none;
-    transition: all var(--transition);
-    touch-action: manipulation;
-    min-height: 50px;
-    max-height: 300px;
-}
-
 .root :global(.subtotal-item) {
     font-size: clamp(0.8rem, 4.3vw, 1.7rem);
-}
-
-.root :global(.form-control):focus {
-    border-color: var(--accent-red);
-    box-shadow: 0 0 16px var(--accent-glow);
 }
 
 .root :global(.showtime-chips) {
@@ -324,21 +269,6 @@
 
 .root :global(.booking-subtotal-bar) strong {
     color: var(--accent-red);
-}
-
-.root :global(.booking-continue-button) {
-    display: flex;
-    width: fit-content;
-    margin: 16px 0 0 auto;
-}
-
-.root :global(.booking-continue-button):global(.is-loading) {
-    cursor: wait;
-}
-
-.root :global(.booking-continue-button):global(.is-loading):hover {
-    box-shadow: none;
-    transform: none;
 }
 
 .root :global(.booking-button-spinner) {
@@ -682,24 +612,8 @@
     line-height: 1.5;
 }
 
-.root :global(.guest-details-form) input[aria-invalid="true"] {
-    border-color: #ff4558;
-    box-shadow: 0 0 0 1px rgba(255, 69, 88, 0.7);
-}
-
-.root :global(.guest-details-form) input[aria-invalid="true"]:focus {
-    border-color: #ff4558;
-    box-shadow: 0 0 0 2px rgba(255, 69, 88, 0.45), 0 0 16px rgba(255, 69, 88, 0.3);
-}
-
 .root :global(.seat-cell) {
     display: contents;
-}
-
-.root button:global(.seat) {
-    border: 0;
-    padding: 0;
-    color: inherit;
 }
 
 @media (max-width: 1024px) {
@@ -757,15 +671,6 @@
         gap: 8px 20px;
     }
 
-    .root :global(.booking-continue-button) {
-        margin-top: 12px;
-    }
-
-}
-
-.root :global(.booking-form) fieldset {
-    width: 100%;
-    min-width: 0;
 }
 
 .root :global(.booking-subtotal-bar) {
@@ -876,10 +781,6 @@
         height: 19px;
     }
 
-    .root :global(.booking-form) {
-        padding: 20px clamp(17px, 7vw, 20px);
-    }
-
 }
 
 @media (max-width: 650px) {
@@ -975,10 +876,6 @@
 
     .root :global(.form-actions) {
         align-items: stretch;
-    }
-
-    .root :global(.form-actions) :global(.form-button) {
-        width: 100%;
     }
 
 }

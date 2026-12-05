@@ -90,15 +90,6 @@
     margin-bottom: 16px;
 }
 
-.root :global(.movie-detail-caption) h1 {
-    font-family: var(--font-display);
-    font-size: clamp(34px, 5vw, 67px);
-    text-transform: uppercase;
-    color: #fff;
-    line-height: 1.1;
-    margin-bottom: 20px;
-}
-
 .root :global(.movie-detail-caption) :global(.rating-container) {
     margin-bottom: 1.5rem;
 }
@@ -154,27 +145,6 @@
     gap: 16px;
 }
 
-.root :global(.col-no-border):global(.col-2-3) h2 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 3.5vw, 2.7rem);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.root :global(.col-no-border):global(.col-2-3) h2::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 0.85em;
-    flex: 0 0 6px;
-    background: var(--accent-red);
-    border-radius: var(--radius-full);
-}
-
 .root :global(.col-no-border):global(.col-2-3) p {
     color: var(--text-secondary);
     font-size: clamp(1rem, 1.5vw, 1.1rem);
@@ -202,37 +172,6 @@
     pointer-events: none;
 }
 
-.trailerLaunchButton {
-    position: absolute;
-    inset: 16px 0 0;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-}
-
-.trailerLaunchButton svg {
-    width: clamp(3.5rem, 8vw, 5rem);
-    height: clamp(3.5rem, 8vw, 5rem);
-    padding: 1rem;
-    border-radius: 50%;
-    background: rgba(12, 13, 18, 0.75);
-    transition: background-color var(--transition), transform var(--transition);
-}
-
-.trailerLaunchButton:hover svg {
-    background: var(--accent-red);
-    transform: scale(1.08);
-}
-
-.trailerLaunchButton:focus-visible {
-    outline: 2px solid var(--text-primary);
-    outline-offset: 3px;
-}
-
 .root :global(.trailer-still) {
     object-fit: cover;
 }
@@ -244,26 +183,6 @@
     padding: clamp(1rem, 2vw, 2rem);
     height: fit-content;
     width: 100%;
-}
-
-.root :global(.movie-page) :global(.col-1-3) :global(.form-button) {
-    margin-top: 20px;
-    align-self: center;
-}
-
-.root :global(.col):global(.col-1-3) h1 {
-    font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 2vw, 2rem);
-    color: #fff;
-    margin-bottom: clamp(12px, 1vw, 24px);
-    border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 10px;
-}
-
-.root :global(.day-of-week) {
-    font-weight: 600;
-    color: #fff;
-    font-size: clamp(0.8rem, 6vw, 1.3rem);
 }
 
 .root :global(.showtimes-schedule) :global(.showtime-day) {
@@ -279,11 +198,6 @@
 .root :global(.showtimes-schedule) :global(.showtime-day):last-of-type {
     padding-bottom: 0;
     border-bottom: 0;
-}
-
-.root :global(.showtimes-schedule) :global(.day-of-week) {
-    font-size: clamp(1.1rem, 1vw, 1.3rem);
-    margin: 0;
 }
 
 .root :global(.show-time-list) {
@@ -323,11 +237,6 @@
     min-height: clamp(25rem, 68svh, 42rem);
     margin-bottom: 10px;
     padding-bottom: 10px;
-}
-
-.root :global(.movie-detail-caption) h1 {
-    font-size: clamp(2rem, 12vw, 4.1875rem);
-    overflow-wrap: anywhere;
 }
 
 @media (max-width: 974px) {
@@ -413,11 +322,6 @@
         overflow: hidden;
     }
 
-}
-
-.root :global(.movie-page) :global(.showtimes-schedule) :global(.book-now-button) {
-    padding: 16px 32px;
-    font-size: clamp(1.05rem, 1.35vw, 1.2rem);
 }
 
 @media only screen and (min-width: 900px) and (max-width: 980px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 3) {

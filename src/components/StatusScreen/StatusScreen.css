@@ -46,43 +46,11 @@
     border: 1px solid rgba(245, 184, 46, 0.35);
 }
 
-.status-screen__title {
-    margin: 0;
-    font-size: clamp(1.4rem, 3vw, 1.9rem);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: #ffffff;
-}
-
 .status-screen__message {
     margin: 0;
     font-size: clamp(0.95rem, 1.6vw, 1.05rem);
     line-height: 1.6;
     color: #b4b4c0;
-}
-
-.status-screen__retry-btn {
-    margin-top: 0.5rem;
-    padding: 0.75rem 1.75rem;
-    border: none;
-    border-radius: 999px;
-    background-color: #ff3b3f;
-    color: #ffffff;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
-}
-
-.status-screen__retry-btn:hover:not(:disabled) {
-    background-color: #e62e32;
-    transform: translateY(-1px);
-}
-
-.status-screen__retry-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
 }
 
 .status-screen__spinner {

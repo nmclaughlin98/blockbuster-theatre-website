@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { asset } from '../../components';
+import { asset, ElementButton } from '../../components';
 import { getBookedSeatDetails, sortSeatIds } from '../../api/booking-api';
 import { BookingLoader, StepActions, StepHeader } from './BookingStepComponents';
 
@@ -225,13 +225,13 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
       {bookedSeatsError && (
         <div className="form-notice" role="alert">
           <p>Could not load seat availability: {bookedSeatsError}</p>
-          <button
-            className="form-button previous"
+          <ElementButton
+            variant={['primary', 'previous']}
             type="button"
             onClick={() => setRefresh((current) => current + 1)}
           >
             Retry
-          </button>
+          </ElementButton>
         </div>
       )}
       <div className="seating-plan">
@@ -284,8 +284,9 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
                       onPointerLeave={() => setHoveredSeat(null)}
                     >
                       {row !== 'G' && seatIndex === 5 && <span className="seat seat-spacer" aria-hidden="true" />}
-                      <button
-                        className={`seat ${isAccessible ? 'seat-accessible' : ''} ${isBooked ? 'booked-seat' : ''} ${isMyBookedSeat ? 'my-booked-seat' : ''} ${isSelected ? 'selected-seat' : ''}`}
+                      <ElementButton
+                        variant="seatControl"
+                        className={`${isAccessible ? 'seat-accessible' : ''} ${isBooked ? 'booked-seat' : ''} ${isMyBookedSeat ? 'my-booked-seat' : ''} ${isSelected ? 'selected-seat' : ''}`}
                         type="button"
                         data-seat-id={seatId}
                         disabled={isBooked || bookedSeatsLoading || Boolean(bookedSeatsError)}
@@ -302,7 +303,7 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
                         onBlur={() => setHoveredSeat(null)}
                       >
                         {isAccessible && <img src={asset('assets/images/icons/accessible.png')} alt="" className="seat-accessible-icon" />}
-                      </button>
+                      </ElementButton>
                     </span>
                   );
                 })}

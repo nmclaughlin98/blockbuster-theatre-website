@@ -2,7 +2,13 @@ import styles from './Timetable.module.css';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { movieId, movieSlug } from '../../components/MoviePoster';
-import { CenteredHeadingBlock, Layout, ShowtimeChip } from '../../components';
+import {
+    CenteredHeadingBlock,
+    ElementButton,
+    Input,
+    Layout,
+    ShowtimeChip,
+} from '../../components';
 import {
     getMoviesForDates,
     getUpcomingScreeningDates,
@@ -52,8 +58,8 @@ function TimetableControls({ days, day, search, onDayChange, onSearch, onDownloa
         <div className="timetable-controls">
             <div className="day-tabs" role="tablist" aria-label="Showtimes by day">
                 {days.map((item) => (
-                    <button
-                        className={`day-tab ${day === item ? 'active' : ''}`}
+                    <ElementButton
+                        variant="timetableDayTab"
                         key={item}
                         id={`timetable-tab-${item.toLowerCase()}`}
                         type="button"
@@ -63,7 +69,7 @@ function TimetableControls({ days, day, search, onDayChange, onSearch, onDownloa
                         onClick={() => onDayChange(item)}
                     >
                         {item}
-                    </button>
+                    </ElementButton>
                 ))}
             </div>
             <div className="timetable-toolbar">
@@ -73,9 +79,9 @@ function TimetableControls({ days, day, search, onDayChange, onSearch, onDownloa
                         <path d="m16 16 4 4" />
                     </svg>
                     <label htmlFor="movie-search-input">Search by movie title:</label>
-                    <input
+                    <Input
+                        variant={['searchInput', 'timetableSearch']}
                         id="movie-search-input"
-                        className="search-input"
                         type="search"
                         aria-label="Search film title"
                         value={search}
@@ -83,11 +89,11 @@ function TimetableControls({ days, day, search, onDayChange, onSearch, onDownloa
                         placeholder="Enter a movie title..."
                     />
                 </div>
-                <button className="button btn-glass print-pdf-btn" type="button" onClick={onDownload}
+                <ElementButton variant={['primary', 'glass', 'timetablePrint']} type="button" onClick={onDownload}
                     disabled={disabled}>
                     {downloading ? 'Preparing...' : 'View Timetable PDF'}
                     <span className="material-symbols-outlined">download</span>
-                </button>
+                </ElementButton>
                 {downloadMessage &&
                     <span
                         className={`timetable-download-status ${downloadError ? 'error' : ''}`}

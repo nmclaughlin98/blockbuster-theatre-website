@@ -89,40 +89,6 @@
     border-radius: 999px;
 }
 
-.stepperButton {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    color: #f4f5f8;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid transparent;
-    border-radius: 999px;
-    font: inherit;
-    font-size: 1.2rem;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-}
-
-.stepperButton:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: #596174;
-}
-
-.stepperButton:focus-visible {
-    outline: 2px solid #ff4968;
-    outline-offset: 2px;
-}
-
-.stepperButton:disabled {
-    color: #737b8c;
-    background: rgba(255, 255, 255, 0.02);
-    cursor: not-allowed;
-}
-
 .quantity {
     min-width: 2.25rem;
     color: #f4f5f8;
@@ -140,11 +106,6 @@
 
     .metadata {
         font-size: 0.875rem;
-    }
-
-    .stepperButton {
-        width: 36px;
-        height: 36px;
     }
 
     .quantity {

@@ -38,7 +38,7 @@ export function MovieSection({
 
   return (
     <section className="movie-poster">
-      <SectionHeader title={title} className="movie-section-header">
+      <SectionHeader title={title} className="movie-section-header" headingVariant="homeMovieSectionTitle">
         <ButtonLink as={Link} to={viewAllHref} variant="glass" shape="rounded" rightIcon={<ChevronRightIcon />}>
           {viewAllLabel}
         </ButtonLink>

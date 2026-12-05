@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Input } from '../../components';
 import { StepActions, StepHeader } from './BookingStepComponents';
 
 const emptyCustomer = { firstName: '', surname: '', email: '' };
@@ -38,7 +39,8 @@ export function GuestDetails({ initialData, onBack, onNext, onToast }) {
       <div className="guest-name-grid">
         <div className="form-group">
           <label htmlFor="guest-first-name">First Name</label>
-          <input
+          <Input
+            variant={['bookingControl', showErrors && !firstNameValid && 'bookingInvalid']}
             type="text"
             id="guest-first-name"
             value={customer.firstName}
@@ -53,7 +55,8 @@ export function GuestDetails({ initialData, onBack, onNext, onToast }) {
         </div>
         <div className="form-group">
           <label htmlFor="guest-surname">Surname</label>
-          <input
+          <Input
+            variant={['bookingControl', showErrors && !surnameValid && 'bookingInvalid']}
             type="text"
             id="guest-surname"
             value={customer.surname}
@@ -69,7 +72,8 @@ export function GuestDetails({ initialData, onBack, onNext, onToast }) {
       </div>
       <div className="form-group">
         <label htmlFor="guest-email">Email Address</label>
-        <input
+        <Input
+          variant={['bookingControl', showErrors && !emailValid && 'bookingInvalid']}
           id="guest-email"
           type="email"
           value={customer.email}

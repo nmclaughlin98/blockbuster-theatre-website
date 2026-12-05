@@ -85,16 +85,6 @@
     text-align: left;
 }
 
-.title {
-    font-family: var(--font-heading);
-    font-size: clamp(1.2rem, 1.8vw, 2rem);
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.2;
-    margin: 0 0 clamp(8px, 1vw, 12px);
-    margin-bottom: clamp(0.8rem, 2vw, 3rem);
-}
-
 .description {
     color: var(--text-secondary);
     font-size: clamp(0.7rem, 1vw, 1rem);

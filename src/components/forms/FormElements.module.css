@@ -1,0 +1,223 @@
+.input,
+.textarea,
+.select {
+  max-width: 100%;
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: max(16px, 1rem);
+  outline: none;
+  transition: all var(--transition);
+  touch-action: manipulation;
+  max-height: 300px;
+}
+
+.input,
+.textarea,
+.select {
+  font-size: max(16px, 1rem);
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.select option {
+  background: #1a1d2e;
+  color: #fff;
+}
+
+/* Origin: src/pages/Login/Login.module.css and Signup.module.css .form/.input. */
+.authForm {
+  display: grid;
+  gap: 0.95rem;
+}
+
+/* Origin: src/pages/Booking/BookingPage.module.css .booking-form. */
+.bookingForm {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(19px, 5vw, 20px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+  touch-action: manipulation;
+}
+
+.bookingForm fieldset {
+  width: 100%;
+  min-width: 0;
+}
+
+.bookingForm :global(.react-datepicker-wrapper),
+.bookingForm :global(.react-datepicker__input-container) {
+  display: block;
+  width: 100%;
+}
+
+.bookingForm :global(.react-datepicker__input-container) input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .bookingForm {
+    padding: 20px clamp(17px, 7vw, 20px);
+  }
+}
+
+.authInput {
+  width: 100%;
+  max-width: 100%;
+  height: 2.875rem;
+  padding: 0 16px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: max(16px, 1rem);
+  font-weight: 400;
+  line-height: 1.2;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  touch-action: manipulation;
+}
+
+.authInput::placeholder {
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+.authInput:focus {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.authPasswordInput {
+  padding-right: 3rem;
+}
+
+/* Origin: src/pages/Booking/BookingPage.module.css .form-control. */
+.bookingControl {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: max(16px, 1rem);
+  outline: none;
+  transition: all var(--transition);
+  touch-action: manipulation;
+  min-height: 50px;
+  max-height: 300px;
+}
+
+/* Origin: src/pages/Booking/BookingPage.module.css invalid guest fields. */
+.bookingInvalid[aria-invalid='true'] {
+  border-color: #ff4558;
+  box-shadow: 0 0 0 1px rgba(255, 69, 88, 0.7);
+}
+
+.bookingInvalid[aria-invalid='true']:focus {
+  border-color: #ff4558;
+  box-shadow: 0 0 0 2px rgba(255, 69, 88, 0.45), 0 0 16px rgba(255, 69, 88, 0.3);
+}
+
+/* Origin: src/pages/Account/Account.module.css .alertSetting input. */
+.accountAlert {
+  position: absolute;
+  opacity: 0;
+}
+
+/* Origin: src/styles/main.css .search-input. */
+.searchInput {
+  width: 100%;
+  padding: 14px 20px 14px 46px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  color: #fff;
+  font-size: max(16px, 0.95rem);
+  margin-top: 8px;
+  outline: none;
+  transition: all var(--transition);
+}
+
+.searchInput:focus {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* Origin: src/pages/NowShowing/NowShowing.module.css .sort-select. */
+.nowShowingSort {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 44px 14px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.nowShowingSort:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.nowShowingSort:focus {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 0 3px rgba(255, 51, 75, 0.16), 0 0 18px rgba(255, 51, 75, 0.12);
+}
+
+/* Origin: src/pages/Timetable/Timetable.module.css filter search overrides. */
+.timetableSearch {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.timetableSearch:focus {
+  border-color: rgba(255, 51, 75, 0.65);
+  box-shadow: 0 0 0 4px rgba(255, 51, 75, 0.12), 0 10px 20px rgba(0, 0, 0, 0.28);
+}
+
+/* Origin: src/components/DatePicker/DatePicker.module.css input rules. */
+.datePickerInput {
+  padding-left: 1.125rem;
+  padding-right: 2.5rem;
+}
+
+.datePickerInput:global(.date-picker--booking) {
+  caret-color: transparent;
+  cursor: pointer;
+}
+
+:global(.date-picker__wrapper--disabled) .datePickerInput {
+  background: #282a35;
+  border-color: #3a3d49;
+  color: #858a97;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+

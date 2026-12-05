@@ -2,7 +2,14 @@ import styles from './MovieDetail.module.css';
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Countdown, movieSlug } from '../../components/MoviePoster/index.js';
-import { asset, Layout, ShowtimeChip, TrailerModal } from '../../components';
+import {
+    asset,
+    ElementButton,
+    Heading,
+    Layout,
+    ShowtimeChip,
+    TrailerModal,
+} from '../../components';
 import { createBookingHref } from '../shared/showtimeNavigation';
 import { getUpcomingScreeningDates } from '../../api/booking-api.js';
 import { useMovieDetail } from './useMovieDetail';
@@ -57,7 +64,7 @@ function MovieHero({ movie }) {
                 alt={movie.title ? `${movie.title} Hero Still` : ''}
             />
             <div className="movie-detail-caption">
-                <h1>{movie.title}</h1>
+                <Heading level={1} variant="movieDetailTitle">{movie.title}</Heading>
                 <div className="rating-container">
                     {rating && (
                         <img className="rating-movies" src={asset(`assets/images/ratings/${rating}.svg`)}
@@ -105,10 +112,10 @@ function ShowtimeSchedule({ movie, selectedDay, selectedTime, onSelectTime, book
 
     return (
         <aside className="col col-1-3 showtimes-schedule">
-            <h1>Show Times:</h1>
+            <Heading level={1} variant="movieDetailScheduleTitle">Show Times:</Heading>
             {showtimes.length > 0 ? showtimes.map(([day, times]) => (
                 <div className="showtime-day" key={day}>
-                    <h2 className="day-of-week">{day}</h2>
+                    <Heading level={2} variant="movieDetailScheduleDay">{day}</Heading>
                     <div className="show-time-list">
                         {(Array.isArray(times) ? times : []).map((slot) => (
                             <ShowtimeChip
@@ -130,14 +137,15 @@ function ShowtimeSchedule({ movie, selectedDay, selectedTime, onSelectTime, book
                 </div>
             )) : <p>No showtimes available.</p>}
             <br />
-            <Link
-                className="form-button book-now-button"
+            <ElementButton
+                as={Link}
+                variant={['primary', 'movieDetailBookNow']}
                 to={bookingHref}
                 aria-disabled={!bookingEnabled}
                 onClick={!bookingEnabled ? handleDisabledBookingClick : undefined}
             >
                 Book Now
-            </Link>
+            </ElementButton>
         </aside>
     );
 }
@@ -197,7 +205,7 @@ function MovieContent({ movie, comingSoon }) {
             <MovieHero movie={movie} />
             <section className="movie-page">
                 <div className="col-no-border col-2-3">
-                    <h2 className="movie-detail-heading">Synopsis</h2>
+                    <Heading level={2} variant={['movieDetailSectionTitle', 'movieDetailSynopsisTitle']}>Synopsis</Heading>
                     <div id="movie-synopsis">
                         {synopsis.length > 0
                             ? synopsis.map((paragraph, index) => <p
@@ -218,13 +226,13 @@ function MovieContent({ movie, comingSoon }) {
                                     allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                                     allowFullScreen
                                 />
-                                <button
-                                    className={styles.trailerLaunchButton}
+                                <ElementButton
+                                    variant="movieTrailerLaunch"
                                     type="button"
                                     aria-label={`Watch ${movie.title} trailer`}
                                     onClick={() => setTrailerUrl(movie.trailer)}
                                 >
-                                </button>
+                                </ElementButton>
                             </div>
                         ) : (
                             <img
@@ -237,7 +245,7 @@ function MovieContent({ movie, comingSoon }) {
                 </div>
                 {comingSoon ? (
                     <aside className="col col-1-3">
-                        <h1>Coming Soon:</h1>
+                        <Heading level={1} variant="movieDetailScheduleTitle">Coming Soon:</Heading>
                         <Countdown movie={movie} className="detail-countdown" />
                     </aside>
                 ) : (

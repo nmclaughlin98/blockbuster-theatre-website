@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Layout } from '../../components';
+import { ElementButton, Form, Heading, Input, Layout } from '../../components';
 import { Toast } from '../../components/Toast/Toast';
 import { useToast } from '../../components/Toast/useToast';
 import {
@@ -83,8 +83,8 @@ function getSignInErrorMessage(error) {
 
 function EmailInput({ disabled }) {
   return (
-    <input
-      className={styles.input}
+    <Input
+      variant="authInput"
       id="login-email"
       type="email"
       name="email"
@@ -101,8 +101,8 @@ function PasswordInput({ disabled }) {
 
   return (
     <div className={styles.passwordInput}>
-      <input
-        className={styles.input}
+      <Input
+        variant={['authInput', 'authPasswordInput']}
         id="login-password"
         type={isVisible ? 'text' : 'password'}
         name="password"
@@ -111,8 +111,8 @@ function PasswordInput({ disabled }) {
         required
         disabled={disabled}
       />
-      <button
-        className={styles.passwordToggle}
+      <ElementButton
+        variant="passwordToggle"
         type="button"
         aria-label={isVisible ? 'Hide password' : 'Show password'}
         aria-pressed={isVisible}
@@ -124,7 +124,7 @@ function PasswordInput({ disabled }) {
           <circle cx="12" cy="12" r="2.75" />
           {isVisible && <path d="m3 3 18 18" />}
         </svg>
-      </button>
+      </ElementButton>
     </div>
   );
 }
@@ -231,7 +231,7 @@ export function Login({
     <Layout className={styles.root} current="login">
       <section className={styles.page} aria-labelledby="login-heading">
         <div className={styles.card}>
-          <h1 className={styles.title} id="login-heading">Log In</h1>
+          <Heading level={1} variant="authTitle" id="login-heading">Log In</Heading>
           <p className={styles.description}>
             {statusMessage || 'Sign in to your Blockbuster Theatre account.'}
           </p>
@@ -240,7 +240,7 @@ export function Login({
           ) : isSessionChecking ? (
             <p className={styles.notice} role="status">Checking sign-in status...</p>
           ) : (
-            <form className={styles.form} autoComplete="on" onSubmit={handleSubmit} aria-busy={isBusy}>
+            <Form variant="authForm" autoComplete="on" onSubmit={handleSubmit} aria-busy={isBusy}>
               <div className={styles.field}>
                 <label htmlFor="login-email">Email address</label>
                 <EmailInput disabled={isBusy} />
@@ -248,8 +248,8 @@ export function Login({
               {challenge ? (
                 <label className={styles.field}>
                   <span>{challenge.label}</span>
-                  <input
-                    className={styles.input}
+                  <Input
+                    variant="authInput"
                     type={challenge.kind === 'new-password' ? 'password' : 'text'}
                     name="challengeResponse"
                     autoComplete={challenge.autoComplete}
@@ -264,10 +264,10 @@ export function Login({
                   <PasswordInput disabled={isBusy} />
                 </div>
               )}
-              <button className={styles.submit} type="submit" disabled={isBusy}>
+              <ElementButton variant="authSubmit" type="submit" disabled={isBusy}>
                 {isLoading ? 'Signing in...' : challenge?.kind === 'code' ? 'Verify code'
                   : challenge?.kind === 'new-password' ? 'Set password' : 'Login'}
-              </button>
+              </ElementButton>
               {!challenge && (
                 <p className={styles.footerText}>
                   Don&apos;t have an account?{' '}
@@ -276,7 +276,7 @@ export function Login({
                   </Link>
                 </p>
               )}
-            </form>
+            </Form>
           )}
         </div>
         <Toast

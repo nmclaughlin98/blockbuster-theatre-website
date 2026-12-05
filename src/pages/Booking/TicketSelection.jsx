@@ -12,7 +12,7 @@ import {
   validateCheckout,
 } from '../../api/booking-api';
 import { movieSlug } from '../../components/MoviePoster';
-import { DatePicker, DirectionalButton, ShowtimeChip } from '../../components';
+import { DatePicker, DirectionalButton, ElementButton, Select, ShowtimeChip } from '../../components';
 import styles from './BookingPage.module.css';
 import { AvailabilityIndicator } from './AvailabilityIndicator';
 import { getFirstAvailableDate, getSingleAvailableShowtime } from '../../utils/booking-showtrime-utils';
@@ -533,9 +533,9 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
       />
       <div className="form-group">
         <label htmlFor="booking-movie">Select Film or Special Offer</label>
-        <select
+        <Select
+          variant="bookingControl"
           id="booking-movie"
-          className="form-control sort-select"
           aria-busy={selectionLoading}
           disabled={selectionLoading}
           value={selectedSelection ? selectionKey(selectedSelection) : ''}
@@ -555,7 +555,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
               <option value={selectionKey(item)} key={selectionKey(item)}>{selectionDisplayLabel(item)}</option>
             ))}
           </optgroup>
-        </select>
+        </Select>
         {selectionError && <p className="form-notice" role="alert">{selectionError}</p>}
         {!selectionLoading && !selectionError && !selections.length
           && <p className="form-notice" role="status">No films or special offers are currently available.</p>}
@@ -566,7 +566,6 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
           <DatePicker
             variant="booking"
             id="booking-date"
-            className="form-control"
             selected={toCalendarDate(date)}
             minDate={toCalendarDate(dates[0]?.isoDate)}
             maxDate={toCalendarDate(dates.at(-1)?.isoDate)}
@@ -610,7 +609,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
           {calendarAvailabilityError && (
             <p className="form-notice" role="alert">
               Could not load date availability: {calendarAvailabilityError}{' '}
-              <button
+              <ElementButton
                 className="booking-calendar-retry"
                 type="button"
                 onClick={() => {
@@ -621,7 +620,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
                 }}
               >
                 Retry
-              </button>
+              </ElementButton>
             </p>
           )}
           {!dates.length && (
@@ -725,7 +724,8 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
         </div>
       </div>
       <DirectionalButton
-        className={`form-button booking-continue-button${bookingStepLoading ? ' is-loading' : ''}`}
+        variant={['primary', 'bookingAction', 'bookingContinue']}
+        className={bookingStepLoading ? 'is-loading' : ''}
         direction="next"
         onClick={continueToSeats}
         disabled={bookingStepLoading}

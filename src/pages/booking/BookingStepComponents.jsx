@@ -1,4 +1,4 @@
-import { DirectionalButton } from '../../components';
+import { DirectionalButton, Heading } from '../../components';
 
 const steps = ['Tickets', 'Select Seats', 'Guest Info', 'Review', 'Confirmed'];
 
@@ -22,7 +22,7 @@ export function ProgressBar({ currentStep: rawStep, skipGuestInfo = false }) {
 }
 
 export function StepHeader({ title, description }) {
-  return <div className="step-header"><h2>{title}</h2><p>{description}</p></div>;
+  return <div className="step-header"><Heading level={2} variant="bookingStepTitle">{title}</Heading><p>{description}</p></div>;
 }
 
 export function BookingLoader({ children, className = 'booking-loading' }) {
@@ -37,8 +37,8 @@ export function BookingLoader({ children, className = 'booking-loading' }) {
 export function StepActions({ onBack, onContinue, continueLabel, continueDisabled = false }) {
   return (
     <div className="form-actions">
-      <DirectionalButton className="form-button previous" direction="previous" onClick={onBack}>Back</DirectionalButton>
-      <DirectionalButton className="form-button" direction="next" onClick={onContinue} disabled={continueDisabled}>{continueLabel}</DirectionalButton>
+      <DirectionalButton variant={['primary', 'bookingAction']} direction="previous" onClick={onBack}>Back</DirectionalButton>
+      <DirectionalButton variant={['primary', 'bookingAction']} direction="next" onClick={onContinue} disabled={continueDisabled}>{continueLabel}</DirectionalButton>
     </div>
   );
 }

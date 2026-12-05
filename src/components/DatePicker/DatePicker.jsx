@@ -1,14 +1,15 @@
 import { forwardRef } from 'react';
 import ReactDatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import { Input } from '../forms';
 import styles from './DatePicker.module.css';
 
 function joinClassNames(...classNames) {
   return classNames.filter(Boolean).join(' ');
 }
 
-const DatePickerInput = forwardRef(function DatePickerInput({ value, ...props }, ref) {
-  return <input {...props} ref={ref} value={value ?? ''} />;
+const DatePickerInput = forwardRef(function DatePickerInput({ value, inputVariant, ...props }, ref) {
+  return <Input {...props} ref={ref} variant={['datePickerInput', inputVariant]} value={value ?? ''} />;
 });
 
 export function DatePicker({
@@ -18,7 +19,7 @@ export function DatePicker({
   calendarIconClassName,
   wrapperClassName,
   inputMode,
-  customInput = <DatePickerInput inputMode={inputMode} />,
+  customInput,
   formatWeekDay = (dayName) => dayName.slice(0, 3),
   onChangeRaw,
   onKeyDown,
@@ -30,6 +31,12 @@ export function DatePicker({
   const variantClass = variant ? `date-picker--${variant}` : '';
   const calendarVariantClass = variant ? `date-picker-calendar--${variant}` : '';
   const disabledClass = props.disabled ? 'date-picker__wrapper--disabled' : '';
+  const datePickerInput = customInput ?? (
+    <DatePickerInput
+      inputMode={inputMode}
+      inputVariant={variant === 'booking' ? 'bookingControl' : undefined}
+    />
+  );
   const handleChangeRaw = (event, ...args) => {
     onChangeRaw?.(event, ...args);
     if (event?.type === 'change' && !event.defaultPrevented) event.preventDefault();
@@ -48,7 +55,7 @@ export function DatePicker({
       calendarClassName={joinClassNames(styles['date-picker__calendar'], calendarVariantClass, calendarClassName)}
       calendarIconClassName={joinClassNames(styles['date-picker__calendar-icon'], calendarIconClassName)}
       wrapperClassName={joinClassNames(styles['date-picker__wrapper'], disabledClass, wrapperClassName)}
-      customInput={customInput}
+      customInput={datePickerInput}
       formatWeekDay={formatWeekDay}
       onChangeRaw={handleChangeRaw}
       onKeyDown={handleKeyDown}

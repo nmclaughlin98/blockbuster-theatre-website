@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { movieId, movieSlug } from '../MoviePoster';
-import { DirectionalButton, TrailerModal } from '../../components';
+import { DirectionalButton, ElementButton, Heading, TrailerModal } from '../../components';
 import styles from './HeroCarousel.module.css';
 
 const canHover = () =>
@@ -130,32 +130,34 @@ export function HeroCarousel({ movies }) {
                     <div className={styles.overlay} aria-hidden="true" />
                     {activeMovie && (
                         <div key={movieId(activeMovie)} className={styles.caption}>
-                            <h2>{activeMovie.title}</h2>
+                            <Heading level={2} variant="heroCarouselTitle">{activeMovie.title}</Heading>
                             <p>{activeMovie.tagline}</p>
                             <div className={styles.actions}>
-                                <Link
-                                    className="button"
+                                <ElementButton
+                                    as={Link}
+                                    variant={['primary', 'heroCarouselAction']}
                                     to={`/book-now?movie=${encodeURIComponent(movieSlug(activeMovie))}`}
                                     onClick={(e) => e.currentTarget.blur()}
                                 >
                                     Book Tickets
-                                </Link>
+                                </ElementButton>
                                 {activeMovie.trailer && (
-                                    <button
+                                    <ElementButton
+                                        variant={['primary', 'glass', 'heroCarouselAction']}
                                         type="button"
-                                        className={`button ${styles.btnSecondary}`}
                                         onClick={(e) => handleBlurClick(e, () => setTrailerUrl(activeMovie.trailer))}
                                     >
                                         Watch Trailer
-                                    </button>
+                                    </ElementButton>
                                 )}
-                                <Link
-                                    className="button btn-glass"
+                                <ElementButton
+                                    as={Link}
+                                    variant={['primary', 'glass', 'heroCarouselAction']}
                                     to={`/movie/${encodeURIComponent(movieSlug(activeMovie))}`}
                                     onClick={(e) => e.currentTarget.blur()}
                                 >
                                     More Info
-                                </Link>
+                                </ElementButton>
                             </div>
                         </div>
                     )}

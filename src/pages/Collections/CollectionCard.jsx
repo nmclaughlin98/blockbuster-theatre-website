@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CollectionArtwork } from './CollectionArtwork';
+import { Heading } from '../../components';
 
 function formatLastUpdated(value) {
   if (!value) return null;
@@ -24,7 +25,7 @@ export function CollectionCard({ collection }) {
         />
       </div>
       <div className="collection-card-content">
-        <h2>{collection.collectionName}</h2>
+        <Heading level={2} variant="collectionCardTitle">{collection.collectionName}</Heading>
         <p>{collection.description || 'Description unavailable.'}</p>
       </div>
     </Link>
