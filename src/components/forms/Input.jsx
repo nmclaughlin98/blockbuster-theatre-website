@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import styles from './FormElements.module.css';
+import styles from './Input.module.css';
 
 function joinClasses(...classNames) {
   return classNames.filter(Boolean).join(' ');

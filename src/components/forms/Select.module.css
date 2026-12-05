@@ -1,0 +1,68 @@
+.select {
+  max-width: 100%;
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: max(16px, 1rem);
+  outline: none;
+  transition: all var(--transition);
+  touch-action: manipulation;
+  max-height: 300px;
+}
+
+.select:focus {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.select option {
+  background: #1a1d2e;
+  color: #fff;
+}
+
+/* Origin: src/pages/Booking/BookingPage.module.css .form-control. */
+.bookingControl {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: max(16px, 1rem);
+  outline: none;
+  transition: all var(--transition);
+  touch-action: manipulation;
+  min-height: 50px;
+  max-height: 300px;
+}
+
+/* Origin: src/pages/NowShowing/NowShowing.module.css .sort-select. */
+.nowShowingSort {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 44px 14px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.nowShowingSort:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.nowShowingSort:focus {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 0 3px rgba(255, 51, 75, 0.16), 0 0 18px rgba(255, 51, 75, 0.12);
+}

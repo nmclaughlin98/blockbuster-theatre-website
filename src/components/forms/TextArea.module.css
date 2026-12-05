@@ -1,0 +1,21 @@
+.textarea {
+  max-width: 100%;
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: max(16px, 1rem);
+  outline: none;
+  transition: all var(--transition);
+  touch-action: manipulation;
+  max-height: 300px;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.textarea:focus {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 16px var(--accent-glow);
+}

@@ -1,4 +1,4 @@
-import styles from './FormElements.module.css';
+import styles from './Form.module.css';
 
 function joinClasses(...classNames) {
   return classNames.filter(Boolean).join(' ');
