@@ -49,7 +49,7 @@ export function Home() {
           collection.isActive !== false && movies.length > 0 && (
             <MovieSection
               key={collectionId}
-              title={collection.name}
+              title={collection.collectionName}
               movies={movies}
               viewAllHref={`/collection/${encodeURIComponent(collectionId)}`}
               viewAllLabel="View Collection"

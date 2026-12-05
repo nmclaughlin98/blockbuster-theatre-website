@@ -1,4 +1,4 @@
-/* Collection Detail page styles, scoped to this page. */
+/* Collection MovieDetail page styles, scoped to this page. */
 .root :global(.collection-movies),
 .root :global(.collection-empty-state) {
     padding: var(--section-space) var(--page-gutter-base);

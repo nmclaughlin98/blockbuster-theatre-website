@@ -32,7 +32,7 @@ export function MovieCard({ movie, comingSoon = false }) {
                 />
                 <div className={styles.overlay}>
                     <div className={styles.overlayText}>{movie.title}</div>
-                    {comingSoon ? <Countdown movie={movie} /> : <div className={styles.runtime}>{movie.runtime || 0} mins</div>}
+                    <div className={styles.runtime}>{movie.runtime || 0} mins</div>
                 </div>
             </Link>
         </div>

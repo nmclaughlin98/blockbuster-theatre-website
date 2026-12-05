@@ -1,8 +1,8 @@
 export function CollectionArtwork({ collection, className, alt }) {
-  const imageUrl = collection.backdropUrl || collection.posterUrl;
+  const imageUrl = collection.heroImageUrl || collection.posterUrl;
   if (!imageUrl) return null;
 
-  const fallbackUrl = collection.backdropUrl && collection.posterUrl
+  const fallbackUrl = collection.heroImageUrl && collection.posterUrl
     ? collection.posterUrl
     : '';
 
