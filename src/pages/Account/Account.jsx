@@ -294,7 +294,7 @@ function BookingListContent({
                   {view === 'upcoming' && (
                     <>
                       <HeroButton
-                        variant="secondary"
+                        variant="glass"
                         shape="rounded"
                         leftIcon={<DownloadIcon />}
                         disabled={downloadStates[booking.bookingId]?.downloading || !booking.bookingRef || !booking.bookingId}
