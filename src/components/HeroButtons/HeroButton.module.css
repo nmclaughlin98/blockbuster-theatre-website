@@ -23,6 +23,21 @@
   outline-offset: 2px;
 }
 
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: currentColor;
+}
+
+.icon svg {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 2.5;
+}
+
 .primary {
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.15);

@@ -13,6 +13,8 @@ export const HeroButton = forwardRef(function HeroButton({
   variant,
   className = '',
   type = 'button',
+  leftIcon,
+  rightIcon,
   children,
   ...props
 }, ref) {
@@ -27,7 +29,9 @@ export const HeroButton = forwardRef(function HeroButton({
         .join(' ')}
       {...props}
     >
+      {leftIcon && <span className={styles.icon}>{leftIcon}</span>}
       {children}
+      {rightIcon && <span className={styles.icon}>{rightIcon}</span>}
     </Component>
   );
 });

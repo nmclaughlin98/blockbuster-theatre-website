@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MovieGrid } from '../../components/MoviePoster';
-import { ButtonLink, SectionHeader } from '../../components';
+import { HeroButton, SectionHeader } from '../../components';
 import { ChevronRightIcon } from '../../components/Button/icons';
 
 export function MovieSection({
@@ -43,9 +43,9 @@ export function MovieSection({
         className="movie-section-header"
         headingVariant={['sectionHeaderTitle', 'homeMovieSectionTitle']}
       >
-        <ButtonLink as={Link} to={viewAllHref} variant="glass" shape="rounded" rightIcon={<ChevronRightIcon />}>
+        <HeroButton as={Link} to={viewAllHref} variant="glass" rightIcon={<ChevronRightIcon />}>
           {viewAllLabel}
-        </ButtonLink>
+        </HeroButton>
       </SectionHeader>
       <MovieGrid movies={movies.slice(0, visibleCount)} containerRef={gridRef} />
     </section>

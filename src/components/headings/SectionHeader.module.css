@@ -3,7 +3,6 @@
     align-items: flex-end;
     justify-content: space-between;
     margin-bottom: 32px;
-    border-bottom: 1px solid var(--border-subtle);
     padding-bottom: 20px;
     flex-wrap: wrap;
     gap: clamp(1rem, 2vw, 1.5rem);
