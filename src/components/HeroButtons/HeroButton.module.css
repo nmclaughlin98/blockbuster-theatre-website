@@ -101,6 +101,76 @@
   width: 100%;
 }
 
+.seatControl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: clamp(25px, 4vw, 40px);
+  height: clamp(25px, 4vw, 40px);
+  padding: 0;
+  border: 0;
+  border-radius: 8px 8px 4px 4px;
+  background: #2a2f45;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.seatControl:disabled {
+  cursor: not-allowed;
+}
+
+.seatControl:not(:disabled):hover:not(:global(.booked-seat)):not(:global(.selected-seat)) {
+  background: #3e4668;
+  transform: scale(1.15);
+}
+
+.seatControl:global(.booked-seat) {
+  background: #181922;
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.seatControl:global(.booked-seat)::after {
+  content: '×';
+  color: #64748b;
+  font-size: 1.5rem;
+}
+
+.seatControl:global(.seat-accessible) {
+  background: #1e3a5f;
+}
+
+.seatControl:global(.my-booked-seat) {
+  background: #176b62;
+  opacity: 0.9;
+}
+
+.seatControl:global(.my-booked-seat)::after {
+  content: '✓';
+  color: #c8fff3;
+  font-size: 1.15rem;
+}
+
+.seatControl:global(.selected-seat) {
+  background: var(--accent-red);
+  box-shadow: 0 0 12px rgba(207, 85, 101, 0.3);
+}
+
+@media (max-width: 480px) {
+  .seatControl {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    height: clamp(1.25rem, 7vw, 2rem);
+    aspect-ratio: 1;
+  }
+}
+
 @media (max-width: 650px) {
   .heroCarouselAction {
     width: 100%;

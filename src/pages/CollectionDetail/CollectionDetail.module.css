@@ -9,6 +9,10 @@
     margin: 0 auto;
 }
 
+.backToCollectionsButton {
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
 .root :global(.collection-detail-image) {
     position: absolute;
     inset: 0;

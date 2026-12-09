@@ -3,6 +3,7 @@ import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { MovieGrid } from '../../components/MoviePoster';
 import { HeroButton, Heading, Layout, SectionHeader } from '../../components';
+import { ChevronLeftIcon } from '../../components/Button/icons';
 import { CollectionArtwork } from '../Collections/CollectionArtwork';
 import { sortMoviesByReleaseDate } from '../Collections/collectionSort';
 import { useCollection } from '../Collections/useCollection';
@@ -62,8 +63,9 @@ export function CollectionDetail() {
               <HeroButton
                 to="/now-showing?view=collections"
                 as={Link}
-                direction="previous"
-                variant={['glass', 'collectionBack']}
+                variant="glass"
+                leftIcon={<ChevronLeftIcon />}
+                className={styles.backToCollectionsButton}
               >
                 Back to Collections
               </HeroButton>

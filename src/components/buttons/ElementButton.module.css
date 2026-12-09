@@ -455,11 +455,6 @@
   margin-top: 0.25rem;
 }
 
-/* Origin: src/pages/CollectionDetail/CollectionDetail.module.css .collection-back-button. */
-.collectionBack {
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-}
-
 @media (max-width: 380px) {
   .heroCarouselAction {
     display: none;
