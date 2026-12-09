@@ -282,7 +282,9 @@ function BookingListContent({
                 </div>
                 <div className={styles.bookingActions}>
                   <HeroButton
-                    variant={view === 'upcoming' ? 'primary' : 'glass'}
+                    variant={view === 'upcoming'
+                      ? ['primary', 'bookingCardAction']
+                      : ['glass', 'bookingCardAction']}
                     shape="rounded"
                     disabled={view === 'upcoming' && !booking.bookingRef}
                     leftIcon={<EyeIcon />}
@@ -293,7 +295,7 @@ function BookingListContent({
                   {view === 'upcoming' && (
                     <>
                       <HeroButton
-                        variant="glass"
+                        variant={['glass', 'bookingCardAction']}
                         shape="rounded"
                         leftIcon={<DownloadIcon />}
                         disabled={downloadStates[booking.bookingId]?.downloading || !booking.bookingRef || !booking.bookingId}

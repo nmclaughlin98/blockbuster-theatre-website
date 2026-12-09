@@ -200,3 +200,10 @@
     font-size: 0.8rem;
   }
 }
+
+.bookingCardAction {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.75rem;
+}
