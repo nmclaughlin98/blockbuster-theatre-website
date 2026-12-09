@@ -1,5 +1,5 @@
 import { SkeletonBlock } from '../../components/SkeletonBlock/SkeletonBlock';
-import headerStyles from '../../components/SectionHeader/SectionHeader.module.css';
+import headerStyles from '../../components/Headers/SectionHeader.module.css';
 import { CollectionGridSkeleton } from '../shared/CollectionGridSkeleton';
 import { MovieGridSkeleton } from '../shared/MovieGridSkeleton';
 import styles from '../shared/PageSkeletons.module.css';
