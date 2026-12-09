@@ -9,7 +9,6 @@ import {
     SectionHeader,
     Select,
 } from '../../components';
-import { ChevronRightIcon } from '../../components/Button/icons';
 import { CollectionsView } from '../Collections/Collections';
 import { NowShowingSkeleton } from './NowShowingSkeleton';
 import { NowShowingSwitch } from './NowShowingSwitch';
@@ -144,7 +143,7 @@ export function NowShowing({ initialView }) {
                         : 'Discover connected stories and films gathered together.'}
                 >
                     {view === 'movies' && (
-                        <HeroButton as={Link} to="/timetable" variant="glass" rightIcon={<ChevronRightIcon />}>
+                        <HeroButton as={Link} to="/timetable" variant="glass" direction="next">
                             View Timetable
                         </HeroButton>
                     )}
