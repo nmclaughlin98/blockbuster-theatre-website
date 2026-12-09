@@ -301,7 +301,7 @@
 .bookingText p {
     margin: 0.2rem 0;
     color: var(--text-secondary);
-    font-size: 0.85rem;
+    font-size: .85rem;
 }
 
 .bookingActions {
