@@ -212,3 +212,16 @@
   width: clamp(1rem, 2vw, 1.2rem);
   height: clamp(1rem, 2vw, 1.2rem);
 }
+
+@media (max-width: 400px) {
+  .bookingCardAction {
+    gap: 0.25rem;
+    padding: 0.45rem 0.4rem;
+    font-size: clamp(0.65rem, 3vw, 0.75rem);
+  }
+
+  .bookingCardAction .icon svg {
+    width: 1em;
+    height: 1em;
+  }
+}
