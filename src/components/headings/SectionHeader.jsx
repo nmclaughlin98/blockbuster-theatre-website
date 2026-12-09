@@ -15,14 +15,20 @@ export function SectionHeader({
   children,
 }) {
   const headerClassName = [styles['section-header'], className].filter(Boolean).join(' ');
-  const titleClassName = [styles.title, ...getVariantClasses(headingVariant)].join(' ');
+  const titleClassName = [styles.heading, ...getVariantClasses(headingVariant)].join(' ');
+  const titleContent = (
+    <>
+      <span className={styles.accent} aria-hidden="true" />
+      <span className={styles.titleText}>{title}</span>
+    </>
+  );
 
   return (
     <div className={headerClassName}>
       {description == null
-        ? <Heading level={headingLevel} variant={headingVariant} className={titleClassName}>{title}</Heading>
+        ? <Heading level={headingLevel} variant={headingVariant} className={titleClassName}>{titleContent}</Heading>
         : <div className={styles.content}>
-          <Heading level={headingLevel} variant={headingVariant} className={titleClassName}>{title}</Heading>
+          <Heading level={headingLevel} variant={headingVariant} className={titleClassName}>{titleContent}</Heading>
           <p className={styles.description}>{description}</p>
         </div>}
       {children}

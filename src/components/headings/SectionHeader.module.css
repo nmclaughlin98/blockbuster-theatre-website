@@ -17,10 +17,30 @@
     min-width: 0;
 }
 
-.sectionHeaderTitle {
+.heading {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
+}
+
+.titleText {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.accent {
+    display: block;
+    align-self: stretch;
+    flex: 0 0 6px;
+    width: 6px;
+    margin-block: -0.05em;
+    border-radius: var(--radius-full);
+    background: var(--accent-red);
+    transform: translateY(0.05em);
+}
+
+.sectionHeaderTitle {
     margin: 0;
     color: #fff;
     font-family: var(--font-display);
@@ -33,17 +53,6 @@
     text-box-edge: cap alphabetic;
 }
 
-.sectionHeaderTitle::before {
-    display: inline-block;
-    flex: 0 0 6px;
-    width: 6px;
-    height: 1.1em;
-    border-radius: var(--radius-full);
-    background: var(--accent-red);
-    content: '';
-    transform: translateY(0.05em);
-}
-
 .homeMovieSectionTitle {
     flex: 1 1 auto;
     min-width: 0;
@@ -51,24 +60,11 @@
 }
 
 .homeOfferTitle {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     color: #fff;
     font-family: var(--font-display);
     font-size: clamp(2rem, 3.5vw, 2.7rem);
     letter-spacing: 0.03em;
     text-transform: uppercase;
-}
-
-.homeOfferTitle::before {
-    display: inline-block;
-    width: 6px;
-    height: 0.85em;
-    border-radius: var(--radius-full);
-    background: var(--accent-red);
-    content: '';
-    transform: translateY(0.05em);
 }
 
 .content {
