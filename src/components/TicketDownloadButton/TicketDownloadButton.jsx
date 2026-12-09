@@ -63,7 +63,7 @@ export function TicketDownloadButton({
     <>
       <HeroButton
         variant="secondary"
-        shape="pill"
+        shape="rounded"
         leftIcon={<DownloadIcon />}
         disabled={downloading || !booking.bookingRef || !booking.bookingId}
         onClick={handleDownload}

@@ -219,7 +219,7 @@ function BookingListContent({
                 <div className={styles.bookingActions}>
                   <HeroButton
                     variant={view === 'upcoming' ? 'primary' : 'secondary'}
-                    shape="pill"
+                    shape="rounded"
                     disabled={view === 'upcoming' && !booking.bookingRef}
                     leftIcon={<EyeIcon />}
                     onClick={() => setSelectedBooking(booking)}

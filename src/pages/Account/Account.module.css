@@ -314,11 +314,6 @@
 .ticketActionButton {
     flex: 1 1 9rem;
     min-width: min(100%, 9rem);
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 0.75rem;
-    padding: 0.5rem 0.9rem;
 }
 
 .ticketButtonPrimary:not(:disabled) {
