@@ -63,6 +63,7 @@
 
 .homeMovieSectionTitle::before {
   height: 0.85em;
+  transform: translateY(0.05em);
 }
 
 /* Origin: src/pages/Home/Home.module.css .offers > h1. */
