@@ -19,6 +19,12 @@
     touch-action: manipulation;
 }
 
+.timetablePrint {
+    white-space: nowrap;
+    margin-left: auto;
+    touch-action: manipulation;
+}
+
 .root :global(.day-tabs) {
     display: flex;
     flex-wrap: wrap;

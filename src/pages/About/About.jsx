@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import {
   ElementButton,
   Form,
+  HeroButton,
   Heading,
   Input,
   Layout,
@@ -120,9 +121,14 @@ function ContactCard() {
           <label htmlFor="contact-message">Message</label>
           <TextArea name="message" id="contact-message" rows="4" placeholder="How can we help?" required />
         </div>
-        <ElementButton type="submit" variant={['primary', 'contactSubmit']}>
-          Send Message <span className="material-symbols-outlined" aria-hidden="true">send</span>
-        </ElementButton>
+        <HeroButton
+          type="submit"
+          variant="primary"
+          className={styles.contactSubmit}
+          rightIcon={<span className="material-symbols-outlined" aria-hidden="true">send</span>}
+        >
+          Send Message
+        </HeroButton>
         {submitted && (
           <p className="form-notice" role="status">
             This contact form is not connected to a message service. Please call the box office on 028 7147 2869.

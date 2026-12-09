@@ -5,6 +5,7 @@ import { movieId, movieSlug } from '../../components/MoviePoster';
 import {
     CenteredHeadingBlock,
     ElementButton,
+    HeroButton,
     Input,
     Layout,
     ShowtimeChip,
@@ -89,11 +90,16 @@ function TimetableControls({ days, day, search, onDayChange, onSearch, onDownloa
                         placeholder="Enter a movie title..."
                     />
                 </div>
-                <ElementButton variant={['primary', 'glass', 'timetablePrint']} type="button" onClick={onDownload}
-                    disabled={disabled}>
+                <HeroButton
+                    variant="glass"
+                    className={styles.timetablePrint}
+                    type="button"
+                    onClick={onDownload}
+                    disabled={disabled}
+                    rightIcon={<span className="material-symbols-outlined" aria-hidden="true">download</span>}
+                >
                     {downloading ? 'Preparing...' : 'View Timetable PDF'}
-                    <span className="material-symbols-outlined">download</span>
-                </ElementButton>
+                </HeroButton>
                 {downloadMessage &&
                     <span
                         className={`timetable-download-status ${downloadError ? 'error' : ''}`}

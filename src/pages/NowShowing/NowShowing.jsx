@@ -3,13 +3,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { MovieGrid } from '../../components/MoviePoster';
 import {
-    DirectionalButton,
     ElementButton,
+    HeroButton,
     Input,
     Layout,
     SectionHeader,
     Select,
 } from '../../components';
+import { ChevronRightIcon } from '../../components/Button/icons';
 import { CollectionsView } from '../Collections/Collections';
 import { NowShowingSkeleton } from './NowShowingSkeleton';
 import { NowShowingSwitch } from './NowShowingSwitch';
@@ -144,9 +145,9 @@ export function NowShowing({ initialView }) {
                         : 'Discover connected stories and films gathered together.'}
                 >
                     {view === 'movies' && (
-                        <DirectionalButton as={Link} to="/timetable" direction="next" variant="glass">
+                        <HeroButton as={Link} to="/timetable" variant="glass" rightIcon={<ChevronRightIcon />}>
                             View Timetable
-                        </DirectionalButton>
+                        </HeroButton>
                     )}
                 </SectionHeader>
                 <NowShowingSwitch current={view} onChange={changeView} />

@@ -450,12 +450,6 @@
   transform: none;
 }
 
-/* Origin: src/pages/About/About.module.css .contact-submit. */
-.contactSubmit {
-  width: 100%;
-  margin-top: 10px;
-}
-
 /* Origin: src/pages/Collections/Collections.module.css collection error action. */
 .collectionRetry {
   margin-top: 0.25rem;
@@ -629,13 +623,6 @@
   color: #fff;
   box-shadow: 0 10px 22px rgba(255, 51, 75, 0.28);
   outline: none;
-}
-
-/* Origin: src/pages/Timetable/Timetable.module.css .print-pdf-btn. */
-.timetablePrint {
-  white-space: nowrap;
-  margin-left: auto;
-  touch-action: manipulation;
 }
 
 /* Origin: src/components/Header/Header.module.css .hamburger. */
