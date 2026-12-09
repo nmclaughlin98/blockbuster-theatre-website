@@ -17,7 +17,6 @@ export { MovieGridSkeleton } from '../pages/shared/MovieGridSkeleton';
 export { ShowtimeChip } from './ShowtimeChip/ShowtimeChip';
 export { TicketModal } from './TicketModal/TicketModal';
 export { OfferCard } from './OfferCard/OfferCard';
-export { TicketDownloadButton } from './TicketDownloadButton/TicketDownloadButton';
 export { TicketPass } from './TicketPass/TicketPass';
 export { TicketQRCode } from './TicketQRCode/TicketQRCode';
 export { TrailerModal } from './TrailerModal/TrailerModal';

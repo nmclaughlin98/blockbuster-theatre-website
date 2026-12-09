@@ -4,6 +4,7 @@ import { useConfig } from '../../context/ConfigContext';
 import {
   COGNITO_AUTH_STATE_CHANGE_EVENT,
   cognitoAuth,
+  getCognitoAccessToken,
   getCognitoFullName,
 } from '../../auth/cognitoAuth';
 import {
@@ -11,11 +12,11 @@ import {
   Heading,
   Input,
   Layout,
-  TicketDownloadButton,
   TicketModal,
   UserAvatar,
 } from '../../components';
-import { EyeIcon } from '../../components/Button/icons';
+import { DownloadIcon, EyeIcon } from '../../components/Button/icons';
+import { MOVIES_API_URL } from '../../config';
 import { getPosterUrl } from '../../utils/post-image-utils';
 import { getAccountBookings, getMovieDetail } from '../../api/booking-api';
 import styles from './Account.module.css';
@@ -57,6 +58,38 @@ function getProfile(session) {
     phone: readClaim(claims.phone_number),
     memberSince: readClaim(claims.member_since),
   };
+}
+
+async function downloadTicket(booking) {
+  if (!booking.bookingId) throw new Error('A booking ID is required to download a ticket.');
+
+  const accessToken = await getCognitoAccessToken();
+  if (!accessToken) throw new Error('You must be logged in to download a ticket.');
+
+  const response = await fetch(
+    `${MOVIES_API_URL}/bookings/${booking.bookingId}/ticket`,
+    {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    },
+  );
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Failed to download ticket: ${response.status} ${errorText}`);
+  }
+
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${booking.bookingRef.replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 100) || 'ticket'}.pdf`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 }
 
 function Profile({ profile }) {
@@ -187,8 +220,39 @@ function BookingListContent({
   view,
   setSelectedBooking,
   maxItems,
+  downloadTicketFile,
 }) {
+  const [downloadStates, setDownloadStates] = useState({});
   const displayedBookings = maxItems === undefined ? bookings : bookings.slice(0, maxItems);
+
+  async function handleTicketDownload(booking) {
+    if (!booking.bookingId || !booking.bookingRef || downloadStates[booking.bookingId]?.downloading) return;
+
+    setDownloadStates((previous) => ({
+      ...previous,
+      [booking.bookingId]: { downloading: true, error: '' },
+    }));
+
+    try {
+      await downloadTicketFile(booking);
+    } catch (error) {
+      console.error('Unable to download ticket.', error);
+      setDownloadStates((previous) => ({
+        ...previous,
+        [booking.bookingId]: {
+          downloading: false,
+          error: 'Could not download your ticket. Please try again.',
+        },
+      }));
+      return;
+    }
+
+    setDownloadStates((previous) => ({
+      ...previous,
+      [booking.bookingId]: { downloading: false, error: '' },
+    }));
+  }
+
   return (
     <div className={styles.bookingContent}>
       {account.status === 'bookings-loading' && (
@@ -228,11 +292,23 @@ function BookingListContent({
                     {view === 'upcoming' ? 'View ticket' : 'View details'}
                   </HeroButton>
                   {view === 'upcoming' && (
-                    <TicketDownloadButton
-                      booking={booking}
-                      className={styles.ticketActionButton}
-                      errorClassName={styles.downloadError}
-                    />
+                    <>
+                      <HeroButton
+                        variant="secondary"
+                        shape="rounded"
+                        leftIcon={<DownloadIcon />}
+                        disabled={downloadStates[booking.bookingId]?.downloading || !booking.bookingRef || !booking.bookingId}
+                        onClick={() => handleTicketDownload(booking)}
+                        className={styles.ticketActionButton}
+                      >
+                        {downloadStates[booking.bookingId]?.downloading ? 'Downloading...' : 'Download ticket'}
+                      </HeroButton>
+                      {downloadStates[booking.bookingId]?.error && (
+                        <p className={styles.downloadError} role="alert">
+                          {downloadStates[booking.bookingId].error}
+                        </p>
+                      )}
+                    </>
                   )}
                 </div>
                 {view === 'upcoming' && !booking.bookingRef && <p className={styles.note}>No booking reference is available for this ticket.</p>}
@@ -245,7 +321,9 @@ function BookingListContent({
   );
 }
 
-function OverviewBookingsCard({ account, bookings, posters, view, setView, setSelectedBooking }) {
+function OverviewBookingsCard({
+  account, bookings, posters, view, setView, setSelectedBooking, downloadTicketFile,
+}) {
   return (
     <section className={styles.bookingsCard} aria-labelledby="bookings-heading">
       <div className={styles.cardHeader}>
@@ -261,12 +339,15 @@ function OverviewBookingsCard({ account, bookings, posters, view, setView, setSe
         view={view}
         setSelectedBooking={setSelectedBooking}
         maxItems={3}
+        downloadTicketFile={downloadTicketFile}
       />
     </section>
   );
 }
 
-function AllBookingsCard({ account, bookings, posters, view, setView, setSelectedBooking }) {
+function AllBookingsCard({
+  account, bookings, posters, view, setView, setSelectedBooking, downloadTicketFile,
+}) {
   return (
     <section className={styles.bookingsCard} aria-labelledby="bookings-heading">
       <div className={styles.cardHeader}>
@@ -279,6 +360,7 @@ function AllBookingsCard({ account, bookings, posters, view, setView, setSelecte
         posters={posters}
         view={view}
         setSelectedBooking={setSelectedBooking}
+        downloadTicketFile={downloadTicketFile}
       />
     </section>
   );
@@ -288,6 +370,7 @@ export function Account({
   authClient = cognitoAuth,
   loadBookings = getAccountBookings,
   loadMovieDetail = getMovieDetail,
+  downloadTicketFile = downloadTicket,
   onSignedOut,
 } = {}) {
   const { config } = useConfig();
@@ -476,6 +559,7 @@ export function Account({
                 view={view}
                 setView={setView}
                 setSelectedBooking={setSelectedBooking}
+                downloadTicketFile={downloadTicketFile}
               />
             </div>
           ) : activeTab === 'bookings' ? (
@@ -487,6 +571,7 @@ export function Account({
                 view={view}
                 setView={setView}
                 setSelectedBooking={setSelectedBooking}
+                downloadTicketFile={downloadTicketFile}
               />
             </div>
           ) : (
