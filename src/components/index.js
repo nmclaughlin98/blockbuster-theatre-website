@@ -10,7 +10,7 @@ export { DirectionalButton } from './DirectionalButton/DirectionalButton';
 export { Footer } from './Footer/Footer';
 export { Header } from './Header/Header';
 export { Layout } from './Layout/Layout';
-export { SectionHeader } from './Headers/SectionHeader';
+export { SectionHeader } from './headings';
 export { Heading } from './headings';
 export { Form, Input, Select, TextArea } from './forms';
 export { SkeletonBlock } from './SkeletonBlock/SkeletonBlock';

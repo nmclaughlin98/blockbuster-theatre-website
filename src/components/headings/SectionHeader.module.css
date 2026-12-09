@@ -37,7 +37,7 @@
     display: inline-block;
     flex: 0 0 6px;
     width: 6px;
-    height: 0.85em;
+    height: 1.1em;
     border-radius: var(--radius-full);
     background: var(--accent-red);
     content: '';

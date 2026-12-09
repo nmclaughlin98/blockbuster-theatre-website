@@ -1,4 +1,4 @@
-import { Heading } from '../headings';
+import { Heading } from './Heading';
 import styles from './SectionHeader.module.css';
 
 function getVariantClasses(variant) {
