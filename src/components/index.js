@@ -3,6 +3,7 @@ export { BackToTop } from './BackToTop/BackToTop';
 export { BookNowFab } from './BookNowFab/BookNowFab';
 export { Button, ButtonLink } from './Button';
 export { ElementButton } from './buttons';
+export { HeroButton } from './HeroButtons';
 export { CenteredHeadingBlock } from './CenteredHeadingBlock/CenteredHeadingBlock';
 export { DatePicker } from './DatePicker/DatePicker';
 export { DirectionalButton } from './DirectionalButton/DirectionalButton';

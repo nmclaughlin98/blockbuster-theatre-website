@@ -1,9 +1,5 @@
 import styles from './Heading.module.css';
 
-function joinClasses(...classNames) {
-  return classNames.filter(Boolean).join(' ');
-}
-
 function getVariantClasses(variant) {
   const variants = Array.isArray(variant) ? variant : [variant];
   return variants.map((name) => styles[name]);
@@ -22,7 +18,7 @@ export function Heading({
 
   return (
     <Tag
-      className={joinClasses(baseClass, ...getVariantClasses(variant), className)}
+      className={[baseClass ? baseClass : null, ...getVariantClasses(variant), className].filter(Boolean).join(' ')}
       {...props}
     >
       {children}

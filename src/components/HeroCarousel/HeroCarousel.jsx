@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { movieId, movieSlug } from '../MoviePoster';
-import { DirectionalButton, ElementButton, Heading, TrailerModal } from '../../components';
+import { DirectionalButton, HeroButton, Heading, TrailerModal } from '../../components';
 import styles from './HeroCarousel.module.css';
 
 const canHover = () =>
@@ -133,31 +133,31 @@ export function HeroCarousel({ movies }) {
                             <Heading level={2} variant="heroCarouselTitle">{activeMovie.title}</Heading>
                             <p>{activeMovie.tagline}</p>
                             <div className={styles.actions}>
-                                <ElementButton
+                                <HeroButton
                                     as={Link}
                                     variant={['primary', 'heroCarouselAction']}
                                     to={`/book-now?movie=${encodeURIComponent(movieSlug(activeMovie))}`}
                                     onClick={(e) => e.currentTarget.blur()}
                                 >
                                     Book Tickets
-                                </ElementButton>
+                                </HeroButton>
                                 {activeMovie.trailer && (
-                                    <ElementButton
+                                    <HeroButton
                                         variant={['primary', 'glass', 'heroCarouselAction']}
                                         type="button"
                                         onClick={(e) => handleBlurClick(e, () => setTrailerUrl(activeMovie.trailer))}
                                     >
                                         Watch Trailer
-                                    </ElementButton>
+                                    </HeroButton>
                                 )}
-                                <ElementButton
+                                <HeroButton
                                     as={Link}
                                     variant={['primary', 'glass', 'heroCarouselAction']}
                                     to={`/movie/${encodeURIComponent(movieSlug(activeMovie))}`}
                                     onClick={(e) => e.currentTarget.blur()}
                                 >
                                     More Info
-                                </ElementButton>
+                                </HeroButton>
                             </div>
                         </div>
                     )}

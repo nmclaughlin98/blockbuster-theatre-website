@@ -1,9 +1,5 @@
 import styles from './TextArea.module.css';
 
-function joinClasses(...classNames) {
-  return classNames.filter(Boolean).join(' ');
-}
-
 function getVariantClasses(variant) {
   const variants = Array.isArray(variant) ? variant : [variant];
   return variants.map((name) => styles[name]);
@@ -13,7 +9,7 @@ function getVariantClasses(variant) {
 export function TextArea({ variant, className = '', ...props }) {
   return (
     <textarea
-      className={joinClasses(styles.textarea, ...getVariantClasses(variant), className)}
+      className={[styles.textarea ? styles.textarea : null, ...getVariantClasses(variant), className].filter(Boolean).join(' ')}
       {...props}
     />
   );

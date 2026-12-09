@@ -1,10 +1,6 @@
 import { forwardRef } from 'react';
 import styles from './Input.module.css';
 
-function joinClasses(...classNames) {
-  return classNames.filter(Boolean).join(' ');
-}
-
 function getVariantClasses(variant) {
   const variants = Array.isArray(variant) ? variant : [variant];
   return variants.map((name) => styles[name]);
@@ -24,7 +20,7 @@ export const Input = forwardRef(function Input({
     <input
       ref={ref}
       type={type}
-      className={joinClasses(fieldClass, ...getVariantClasses(variant), className)}
+      className={[fieldClass ? fieldClass : null, ...getVariantClasses(variant), className].filter(Boolean).join(' ')}
       {...props}
     />
   );

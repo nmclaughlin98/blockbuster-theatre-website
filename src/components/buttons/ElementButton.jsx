@@ -1,10 +1,6 @@
 import { forwardRef } from 'react';
 import styles from './ElementButton.module.css';
 
-function joinClasses(...classNames) {
-  return classNames.filter(Boolean).join(' ');
-}
-
 function getVariantClasses(variant) {
   const variants = Array.isArray(variant) ? variant : [variant];
   return variants.map((name) => styles[name]);
@@ -25,7 +21,7 @@ export const ElementButton = forwardRef(function ElementButton({
     <Component
       ref={ref}
       {...componentProps}
-      className={joinClasses(styles.button, ...getVariantClasses(variant), className)}
+      className={[styles.button ? styles.button : null, ...getVariantClasses(variant), className].filter(Boolean).join(' ')}
       {...props}
     >
       {children}

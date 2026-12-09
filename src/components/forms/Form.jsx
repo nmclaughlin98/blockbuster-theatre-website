@@ -1,9 +1,5 @@
 import styles from './Form.module.css';
 
-function joinClasses(...classNames) {
-  return classNames.filter(Boolean).join(' ');
-}
-
 function getVariantClasses(variant) {
   const variants = Array.isArray(variant) ? variant : [variant];
   return variants.map((name) => styles[name]);
@@ -13,7 +9,7 @@ function getVariantClasses(variant) {
 // src/pages/Login/Signup.jsx, and src/pages/Booking/BookingPage.jsx.
 export function Form({ variant, className = '', children, ...props }) {
   return (
-    <form className={joinClasses(...getVariantClasses(variant), className)} {...props}>
+    <form className={[styles.form ? styles.form : null, ...getVariantClasses(variant), className].filter(Boolean).join(' ')} {...props}>
       {children}
     </form>
   );

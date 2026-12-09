@@ -1,9 +1,5 @@
 import styles from './Select.module.css';
 
-function joinClasses(...classNames) {
-  return classNames.filter(Boolean).join(' ');
-}
-
 function getVariantClasses(variant) {
   const variants = Array.isArray(variant) ? variant : [variant];
   return variants.map((name) => styles[name]);
@@ -13,7 +9,7 @@ function getVariantClasses(variant) {
 export function Select({ variant, className = '', children, ...props }) {
   return (
     <select
-      className={joinClasses(styles.select, ...getVariantClasses(variant), className)}
+      className={[styles.select ? styles.select : null, ...getVariantClasses(variant), className].filter(Boolean).join(' ')}
       {...props}
     >
       {children}
