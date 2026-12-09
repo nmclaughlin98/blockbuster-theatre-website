@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { movieId, movieSlug } from '../../components/MoviePoster';
 import {
     CenteredHeadingBlock,
-    ElementButton,
     HeroButton,
     Input,
     Layout,
@@ -59,7 +58,7 @@ function TimetableControls({ days, day, search, onDayChange, onSearch, onDownloa
         <div className="timetable-controls">
             <div className="day-tabs" role="tablist" aria-label="Showtimes by day">
                 {days.map((item) => (
-                    <ElementButton
+                    <HeroButton
                         variant="timetableDayTab"
                         key={item}
                         id={`timetable-tab-${item.toLowerCase()}`}
@@ -70,7 +69,7 @@ function TimetableControls({ days, day, search, onDayChange, onSearch, onDownloa
                         onClick={() => onDayChange(item)}
                     >
                         {item}
-                    </ElementButton>
+                    </HeroButton>
                 ))}
             </div>
             <div className="timetable-toolbar">

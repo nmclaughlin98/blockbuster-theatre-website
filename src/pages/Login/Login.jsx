@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ElementButton, Form, Heading, Input, Layout } from '../../components';
+import { HeroButton, Form, Heading, Input, Layout } from '../../components';
 import { Toast } from '../../components/Toast/Toast';
 import { useToast } from '../../components/Toast/useToast';
 import {
@@ -111,7 +111,7 @@ function PasswordInput({ disabled }) {
         required
         disabled={disabled}
       />
-      <ElementButton
+      <HeroButton
         variant="passwordToggle"
         type="button"
         aria-label={isVisible ? 'Hide password' : 'Show password'}
@@ -124,7 +124,7 @@ function PasswordInput({ disabled }) {
           <circle cx="12" cy="12" r="2.75" />
           {isVisible && <path d="m3 3 18 18" />}
         </svg>
-      </ElementButton>
+      </HeroButton>
     </div>
   );
 }
@@ -264,10 +264,10 @@ export function Login({
                   <PasswordInput disabled={isBusy} />
                 </div>
               )}
-              <ElementButton variant="authSubmit" type="submit" disabled={isBusy}>
+              <HeroButton variant="authSubmit" type="submit" disabled={isBusy}>
                 {isLoading ? 'Signing in...' : challenge?.kind === 'code' ? 'Verify code'
                   : challenge?.kind === 'new-password' ? 'Set password' : 'Login'}
-              </ElementButton>
+              </HeroButton>
               {!challenge && (
                 <p className={styles.footerText}>
                   Don&apos;t have an account?{' '}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cognitoAuth } from '../../auth/cognitoAuth';
-import { ElementButton, Form, Heading, Input, Layout } from '../../components';
+import { HeroButton, Form, Heading, Input, Layout } from '../../components';
 import { Toast } from '../../components/Toast/Toast';
 import { useToast } from '../../components/Toast/useToast';
 import styles from './Signup.module.css';
@@ -55,7 +55,7 @@ function PasswordField({
           required
           disabled={disabled}
         />
-        <ElementButton
+        <HeroButton
           variant="passwordToggle"
           type="button"
           aria-label={isVisible ? 'Hide password' : 'Show password'}
@@ -68,7 +68,7 @@ function PasswordField({
             <circle cx="12" cy="12" r="2.75" />
             {isVisible && <path d="m3 3 18 18" />}
           </svg>
-        </ElementButton>
+        </HeroButton>
       </div>
     </div>
   );
@@ -183,7 +183,7 @@ export function Signup({ authClient = cognitoAuth } = {}) {
           </p>
 
           {isComplete ? (
-            <ElementButton as={Link} variant="authSubmit" to="/login">Go to Log In</ElementButton>
+            <HeroButton as={Link} variant="authSubmit" to="/login">Go to Log In</HeroButton>
           ) : isConfirmationRequired ? (
             <Form variant="authForm" onSubmit={handleConfirmation} aria-busy={isLoading}>
               <div className={styles.field}>
@@ -200,9 +200,9 @@ export function Signup({ authClient = cognitoAuth } = {}) {
                   disabled={isLoading}
                 />
               </div>
-              <ElementButton variant="authSubmit" type="submit" disabled={isLoading}>
+              <HeroButton variant="authSubmit" type="submit" disabled={isLoading}>
                 {isLoading ? 'Confirming...' : 'Confirm email'}
-              </ElementButton>
+              </HeroButton>
             </Form>
           ) : (
             <Form variant="authForm" autoComplete="on" onSubmit={handleSignup} aria-busy={isLoading}>
@@ -256,9 +256,9 @@ export function Signup({ authClient = cognitoAuth } = {}) {
                 onToggleVisibility={togglePasswordVisibility}
                 disabled={isLoading}
               />
-              <ElementButton variant="authSubmit" type="submit" disabled={isLoading}>
+              <HeroButton variant="authSubmit" type="submit" disabled={isLoading}>
                 {isLoading ? 'Creating account...' : 'Create account'}
-              </ElementButton>
+              </HeroButton>
             </Form>
           )}
 

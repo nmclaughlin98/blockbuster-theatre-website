@@ -2,7 +2,6 @@ import styles from './About.module.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ElementButton,
   Form,
   HeroButton,
   Heading,
@@ -63,7 +62,7 @@ function FaqItem({ question, children }) {
 
   return (
     <>
-      <ElementButton
+      <HeroButton
         variant="accordion"
         className={`accordion ${open ? 'active' : ''}`}
         type="button"
@@ -75,7 +74,7 @@ function FaqItem({ question, children }) {
         <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9" />
         </svg>
-      </ElementButton>
+      </HeroButton>
       <div
         className={`panel ${open ? 'open' : ''}`}
         id={panelId}

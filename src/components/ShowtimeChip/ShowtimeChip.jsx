@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ElementButton } from '../buttons';
+import { HeroButton } from '../HeroButtons/HeroButton';
 
 export function ShowtimeChip({
   time,
@@ -21,15 +21,15 @@ export function ShowtimeChip({
 
   if (href) {
     return (
-      <ElementButton as={Link} variant={variant} className={className} to={href} title={title}>
+      <HeroButton as={Link} variant={variant} className={className} to={href} title={title}>
         {content}
         {children}
-      </ElementButton>
+      </HeroButton>
     );
   }
 
   return (
-    <ElementButton
+    <HeroButton
       variant={variant}
       className={className}
       type="button"
@@ -39,6 +39,6 @@ export function ShowtimeChip({
     >
       {content}
       {children}
-    </ElementButton>
+    </HeroButton>
   );
 }

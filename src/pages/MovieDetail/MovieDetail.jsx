@@ -4,7 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Countdown, movieSlug } from '../../components/MoviePoster/index.js';
 import {
     asset,
-    ElementButton,
+    HeroButton,
     Heading,
     Layout,
     SectionHeader,
@@ -138,7 +138,7 @@ function ShowtimeSchedule({ movie, selectedDay, selectedTime, onSelectTime, book
                 </div>
             )) : <p>No showtimes available.</p>}
             <br />
-            <ElementButton
+            <HeroButton
                 as={Link}
                 variant={['primary', 'movieDetailBookNow']}
                 to={bookingHref}
@@ -146,7 +146,7 @@ function ShowtimeSchedule({ movie, selectedDay, selectedTime, onSelectTime, book
                 onClick={!bookingEnabled ? handleDisabledBookingClick : undefined}
             >
                 Book Now
-            </ElementButton>
+            </HeroButton>
         </aside>
     );
 }
@@ -227,13 +227,13 @@ function MovieContent({ movie, comingSoon }) {
                                     allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                                     allowFullScreen
                                 />
-                                <ElementButton
+                                <HeroButton
                                     variant="movieTrailerLaunch"
                                     type="button"
                                     aria-label={`Watch ${movie.title} trailer`}
                                     onClick={() => setTrailerUrl(movie.trailer)}
                                 >
-                                </ElementButton>
+                                </HeroButton>
                             </div>
                         ) : (
                             <img

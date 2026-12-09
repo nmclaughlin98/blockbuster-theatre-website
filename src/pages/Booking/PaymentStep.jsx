@@ -6,7 +6,7 @@ import {
   getBookedSeats,
   sortSeatIds,
 } from '../../api/booking-api';
-import { DirectionalButton } from '../../components';
+import { HeroButton } from '../../components';
 import { BookingLoader, StepHeader } from './BookingStepComponents';
 
 function formatScreeningDate(date, time) {
@@ -133,10 +133,10 @@ export function PaymentStep({
       </p>
       {isSubmitting && <BookingLoader>{submissionStatus}</BookingLoader>}
       <div className="form-actions">
-        <DirectionalButton variant={['primary', 'bookingAction']} direction="previous" onClick={onBack} disabled={isSubmitting}>
+        <HeroButton variant={['primary', 'bookingAction']} direction="previous" onClick={onBack} disabled={isSubmitting}>
           Back
-        </DirectionalButton>
-        <DirectionalButton
+        </HeroButton>
+        <HeroButton
           variant={['primary', 'bookingAction']}
           direction="next"
           onClick={confirmBooking}
@@ -144,7 +144,7 @@ export function PaymentStep({
           aria-live="polite"
         >
           {isSubmitting ? 'Confirming booking...' : 'Confirm booking'}
-        </DirectionalButton>
+        </HeroButton>
       </div>
     </fieldset>
   );

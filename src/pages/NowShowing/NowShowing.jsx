@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { MovieGrid } from '../../components/MoviePoster';
 import {
-    ElementButton,
     HeroButton,
     Input,
     Layout,
@@ -59,7 +58,7 @@ function MovieFilters({ genres, search, sort, genre, onSearch, onSort, onGenre }
             </div>
             <div className="genre-tabs">
                 {genres.map((item) => (
-                    <ElementButton
+                    <HeroButton
                         variant="genreChip"
                         className="genre-chip"
                         key={item}
@@ -68,7 +67,7 @@ function MovieFilters({ genres, search, sort, genre, onSearch, onSort, onGenre }
                         onClick={() => onGenre(item)}
                     >
                         {item === 'all' ? 'All Genres' : item === 'Science Fiction' ? 'Sci-Fi' : item[0].toUpperCase() + item.slice(1)}
-                    </ElementButton>
+                    </HeroButton>
                 ))}
             </div>
         </div>

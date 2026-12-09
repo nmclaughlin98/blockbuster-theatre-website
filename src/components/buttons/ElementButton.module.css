@@ -6,7 +6,7 @@
 }
 
 /* Origin: src/styles/main.css .directional-button. */
-.button.directional {
+.directional {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -14,11 +14,11 @@
   padding: 12px 10px 12px 18px;
 }
 
-.button.directionalPrevious {
+.directionalPrevious {
   padding: 12px 18px 12px 10px;
 }
 
-.button.directionalIconOnly {
+.directionalIconOnly {
   display: flex;
   gap: 0;
   padding: 0;
@@ -48,23 +48,23 @@
 }
 
 /* Origin: src/pages/Booking/BookingPage.module.css .booking-continue-button. */
-.button.bookingContinue {
+.bookingContinue {
   display: flex;
   width: fit-content;
   margin: 16px 0 0 auto;
 }
 
-.button.bookingContinue.is-loading {
+.bookingContinue.is-loading {
   cursor: wait;
 }
 
-.button.bookingContinue.is-loading:hover {
+.bookingContinue.is-loading:hover {
   box-shadow: none;
   transform: none;
 }
 
 @media (max-width: 768px) {
-  .button.bookingContinue {
+  .bookingContinue {
     margin-top: 12px;
   }
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { BookingTicket } from '../TicketPass/BookingTicket';
-import { ElementButton } from '../buttons';
+import { HeroButton } from '../HeroButtons/HeroButton';
 import styles from './TicketModal.module.css';
 
 const CLOSE_ANIMATION_DURATION = 360;
@@ -83,7 +83,7 @@ export function TicketModal({ booking, onClose, showQRCode = true }) {
           booking={booking}
           showQRCode={showQRCode}
           headerAction={(
-            <ElementButton
+            <HeroButton
               variant="ticketModalClose"
               ref={closeButtonRef}
               type="button"
@@ -91,7 +91,7 @@ export function TicketModal({ booking, onClose, showQRCode = true }) {
               aria-label={showQRCode ? 'Close ticket' : 'Close booking details'}
             >
               &times;
-            </ElementButton>
+            </HeroButton>
           )}
         />
       </section>

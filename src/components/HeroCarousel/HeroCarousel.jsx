@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { movieId, movieSlug } from '../MoviePoster';
-import { DirectionalButton, HeroButton, Heading, TrailerModal } from '../../components';
+import { HeroButton, Heading, TrailerModal } from '../../components';
 import styles from './HeroCarousel.module.css';
 
 const canHover = () =>
@@ -162,14 +162,14 @@ export function HeroCarousel({ movies }) {
                         </div>
                     )}
                 </div>
-                <DirectionalButton
+                <HeroButton
                     className={`${styles.control} ${styles.controlLeft}`}
                     direction="previous"
                     iconOnly
                     aria-label="Previous slide"
                     onClick={(e) => handleBlurClick(e, () => changeSlide((index - 1 + movies.length) % movies.length, 'left'))}
                 />
-                <DirectionalButton
+                <HeroButton
                     className={`${styles.control} ${styles.controlRight}`}
                     direction="next"
                     iconOnly

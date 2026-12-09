@@ -7,8 +7,7 @@ import {
   getCognitoFullName,
 } from '../../auth/cognitoAuth';
 import {
-  Button,
-  ElementButton,
+  HeroButton,
   Heading,
   Input,
   Layout,
@@ -106,7 +105,7 @@ function SecuritySettings() {
         <Heading level={2} variant="accountCardTitle" id="security-heading">Account &amp; Security</Heading>
       </div>
       <div className={styles.securityContent}>
-        <Button variant="secondary" shape="pill" disabled>Change password</Button>
+        <HeroButton variant="secondary" shape="pill" disabled>Change password</HeroButton>
         <div className={styles.alertSettings}>
           {['Email alerts', 'SMS alerts'].map((label) => (
             <label className={styles.alertSetting} key={label}>
@@ -175,8 +174,8 @@ function BookingPoster({ movieId, movieTitle, posterUrl }) {
 function BookingViewControls({ view, setView }) {
   return (
     <div className={styles.switcher} aria-label="Booking view">
-      <ElementButton variant="accountSwitcher" type="button" aria-pressed={view === 'upcoming'} onClick={() => setView('upcoming')}>Upcoming</ElementButton>
-      <ElementButton variant="accountSwitcher" type="button" aria-pressed={view === 'history'} onClick={() => setView('history')}>History</ElementButton>
+      <HeroButton variant="accountSwitcher" type="button" aria-pressed={view === 'upcoming'} onClick={() => setView('upcoming')}>Upcoming</HeroButton>
+      <HeroButton variant="accountSwitcher" type="button" aria-pressed={view === 'history'} onClick={() => setView('history')}>History</HeroButton>
     </div>
   );
 }
@@ -218,7 +217,7 @@ function BookingListContent({
                   </div>
                 </div>
                 <div className={styles.bookingActions}>
-                  <Button
+                  <HeroButton
                     variant={view === 'upcoming' ? 'primary' : 'secondary'}
                     shape="pill"
                     disabled={view === 'upcoming' && !booking.bookingRef}
@@ -227,7 +226,7 @@ function BookingListContent({
                     className={styles.ticketActionButton}
                   >
                     {view === 'upcoming' ? 'View ticket' : 'View details'}
-                  </Button>
+                  </HeroButton>
                   {view === 'upcoming' && (
                     <TicketDownloadButton
                       booking={booking}
@@ -429,14 +428,14 @@ export function Account({
           <div className={styles.titleRow}>
             <Heading level={1} variant="accountTitle" id="account-heading">My Account</Heading>
             {signedIn && (
-              <Button
+              <HeroButton
                 variant="secondary"
                 shape="pill"
                 disabled={signingOut}
                 onClick={handleSignOut}
               >
                 {signingOut ? 'Logging out...' : 'Log out'}
-              </Button>
+              </HeroButton>
             )}
           </div>
         </div>

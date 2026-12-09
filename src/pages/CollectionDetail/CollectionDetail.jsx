@@ -2,7 +2,7 @@ import styles from './CollectionDetail.module.css';
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { MovieGrid } from '../../components/MoviePoster';
-import { DirectionalButton, Heading, Layout, SectionHeader } from '../../components';
+import { HeroButton, Heading, Layout, SectionHeader } from '../../components';
 import { CollectionArtwork } from '../Collections/CollectionArtwork';
 import { sortMoviesByReleaseDate } from '../Collections/collectionSort';
 import { useCollection } from '../Collections/useCollection';
@@ -36,9 +36,9 @@ export function CollectionDetail() {
             <p role={error ? 'alert' : undefined}>
               {error?.message || 'Choose a collection from the Collections tab in Now Showing.'}
             </p>
-            <DirectionalButton as={Link} to="/now-showing?view=collections" direction="previous" variant="glass">
+            <HeroButton as={Link} to="/now-showing?view=collections" direction="previous" variant="glass">
               Back to Collections
-            </DirectionalButton>
+            </HeroButton>
           </div>
         </section>
       ) : (
@@ -59,14 +59,14 @@ export function CollectionDetail() {
           </section>
           <section className="collection-movies">
             <div className="collection-content">
-              <DirectionalButton
+              <HeroButton
                 to="/now-showing?view=collections"
                 as={Link}
                 direction="previous"
                 variant={['glass', 'collectionBack']}
               >
                 Back to Collections
-              </DirectionalButton>
+              </HeroButton>
               <SectionHeader
                 title="Films in this collection"
                 description={`${movies.length} ${movies.length === 1 ? 'film' : 'films'} available`}

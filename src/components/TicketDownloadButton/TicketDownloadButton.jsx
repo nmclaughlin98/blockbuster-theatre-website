@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from '../Button/Button';
+import { HeroButton } from '../HeroButtons/HeroButton';
 import { DownloadIcon } from '../Button/icons';
 import { getCognitoAccessToken } from '../../auth/cognitoAuth';
 import { MOVIES_API_URL } from '../../config';
@@ -61,7 +61,7 @@ export function TicketDownloadButton({
 
   return (
     <>
-      <Button
+      <HeroButton
         variant="secondary"
         shape="pill"
         leftIcon={<DownloadIcon />}
@@ -70,7 +70,7 @@ export function TicketDownloadButton({
         className={className}
       >
         {downloading ? 'Downloading...' : 'Download ticket'}
-      </Button>
+      </HeroButton>
       {error && <p className={errorClassName} role="alert">{error}</p>}
     </>
   );

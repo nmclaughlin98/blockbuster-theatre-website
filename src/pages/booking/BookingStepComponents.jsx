@@ -1,4 +1,4 @@
-import { DirectionalButton, Heading } from '../../components';
+import { HeroButton, Heading } from '../../components';
 
 const steps = ['Tickets', 'Select Seats', 'Guest Info', 'Review', 'Confirmed'];
 
@@ -37,8 +37,8 @@ export function BookingLoader({ children, className = 'booking-loading' }) {
 export function StepActions({ onBack, onContinue, continueLabel, continueDisabled = false }) {
   return (
     <div className="form-actions">
-      <DirectionalButton variant={['primary', 'bookingAction']} direction="previous" onClick={onBack}>Back</DirectionalButton>
-      <DirectionalButton variant={['primary', 'bookingAction']} direction="next" onClick={onContinue} disabled={continueDisabled}>{continueLabel}</DirectionalButton>
+      <HeroButton variant={['primary', 'bookingAction']} direction="previous" onClick={onBack}>Back</HeroButton>
+      <HeroButton variant={['primary', 'bookingAction']} direction="next" onClick={onContinue} disabled={continueDisabled}>{continueLabel}</HeroButton>
     </div>
   );
 }

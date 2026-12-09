@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   asset,
-  DirectionalButton,
-  ElementButton,
+  HeroButton,
   Heading,
   Input,
   TicketPass,
@@ -189,7 +188,7 @@ export function BookingConfirmation({
         total={totalAmount}
       />
       <div className="wallet-pass-actions">
-        <ElementButton
+        <HeroButton
           variant={['walletBadge', 'walletBadgeGroup']}
           type="button"
           aria-label="Add booking to Apple Wallet"
@@ -197,8 +196,8 @@ export function BookingConfirmation({
           onClick={() => createWalletPass('apple')}
         >
           <img src={asset('assets/images/icons/add-to-apple-wallet.svg')} alt="Add to Apple Wallet" />
-        </ElementButton>
-        <ElementButton
+        </HeroButton>
+        <HeroButton
           variant={['walletBadge', 'walletBadgeGroup']}
           type="button"
           aria-label="Add booking to Google Wallet"
@@ -206,7 +205,7 @@ export function BookingConfirmation({
           onClick={() => createWalletPass('google')}
         >
           <img src={asset('assets/images/icons/add-to-google-wallet.svg')} alt="Add to Google Wallet" />
-        </ElementButton>
+        </HeroButton>
       </div>
       {conversionTokenAvailable && !conversionState.dismissed && (
         <section className="guest-conversion-card" aria-labelledby="guest-conversion-title">
@@ -252,30 +251,30 @@ export function BookingConfirmation({
               )}
               {conversionState.error && <p className="form-notice" role="alert">{conversionState.error}</p>}
               <div className="form-actions">
-                <DirectionalButton
+                <HeroButton
                   variant={['primary', 'bookingAction']}
                   direction="previous"
                   onClick={() => setConversionState((current) => ({ ...current, dismissed: true }))}
                   disabled={conversionState.loading}
                 >
                   Maybe later
-                </DirectionalButton>
-                <DirectionalButton
+                </HeroButton>
+                <HeroButton
                   variant={['primary', 'bookingAction']}
                   direction="next"
                   onClick={createAccount}
                   disabled={conversionState.loading || password.length < 8 || password !== confirmPassword}
                 >
                   {conversionState.loading ? 'Creating account...' : 'Create Account'}
-                </DirectionalButton>
+                </HeroButton>
               </div>
             </>
           )}
         </section>
       )}
-      <DirectionalButton as={Link} variant={['primary', 'bookingAction']} to="/" direction="previous">
+      <HeroButton as={Link} variant={['primary', 'bookingAction']} to="/" direction="previous">
         Back to Home
-      </DirectionalButton>
+      </HeroButton>
     </fieldset>
   );
 }

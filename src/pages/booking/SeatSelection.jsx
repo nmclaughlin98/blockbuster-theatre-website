@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { asset, ElementButton } from '../../components';
+import { asset, HeroButton } from '../../components';
 import { getBookedSeatDetails, sortSeatIds } from '../../api/booking-api';
 import { BookingLoader, StepActions, StepHeader } from './BookingStepComponents';
 
@@ -225,13 +225,13 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
       {bookedSeatsError && (
         <div className="form-notice" role="alert">
           <p>Could not load seat availability: {bookedSeatsError}</p>
-          <ElementButton
+          <HeroButton
             variant={['primary', 'previous']}
             type="button"
             onClick={() => setRefresh((current) => current + 1)}
           >
             Retry
-          </ElementButton>
+          </HeroButton>
         </div>
       )}
       <div className="seating-plan">
@@ -284,7 +284,7 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
                       onPointerLeave={() => setHoveredSeat(null)}
                     >
                       {row !== 'G' && seatIndex === 5 && <span className="seat seat-spacer" aria-hidden="true" />}
-                      <ElementButton
+                      <HeroButton
                         variant="seatControl"
                         className={`${isAccessible ? 'seat-accessible' : ''} ${isBooked ? 'booked-seat' : ''} ${isMyBookedSeat ? 'my-booked-seat' : ''} ${isSelected ? 'selected-seat' : ''}`}
                         type="button"
@@ -303,7 +303,7 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
                         onBlur={() => setHoveredSeat(null)}
                       >
                         {isAccessible && <img src={asset('assets/images/icons/accessible.png')} alt="" className="seat-accessible-icon" />}
-                      </ElementButton>
+                      </HeroButton>
                     </span>
                   );
                 })}

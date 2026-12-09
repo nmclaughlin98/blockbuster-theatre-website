@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ElementButton } from '../buttons';
+import { HeroButton } from '../HeroButtons/HeroButton';
 import styles from './TrailerModal.module.css';
 
 function withAutoplay(url) {
@@ -36,14 +36,14 @@ export function TrailerModal({ url, onClose, title = 'Movie trailer' }) {
       }}
     >
       <div className={styles.dialog} role="dialog" aria-modal="true" aria-label={title}>
-        <ElementButton
+        <HeroButton
           variant="trailerModalClose"
           type="button"
           aria-label="Close trailer"
           onClick={onClose}
         >
           &times;
-        </ElementButton>
+        </HeroButton>
         <iframe
           className={styles.iframe}
           src={url ? withAutoplay(url) : null}

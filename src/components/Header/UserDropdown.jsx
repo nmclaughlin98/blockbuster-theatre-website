@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { COGNITO_AUTH_STATE_CHANGE_EVENT } from '../../auth/cognitoAuth';
-import { ElementButton } from '../buttons';
+import { HeroButton } from '../HeroButtons/HeroButton';
 import { UserAvatar } from '../UserAvatar/UserAvatar';
 import { NavAccountIcon } from '../UserAvatar/NavAccountIcon';
 import styles from './UserDropdown.module.css';
@@ -102,7 +102,7 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
 
     return (
         <div className={`${styles.userMenu} ${mobile ? styles.mobile : ''}`} ref={menuRef}>
-            <ElementButton
+            <HeroButton
                 variant="userMenuTrigger"
                 type="button"
                 className={[mobile ? styles.mobileTrigger : '', menuOpen ? 'menu-open' : ''].filter(Boolean).join(' ')}
@@ -132,7 +132,7 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
                         </svg>
                     </>
                 )}
-            </ElementButton>
+            </HeroButton>
             {menuMounted && (
                 <div
                     className={`${styles.dropdown} ${menuClosing ? styles.closing : ''}`}
@@ -150,7 +150,7 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
                             <Link className={`${styles.dropdownLink} ${isBookingsCurrent ? styles.currentPage : ''}`} to="/account?tab=bookings" role="menuitem" aria-current={isBookingsCurrent ? 'page' : undefined} onClick={closeMenu}>My Bookings</Link>
                             <Link className={`${styles.dropdownLink} ${isSettingsCurrent ? styles.currentPage : ''}`} to="/account?tab=settings" role="menuitem" aria-current={isSettingsCurrent ? 'page' : undefined} onClick={closeMenu}>Account Settings</Link>
                             {signOutError && <p className={styles.signOutError} role="alert">{signOutError}</p>}
-                            <ElementButton
+                            <HeroButton
                                 variant="userMenuSignOut"
                                 type="button"
                                 role="menuitem"
@@ -159,7 +159,7 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
                             >
                                 <span>{signingOut ? 'Signing Out...' : 'Sign Out'}</span>
                                 <span className={styles.signOutIcon} aria-hidden="true">logout</span>
-                            </ElementButton>
+                            </HeroButton>
                         </>
                     ) : (
                         <>

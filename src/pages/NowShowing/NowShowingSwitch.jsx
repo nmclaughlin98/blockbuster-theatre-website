@@ -1,4 +1,4 @@
-import { ElementButton } from '../../components';
+import { HeroButton } from '../../components';
 import styles from './NowShowingSwitch.module.css';
 
 export function NowShowingSwitch({ current, onChange }) {
@@ -9,22 +9,22 @@ export function NowShowingSwitch({ current, onChange }) {
       role="group"
       aria-label="Now Showing content"
     >
-      <ElementButton
+      <HeroButton
         variant="nowShowingSwitch"
         type="button"
         aria-pressed={current === 'movies'}
         onClick={() => onChange('movies')}
       >
         Now Showing
-      </ElementButton>
-      <ElementButton
+      </HeroButton>
+      <HeroButton
         variant="nowShowingSwitch"
         type="button"
         aria-pressed={current === 'collections'}
         onClick={() => onChange('collections')}
       >
         Collections
-      </ElementButton>
+      </HeroButton>
     </div>
   );
 }

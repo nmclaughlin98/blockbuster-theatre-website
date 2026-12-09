@@ -12,7 +12,7 @@ import {
   validateCheckout,
 } from '../../api/booking-api';
 import { movieSlug } from '../../components/MoviePoster';
-import { DatePicker, DirectionalButton, ElementButton, Select, ShowtimeChip } from '../../components';
+import { DatePicker, HeroButton, Select, ShowtimeChip } from '../../components';
 import styles from './BookingPage.module.css';
 import { AvailabilityIndicator } from './AvailabilityIndicator';
 import { getFirstAvailableDate, getSingleAvailableShowtime } from '../../utils/booking-showtrime-utils';
@@ -609,7 +609,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
           {calendarAvailabilityError && (
             <p className="form-notice" role="alert">
               Could not load date availability: {calendarAvailabilityError}{' '}
-              <ElementButton
+              <HeroButton
                 className="booking-calendar-retry"
                 type="button"
                 onClick={() => {
@@ -620,7 +620,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
                 }}
               >
                 Retry
-              </ElementButton>
+              </HeroButton>
             </p>
           )}
           {!dates.length && (
@@ -723,7 +723,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
           </div>
         </div>
       </div>
-      <DirectionalButton
+      <HeroButton
         variant={['primary', 'bookingAction', 'bookingContinue']}
         className={bookingStepLoading ? 'is-loading' : ''}
         direction="next"
@@ -734,7 +734,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
       >
         {bookingStepLoading && <span className="booking-button-spinner" aria-hidden="true" />}
         Select Seats
-      </DirectionalButton>
+      </HeroButton>
     </fieldset>
   );
 }

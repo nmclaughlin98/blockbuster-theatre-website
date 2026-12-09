@@ -6,7 +6,6 @@ export { ElementButton } from './buttons';
 export { HeroButton } from './HeroButtons';
 export { CenteredHeadingBlock } from './CenteredHeadingBlock/CenteredHeadingBlock';
 export { DatePicker } from './DatePicker/DatePicker';
-export { DirectionalButton } from './DirectionalButton/DirectionalButton';
 export { Footer } from './Footer/Footer';
 export { Header } from './Header/Header';
 export { Layout } from './Layout/Layout';
