@@ -46,8 +46,8 @@
     font-family: var(--font-display);
     font-size: clamp(2rem, 3.5vw, 2.7rem);
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.05em;
+    line-height: 2.3rem;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
@@ -88,7 +88,6 @@
 @media (max-width: 530px) {
     .sectionHeaderTitle {
         font-size: clamp(1.2rem, 6.7vw, 2rem);
-        line-height: 1;
     }
 
     .homeOfferTitle {

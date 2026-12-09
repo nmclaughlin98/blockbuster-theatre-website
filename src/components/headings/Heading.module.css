@@ -168,30 +168,6 @@
   font-weight: 600;
 }
 
-.movieDetailSectionTitle {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.5vw, 2.7rem);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.movieDetailSynopsisTitle {
-  margin-bottom: 16px;
-}
-
-.movieDetailSectionTitle::before {
-  flex: 0 0 6px;
-  width: 6px;
-  height: 0.85em;
-  border-radius: var(--radius-full);
-  background: var(--accent-red);
-  content: '';
-}
-
 /* Origin: src/pages/Booking/BookingPage.module.css .step-header h2. */
 .bookingStepTitle {
   margin-bottom: 10px;

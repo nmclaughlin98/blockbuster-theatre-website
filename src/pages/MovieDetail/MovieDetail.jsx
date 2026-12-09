@@ -7,6 +7,7 @@ import {
     ElementButton,
     Heading,
     Layout,
+    SectionHeader,
     ShowtimeChip,
     TrailerModal,
 } from '../../components';
@@ -205,7 +206,7 @@ function MovieContent({ movie, comingSoon }) {
             <MovieHero movie={movie} />
             <section className="movie-page">
                 <div className="col-no-border col-2-3">
-                    <Heading level={2} variant={['movieDetailSectionTitle', 'movieDetailSynopsisTitle']}>Synopsis</Heading>
+                    <SectionHeader title="Synopsis" headingLevel={2} />
                     <div id="movie-synopsis">
                         {synopsis.length > 0
                             ? synopsis.map((paragraph, index) => <p
