@@ -59,7 +59,10 @@
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
-  align-self: stretch;
+}
+
+.homeMovieSectionTitle::before {
+  height: 0.85em;
 }
 
 /* Origin: src/pages/Home/Home.module.css .offers > h1. */
