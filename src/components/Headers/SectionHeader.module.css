@@ -37,21 +37,17 @@
     display: inline-block;
     flex: 0 0 6px;
     width: 6px;
-    height: clamp(2rem, 3.5vw, 2.7rem);
+    height: 0.85em;
     border-radius: var(--radius-full);
     background: var(--accent-red);
     content: '';
+    transform: translateY(0.05em);
 }
 
 .homeMovieSectionTitle {
     flex: 1 1 auto;
     min-width: 0;
     margin: 0;
-}
-
-.homeMovieSectionTitle::before {
-    height: 0.85em;
-    transform: translateY(0.05em);
 }
 
 .homeOfferTitle {
@@ -72,6 +68,7 @@
     border-radius: var(--radius-full);
     background: var(--accent-red);
     content: '';
+    transform: translateY(0.05em);
 }
 
 .content {

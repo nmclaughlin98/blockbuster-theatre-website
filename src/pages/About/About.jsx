@@ -160,14 +160,14 @@ export function About() {
       <section className="about-content">
         <div className="about-grid-layout">
           <div>
-            <SectionHeader title="About Blockbuster Theatre" headingLevel={2} className="about-section-heading" />
+            <SectionHeader title="About Blockbuster Theatre" headingLevel={2} />
             <p className="about-description">
               Blockbuster Theatre is a premium, fully accessible modern independent cinema dedicated to delivering
               unforgettable big-screen experiences. Every screen features state-of-the-art Dolby Atmos surround sound,
               pristine 4K laser projection, luxury recliner seating, and dedicated wheelchair viewing boxes with full
               telecoil hearing loops installed.
             </p>
-            <SectionHeader title="Frequently Asked Questions" headingLevel={2} className="about-section-heading" />
+            <SectionHeader title="Frequently Asked Questions" headingLevel={2} />
             {faqs.map(({ question, answer }) => (
               <FaqItem key={question} question={question}>{answer}</FaqItem>
             ))}

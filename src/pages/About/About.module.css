@@ -136,10 +136,6 @@
     padding: var(--section-space) var(--page-gutter-base);
 }
 
-.root :global(.about-section-heading) {
-    margin-bottom: 24px;
-}
-
 .root :global(.about-description) {
     color: var(--text-secondary);
     font-size: clamp(1rem, 3vw, 1.1rem);
