@@ -311,17 +311,6 @@
     margin-top: 1rem;
 }
 
-.ticketActionButton {
-    flex: 1 1 9rem;
-    min-width: min(100%, 9rem);
-}
-
-.ticketButtonPrimary:not(:disabled) {
-    background: var(--accent-red);
-    border-color: var(--accent-red);
-    color: #fff;
-}
-
 .downloadError {
     flex-basis: 100%;
     margin: 0;

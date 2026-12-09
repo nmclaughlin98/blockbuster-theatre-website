@@ -90,7 +90,7 @@
 }
 
 .shape-rounded {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
 }
 
 .shape-pill {

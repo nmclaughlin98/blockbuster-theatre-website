@@ -282,12 +282,11 @@ function BookingListContent({
                 </div>
                 <div className={styles.bookingActions}>
                   <HeroButton
-                    variant={view === 'upcoming' ? 'primary' : 'secondary'}
+                    variant={view === 'upcoming' ? 'primary' : 'glass'}
                     shape="rounded"
                     disabled={view === 'upcoming' && !booking.bookingRef}
                     leftIcon={<EyeIcon />}
                     onClick={() => setSelectedBooking(booking)}
-                    className={styles.ticketActionButton}
                   >
                     {view === 'upcoming' ? 'View ticket' : 'View details'}
                   </HeroButton>
@@ -299,7 +298,6 @@ function BookingListContent({
                         leftIcon={<DownloadIcon />}
                         disabled={downloadStates[booking.bookingId]?.downloading || !booking.bookingRef || !booking.bookingId}
                         onClick={() => handleTicketDownload(booking)}
-                        className={styles.ticketActionButton}
                       >
                         {downloadStates[booking.bookingId]?.downloading ? 'Downloading...' : 'Download ticket'}
                       </HeroButton>

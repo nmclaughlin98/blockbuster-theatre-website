@@ -122,7 +122,7 @@ The following components have been updated to use the new Button component:
 - **Save changes** → `<Button variant="secondary" shape="pill" disabled>Save changes</Button>`
 - **Change password** → `<Button variant="secondary" shape="pill" disabled>Change password</Button>`
 - **View Ticket** → `<HeroButton variant="primary" shape="rounded" leftIcon={<EyeIcon />}>View ticket</HeroButton>`
-- **Download Ticket** → `<HeroButton variant="secondary" shape="rounded" leftIcon={<DownloadIcon />}>Download ticket</HeroButton>`
+- **Download Ticket** → `<HeroButton variant="glass" shape="rounded" leftIcon={<DownloadIcon />}>Download ticket</HeroButton>`
 
 ### MovieSection (`src/pages/home/MovieSection.jsx`)
 - **View All Movies** → `<ButtonLink variant="glass" rightIcon={<ChevronRightIcon />}>View All Movies</ButtonLink>`
