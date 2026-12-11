@@ -129,4 +129,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy ./dist --project-name=blockbuster-theatre --branch=${{ needs.resolve-env.outputs.cf_branch }}
+          command: pages deploy ./dist --project-name=blockbuster-theatre-website --branch=${{ needs.resolve-env.outputs.cf_branch }}
