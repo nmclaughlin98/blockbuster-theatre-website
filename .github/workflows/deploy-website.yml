@@ -30,7 +30,7 @@ permissions:
 
 # Allow one concurrent deployment per target environment
 concurrency:
-  group: "cloudflare-pages-${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'prod' }}"
+  group: "cloudflare-worker-${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'prod' }}"
   cancel-in-progress: false
 
 jobs:
@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       target_env: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'prod' }}
-      cf_branch: ${{ (github.event_name == 'workflow_dispatch' && inputs.environment == 'dev') && 'dev' || 'main' }}
+      wrangler_env_flag: ${{ (github.event_name == 'workflow_dispatch' && inputs.environment == 'dev') && '--env dev' || '' }}
     steps:
       - name: Log deployment target
         run: |
@@ -117,16 +117,21 @@ jobs:
       url: ${{ steps.deployment.outputs.deployment-url }}
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout wrangler.jsonc
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: wrangler.jsonc
+
       - name: Download dist artifact
         uses: actions/download-artifact@v4
         with:
           name: dist-${{ needs.resolve-env.outputs.target_env }}
           path: ./dist
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Worker
         id: deployment
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy ./dist --project-name=blockbuster-theatre-website --branch=${{ needs.resolve-env.outputs.cf_branch }}
+          command: deploy ${{ needs.resolve-env.outputs.wrangler_env_flag }}
