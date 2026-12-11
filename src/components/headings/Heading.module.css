@@ -168,14 +168,6 @@
   font-weight: 600;
 }
 
-/* Origin: src/pages/Booking/BookingPage.module.css .step-header h2. */
-.bookingStepTitle {
-  margin-bottom: 10px;
-  color: #fff;
-  font-family: var(--font-heading);
-  font-size: clamp(1.3rem, 4vw, 2.5rem);
-}
-
 /* Origin: src/components/StatusScreen/StatusScreen.css .status-screen__title. */
 .statusScreenTitle {
   margin: 0;

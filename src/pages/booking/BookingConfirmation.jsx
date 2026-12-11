@@ -13,6 +13,7 @@ import {
   sortSeatIds,
 } from '../../api/booking-api';
 import { StepHeader } from './BookingStepComponents';
+import styles from './BookingConfirmation.module.css';
 
 const walletPassesEnabled = import.meta.env.VITE_ENABLE_WALLET_PASSES === 'true';
 const walletPassApiUrl = import.meta.env.VITE_WALLET_PASS_API_URL?.trim()
@@ -168,7 +169,7 @@ export function BookingConfirmation({
   }
 
   return (
-    <fieldset className="active" data-step="4">
+    <fieldset className={`active ${styles.root}`} data-step="4">
       <StepHeader
         title="Booking Confirmed!"
         description={bookingDetails.confirmationEmailSent

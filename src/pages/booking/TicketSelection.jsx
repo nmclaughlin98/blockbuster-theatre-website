@@ -13,7 +13,7 @@ import {
 } from '../../api/booking-api';
 import { movieSlug } from '../../components/MoviePoster';
 import { DatePicker, HeroButton, Select, ShowtimeChip } from '../../components';
-import styles from './BookingPage.module.css';
+import styles from './TicketSelection.module.css';
 import { AvailabilityIndicator } from './AvailabilityIndicator';
 import { getFirstAvailableDate, getSingleAvailableShowtime } from '../../utils/booking-showtrime-utils';
 import { StepHeader } from './BookingStepComponents';
@@ -526,7 +526,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
     : dates.map(({ isoDate }) => toCalendarDate(isoDate));
 
   return (
-    <fieldset className="active" data-step="0">
+    <fieldset className={`active ${styles.root}`} data-step="0">
       <StepHeader
         title="Step 1: Choose Film & Tickets"
         description="Select your movie, screening time, and quantity of tickets."

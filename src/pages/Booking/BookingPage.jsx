@@ -96,7 +96,6 @@ export function Booking({ authClient = cognitoAuth } = {}) {
       <section className="booking-section">
         <CenteredHeadingBlock
           title="Book Your Tickets"
-          description="Reserve the best seats in the house with our interactive seat picker."
         />
         {isAuthResolved ? <ProgressBar currentStep={step} skipGuestInfo={skipGuestInfo} /> : null}
         <Form variant="bookingForm" onSubmit={(event) => event.preventDefault()}>

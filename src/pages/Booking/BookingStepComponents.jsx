@@ -22,7 +22,10 @@ export function ProgressBar({ currentStep: rawStep, skipGuestInfo = false }) {
 }
 
 export function StepHeader({ title, description }) {
-  return <div className="step-header"><Heading level={2} variant="bookingStepTitle">{title}</Heading><p>{description}</p></div>;
+  return <div className="step-header"><Heading level={2} variant="bookingStepTitle">{title}</Heading>
+  <p>{description}</p></div>
+  
+  ;
 }
 
 export function BookingLoader({ children, className = 'booking-loading' }) {

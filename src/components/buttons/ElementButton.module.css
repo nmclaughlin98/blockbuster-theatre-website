@@ -588,6 +588,12 @@
 }
 
 .genreChip:hover,
+.genreChip:focus-visible {
+  color: #fff;
+  background: var(--accent-red-hover-transparent);
+  border-color: var(--accent-red);
+}
+
 .genreChip[aria-pressed='true'] {
   color: #fff;
   background: var(--accent-red);
@@ -897,4 +903,3 @@
   color: inherit;
   cursor: pointer;
 }
-

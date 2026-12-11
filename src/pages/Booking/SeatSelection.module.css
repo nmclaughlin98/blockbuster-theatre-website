@@ -1,0 +1,368 @@
+@keyframes seat-tooltip-enter {
+    from {
+        opacity: 0;
+        transform: translateY(3px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.root :global(.seating-plan) {
+    margin: 20px auto 30px auto;
+    padding: clamp(0.75rem, 3vw, 1.25rem);
+    background: rgba(10, 12, 18, 0.7);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    max-width: 1000px;
+    overflow-x: auto;
+    touch-action: manipulation;
+}
+
+.root :global(.screen-container) {
+    perspective: 400px;
+    margin-bottom: 36px;
+    text-align: center;
+}
+
+.root :global(.screen) {
+    height: 20px;
+    width: 80%;
+    margin: 0 auto;
+    background: linear-gradient(180deg, rgba(226, 231, 242, 0.9) 0%, rgba(201, 207, 222, 0.24) 100%);
+    border-radius: 50% / 100% 100% 0 0;
+    transform: rotateX(-20deg);
+    box-shadow: 0 8px 28px rgba(220, 226, 239, 0.26), 0 0 44px rgba(201, 79, 99, 0.28);
+    position: relative;
+}
+
+.root :global(.screen-text) {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.root :global(.seat-legend) {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.root :global(.legend-item) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(0.62rem, 1vw, 0.8rem);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.root :global(.seat-grid) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.root :global(.seat-row) {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.root :global(.row-label) {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    width: 20px;
+}
+
+.root :global(.seat) {
+    width: clamp(25px, 4vw, 40px);
+    height: clamp(25px, 4vw, 40px);
+    background: #2a2f45;
+    border-radius: 8px 8px 4px 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.root :global(.seat-grid) :global(.seat) {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.root :global(.seat):hover:not(:global(.booked-seat)):not(:global(.seat-spacer)) {
+    background: #3e4668;
+    transform: scale(1.15);
+}
+
+.root :global(.seat-hover-tooltip) {
+    position: fixed;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 3px solid var(--accent-red);
+    border-radius: 5px;
+    background: rgba(20, 22, 32, 0.94);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    color: #fff;
+    pointer-events: none;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: seat-tooltip-enter 140ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.root :global(.seat-hover-tooltip) strong {
+    font-size: clamp(0.9rem, 1vw, 1.14rem);
+    letter-spacing: 0.08em;
+}
+
+.root :global(.seat):global(.selected-seat) {
+    background: var(--accent-red) !important;
+    box-shadow: 0 0 12px rgba(207, 85, 101, 0.3);
+}
+
+.root :global(.seat):global(.booked-seat) {
+    background: #181922;
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.root :global(.seat):global(.booked-seat)::after {
+    content: '×';
+    color: #64748b;
+    font-size: 1.5rem;
+}
+
+.root :global(.seat):global(.seat-accessible) {
+    background: #1e3a5f;
+}
+
+.root :global(.seat-accessible-icon) {
+    width: clamp(25px, 4vw, 25px);
+    height: clamp(25px, 4vw, 25px);
+    object-fit: contain;
+    opacity: 1.0;
+}
+
+.root :global(.seat):global(.my-booked-seat) {
+    background: #176b62;
+    opacity: 0.9;
+}
+
+.root :global(.seat):global(.my-booked-seat)::after {
+    content: '✓';
+    color: #c8fff3;
+    font-size: 1.15rem;
+}
+
+.root :global(.seat-spacer) {
+    background: transparent !important;
+    cursor: default !important;
+}
+
+.root :global(.legend-seat) {
+    width: clamp(1.2rem, 4vw, 1.8rem);
+    height: clamp(1.2em, 4vw, 1.8rem);
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    background: #2a2f45;
+}
+
+.root :global(.legend-seat):global(.booked-seat) {
+    background: #181922;
+    opacity: 0.5;
+}
+
+.root :global(.legend-seat):global(.booked-seat)::after {
+    content: '×';
+    color: #64748b;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.root :global(.legend-seat):global(.my-booked-seat) {
+    background: #176b62;
+    opacity: 0.9;
+}
+
+.root :global(.legend-seat):global(.my-booked-seat)::after {
+    content: '✓';
+    color: #c8fff3;
+}
+
+.root :global(.legend-seat):global(.seat-accessible) img {
+    box-sizing: border-box;
+    width: 85%;
+    height: 85%;
+    padding: 3px;
+    object-fit: contain;
+}
+
+.root :global(.legend-seat):global(.selected-seat) {
+    background: var(--accent-red);
+}
+
+.root :global(.legend-seat):global(.seat-accessible) {
+    background: #1e3a5f;
+}
+
+.root :global(.selected-seats-badge) {
+    margin-top: clamp(20px, 2vw, 40px);
+    text-align: center;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-size: clamp(0.8rem, 1vw, 1.1rem);
+}
+
+.root :global(.selected-seats-badge) strong {
+    margin-left: clamp(5px, 0.5vw, 7px);
+    color: #fff;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+    padding: clamp(5px, 0.5vw, 10px) clamp(7px, 1vw, 13px);
+    border-radius: var(--radius-sm);
+
+}
+
+.root :global(.seat-cell) {
+    display: contents;
+}
+
+.root :global(.seating-plan) {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.root :global(.seat-grid) {
+    width: max-content;
+    min-width: 100%;
+}
+
+.root :global(.seat-row) {
+    gap: clamp(0.1875rem, 1vw, 0.5rem);
+}
+
+@media (max-width: 768px) {
+
+    .root :global(.legend-item) {
+        gap: 4px;
+        font-size: 0.7rem;
+    }
+
+    .root :global(.seat-accessible-icon) {
+        width: 19px;
+        height: 19px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .root :global(.seat-grid) {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .root :global(.seat-row) {
+        width: 97%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .root :global(.selected-seats-badge) {
+        margin-bottom: 10px;
+    }
+
+    .root :global(.seat-legend) {
+        column-gap: 18px;
+    }
+
+    .root :global(.seat) {
+        width: 22px;
+        height: 22px;
+    }
+
+    .root :global(.seat-legend-container) {
+        display: flex;
+        justify-content: center;
+        /* Keeps the whole legend dead-center */
+        width: 100%;
+    }
+
+    .root :global(.seat-legend) {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        /* Compact columns based on text size */
+        column-gap: clamp(2rem, 20vw, 45rem);
+        /* Scales smoothly up to a wider gap */
+        row-gap: 0.75rem;
+        /* Vertical spacing between rows */
+        max-width: 100%;
+        /* Prevents overflow on smaller devices */
+    }
+
+    .root :global(.legend-item) {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        /* Space between icon and text */
+        font-size: clamp(0.8rem, 3.1vw, 1.0rem);
+    }
+
+    .root :global(.seating-plan) {
+        width: calc(100% + 2rem);
+        margin-inline: -1rem;
+        max-width: none;
+        padding: 0.5rem;
+    }
+
+    .root :global(.row-label) {
+        flex: 0 0 0.875rem;
+        width: 0.875rem;
+    }
+
+    .root :global(.seat) {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+        height: clamp(1.25rem, 7vw, 2rem);
+        aspect-ratio: 1;
+    }
+
+    .root :global(.screen-text) {
+        font-size: clamp(0.62rem, 2.5vw, 0.8rem);
+        letter-spacing: clamp(0.08em, 1vw, 0.3em);
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .root :global(.row-label) {
+        display: none;
+    }
+
+}

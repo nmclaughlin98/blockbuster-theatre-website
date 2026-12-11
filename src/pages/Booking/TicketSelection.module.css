@@ -1,0 +1,211 @@
+@keyframes booking-button-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.root :global(.date-time-group) {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 2rem;
+}
+
+.root :global(.subtotal-item) {
+    font-size: clamp(0.8rem, 4.3vw, 1.7rem);
+}
+
+.root :global(.showtime-chips) {
+    display: flex;
+    gap: clamp(7px, 1vw, 16px);
+    flex-wrap: wrap;
+    margin-top: 0;
+    align-items: center;
+}
+
+.root :global(.showtime-placeholder) {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.root :global(.booking-showtime-chip) {
+    position: relative;
+    overflow: visible;
+}
+
+.root .ticketTypeGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .root .ticketTypeGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.root :global(.booking-subtotal-bar) {
+    margin-top: 50px;
+    margin-bottom: 24px;
+    padding: 16px 24px;
+    background: rgba(255, 51, 75, 0.08);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.root :global(.booking-subtotal-values) {
+    font-family: var(--font-display);
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px clamp(0.8rem, 4.3vw, 1.2rem);
+    text-align: left;
+}
+
+.root :global(.subtotal-metric) {
+    display: inline-flex;
+    align-items: baseline;
+    min-width: 0;
+    gap: 8px;
+}
+
+.root :global(.subtotal-metric)>span {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.root :global(.booking-subtotal-bar) strong {
+    color: var(--accent-red);
+}
+
+.root :global(.booking-button-spinner) {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex: 0 0 auto;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: booking-button-spin 0.75s linear infinite;
+}
+
+.root :global(.booking-field-loading) {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 965px) {
+
+    .root :global(.date-time-group) {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 530px) {
+
+    .root :global(.booking-subtotal-bar) {
+        box-sizing: border-box;
+        display: block;
+        padding: 10px;
+    }
+
+    .root :global(.subtotal-item) {
+        text-align: center;
+        align-content: center;
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        font-size: clamp(0.8rem, 4.3vw, 1.5rem);
+    }
+
+    .root :global(.booking-subtotal-bar) :global(.booking-subtotal-values) {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px 20px;
+    }
+
+}
+
+.root :global(.booking-subtotal-bar) {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: clamp(0.75rem, 3vw, 1rem) clamp(0.875rem, 4vw, 1.5rem);
+    font-size: clamp(1rem, 3vw, 1.4rem);
+}
+
+.root :global(.booking-subtotal-bar)>* {
+    min-width: 0;
+}
+
+@media (max-width: 974px) {
+
+    .root :global(.showtime-chips) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+}
+
+@media (min-width: 651px) and (max-width: 965px) {
+
+    .root :global(.date-time-group) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 870px) {
+
+    .root :global(.date-time-group) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .root :global(.showtime-chips) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 0.8rem
+    }
+
+    .root :global(.showtime-chips)> :not(:global(.booking-showtime-chip)) {
+        grid-column: 1 / -1;
+    }
+
+    .root :global(.showtime-chips) :global(.booking-showtime-chip) {
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .root :global(.booking-showtime-chip) :global(.time-chip-time) {
+        font-size: 1.1rem;
+    }
+
+    .root :global(.booking-showtime-chip) :global(.time-chip-screen) {
+        font-size: 0.8rem;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .root :global(.date-time-group) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .root :global(.date-time-group) {
+        display: block;
+        margin-bottom: 30px;
+    }
+
+}

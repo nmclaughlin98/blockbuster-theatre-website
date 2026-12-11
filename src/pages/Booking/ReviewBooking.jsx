@@ -8,9 +8,9 @@ import {
 } from '../../api/booking-api';
 import { HeroButton } from '../../components';
 import { BookingLoader, StepHeader } from './BookingStepComponents';
-import styles from './BookingPage.module.css';
+import styles from './ReviewBooking.module.css';
 
-function formatScreeningDate(date, time) {
+function formatScreeningDate(date) {
   const parsedDate = new Date(`${date}T00:00:00Z`);
   const formattedDate = !Number.isNaN(parsedDate.getTime())
     && parsedDate.toISOString().slice(0, 10) === date
@@ -20,10 +20,10 @@ function formatScreeningDate(date, time) {
       month: 'short',
       year: 'numeric',
       timeZone: 'UTC',
-    }).format(parsedDate).replace(',', '').replace(/^Thu(?=\s)/, 'Thurs')
+    }).format(parsedDate).replace(',', '').replace(/^Thu(?=\s)/, 'Thur')
     : date;
 
-  return `${formattedDate} - ${time}`;
+  return `${formattedDate}`;
 }
 
 export function ReviewBooking({
@@ -123,8 +123,9 @@ export function ReviewBooking({
           <h3 className={styles.reviewSectionHeading}>Booking Details</h3>
           <div className={styles.reviewBookingGrid}>
             <div className={styles.reviewDetailItem}><span>Film</span><strong>{initialData.selection?.title || 'Selected film'}</strong></div>
-            <div className={styles.reviewDetailItem}><span>Showtime</span><strong>{formatScreeningDate(showtime?.date || initialData.date, showtime?.time || '')}</strong></div>
             <div className={styles.reviewDetailItem}><span>Screen</span><strong>Screen {showtime?.screen || ''}</strong></div>
+            <div className={styles.reviewDetailItem}><span>Showtime</span><strong>{formatScreeningDate(showtime?.date || initialData.date, showtime?.time || '')}</strong></div>
+            <div className={styles.reviewDetailItem}><span>Time</span><strong>{showtime?.time || ''}</strong></div>
             <div className={styles.reviewDetailItem}><span>Seat{seats.length === 1 ? '' : 's'}</span><strong>{seats.join(', ')}</strong></div>
             <div className={styles.reviewDetailItem}><span>Tickets</span><strong>{seats.length} Ticket{seats.length === 1 ? '' : 's'}</strong></div>
           </div>

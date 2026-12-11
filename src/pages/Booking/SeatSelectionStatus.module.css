@@ -1,0 +1,30 @@
+.seat-selection-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 2.5rem;
+    margin: 1.2rem auto 0;
+    padding: 0.6rem 1rem;
+    border: 1px solid rgba(181, 189, 207, 0.2);
+    border-radius: 999px;
+    background: rgba(181, 189, 207, 0.08);
+    color: var(--text-secondary);
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.seat-selection-status--complete {
+    border-color: var(--accent-green);
+    background: rgba(11, 77, 41, 0.13);
+    color: var(--accent-green);
+}
+
+.seat-selection-status--warning {
+    border-color: rgba(204, 145, 112, 0.38);
+    background: rgba(204, 145, 112, 0.12);
+    color: #e2b49b;
+}

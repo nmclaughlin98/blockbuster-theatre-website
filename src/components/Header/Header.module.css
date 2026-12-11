@@ -18,6 +18,10 @@ header {
     transition: background-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
+/* ==========================================================================
+   Brand / Logo
+   ========================================================================== */
+
 .header-box {
     display: flex;
     align-items: center;
@@ -39,24 +43,6 @@ header {
     width: auto;
     object-fit: contain;
     transition: transform var(--transition-smooth), filter var(--transition-smooth);
-}
-
-:global(html[data-pointer="fine"]) .header-box:hover:not(:active) .logo {
-    transform: scale(1.1) rotate(-6deg);
-}
-
-:global(html[data-pointer="fine"]) .header-box:hover:not(:active) .header-text::after {
-    opacity: 1;
-}
-
-.header-box:active .logo {
-    transform: scale(1.1) rotate(-6deg);
-    transition-duration: 0.2s;
-}
-
-.header-box:active .header-text::after {
-    opacity: 1;
-    transition-duration: 0.2s;
 }
 
 .header-text {
@@ -89,6 +75,27 @@ header {
     transition: opacity var(--transition-smooth);
 }
 
+:global(html[data-pointer="fine"]) .header-box:hover:not(:active) .logo,
+.header-box:focus-visible .logo,
+.header-box:active .logo {
+    transform: scale(1.1) rotate(-6deg);
+}
+
+:global(html[data-pointer="fine"]) .header-box:hover:not(:active) .header-text::after,
+.header-box:focus-visible .header-text::after,
+.header-box:active .header-text::after {
+    opacity: 1;
+}
+
+.header-box:active .logo,
+.header-box:active .header-text::after {
+    transition-duration: 0.2s;
+}
+
+/* ==========================================================================
+   Primary Navigation
+   ========================================================================== */
+
 .primary-nav {
     display: flex;
     align-items: center;
@@ -116,20 +123,15 @@ header {
     -webkit-tap-highlight-color: transparent;
 }
 
-:global(html[data-pointer="fine"]) .primary-nav .menu>li>a:hover:not(:active) {
-    color: var(--text-primary);
-    background: var(--accent-hover-grey);
-    transform: translateY(-2px) !important;
-}
-
-:global(html[data-pointer="fine"]) .primary-nav .menu>li>a.current:hover:not(:active) {
-    background: var(--accent-red-hover);
-}
-
+:global(html[data-pointer="fine"]) .primary-nav .menu>li>a:hover:not(:active),
+.primary-nav .menu>li>a:focus-visible,
 .primary-nav .menu>li>a:active {
     color: var(--text-primary);
     background: var(--accent-hover-grey);
     transform: translateY(-2px) !important;
+}
+
+.primary-nav .menu>li>a:active {
     transition-duration: 0.2s;
 }
 
@@ -140,10 +142,19 @@ header {
     transition: all var(--transition-smooth);
 }
 
+:global(html[data-pointer="fine"]) .primary-nav .menu>li>a.current:hover:not(:active),
+.primary-nav .menu>li>a.current:focus-visible,
 .primary-nav .menu>li>a.current:active {
     background: var(--accent-red-hover);
+}
+
+.primary-nav .menu>li>a.current:active {
     transition-duration: 0.2s;
 }
+
+/* ==========================================================================
+   Account CTA Button
+   ========================================================================== */
 
 .primary-nav .menu>li>.nav-account-cta-btn {
     display: inline-flex;
@@ -163,6 +174,7 @@ header {
     -webkit-tap-highlight-color: transparent;
 }
 
+.nav-account-cta-btn .nav-account-icon,
 .primary-nav .menu>li .nav-account-icon {
     width: 1.15rem;
     height: 1.15rem;
@@ -173,26 +185,15 @@ header {
     stroke-linejoin: round;
 }
 
-.nav-account-cta-btn .nav-account-icon {
-    width: 1.15rem;
-    height: 1.15rem;
-    margin-right: 0.5rem;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-:global(html[data-pointer="fine"]) .primary-nav .menu>li>.nav-account-cta-btn:hover:not(:active) {
+:global(html[data-pointer="fine"]) .primary-nav .menu>li>.nav-account-cta-btn:hover:not(:active),
+.primary-nav .menu>li>.nav-account-cta-btn:focus-visible,
+.primary-nav .menu>li>.nav-account-cta-btn:active {
     background: var(--accent-red-hover-transparent);
     color: #fff;
     transform: translateY(-2px);
 }
 
 .primary-nav .menu>li>.nav-account-cta-btn:active {
-    background: var(--accent-red-hover-transparent);
-    color: #fff;
-    transform: translateY(-2px);
     transition-duration: 0.2s;
 }
 
@@ -201,10 +202,11 @@ header {
     border-color: var(--accent-red-dark);
 }
 
-.nav-mobile-auth {
-    display: none;
-}
+/* ==========================================================================
+   Mobile Controls & Overlay
+   ========================================================================== */
 
+.nav-mobile-auth,
 .mobile-account {
     display: none;
 }
@@ -217,15 +219,15 @@ header {
     transition: transform var(--transition-line), opacity var(--transition-line-2);
 }
 
-.hamburger .line.transition:nth-child(1) {
+.hamburger .line:global(.transition):nth-child(1) {
     transform: translateY(8.5px) rotate(45deg);
 }
 
-.hamburger .line.transition:nth-child(2) {
+.hamburger .line:global(.transition):nth-child(2) {
     opacity: 0;
 }
 
-.hamburger .line.transition:nth-child(3) {
+.hamburger .line:global(.transition):nth-child(3) {
     transform: translateY(-8.5px) rotate(-45deg);
 }
 
@@ -270,7 +272,7 @@ header {
 }
 
 @media (max-width: 965px) {
-    html.nav-menu-open {
+    :global(html.nav-menu-open) {
         overflow-y: hidden;
     }
 
@@ -308,8 +310,7 @@ header {
         flex-direction: column;
         width: 100%;
         gap: 10px;
-        padding: 1rem;
-        padding-top: 0.3rem;
+        padding: 0.3rem 1rem 1rem;
         min-height: 0;
     }
 
@@ -376,6 +377,8 @@ header {
     }
 
     .nav-mobile-auth .nav-account-cta-btn {
+        display: flex;
+        align-items: center;
         min-width: 1rem;
         padding: 0.7rem 23px;
         font-size: 1rem;
@@ -389,8 +392,6 @@ header {
         text-align: center;
         text-decoration: none;
         -webkit-tap-highlight-color: transparent;
-        align-items: center;
-        display: flex;
     }
 
     .nav-mobile-auth .nav-account-cta-btn:active {
@@ -412,12 +413,8 @@ header {
 }
 
 @media (max-width: 768px) {
-    :root {
+    :global(:root) {
         --header-height: 4.375rem;
-    }
-
-    .hamburger {
-        display: flex;
     }
 }
 
@@ -429,7 +426,7 @@ header {
 }
 
 @media (max-width: 480px) {
-    :root {
+    :global(:root) {
         --header-height: 3.75rem;
     }
 
@@ -440,12 +437,13 @@ header {
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
-    :root {
+    :global(:root) {
         --header-height: 3.75rem;
     }
 
     .primary-nav .menu {
         gap: 0.5rem;
+        padding-top: 0;
     }
 
     .primary-nav .menu>li>a {
@@ -460,10 +458,6 @@ header {
 
     .nav-mobile-auth .nav-account-cta-btn {
         font-size: clamp(0.8rem, 2.4vw, 1rem);
-    }
-
-    .primary-nav .menu {
-        padding-top: 0rem;
     }
 }
 
@@ -484,23 +478,15 @@ header {
         gap: 5px;
     }
 
-    .hamburger :global(.line.transition):nth-child(1) {
+    .hamburger .line:global(.transition):nth-child(1) {
         transform: translateY(7px) rotate(45deg);
     }
 
-    .hamburger :global(.line.transition):nth-child(2) {
-        opacity: 0;
-    }
-
-    .hamburger :global(.line.transition):nth-child(3) {
+    .hamburger .line:global(.transition):nth-child(3) {
         transform: translateY(-7px) rotate(-45deg);
     }
 
-    .primary-nav .menu>li>a {
-        padding: 7px 12px;
-        font-size: 0.75rem;
-    }
-
+    .primary-nav .menu>li>a,
     .primary-nav .menu>li>.nav-account-cta-btn {
         padding: 7px 12px;
         font-size: 0.75rem;
@@ -516,9 +502,7 @@ header {
     .primary-nav:global(.open) {
         display: flex;
         position: static;
-        top: auto;
-        left: auto;
-        right: auto;
+        inset: auto;
         background: transparent;
         border-bottom: 0;
         padding: 0;
@@ -562,15 +546,11 @@ header {
         display: list-item;
     }
 
-    .primary-nav .nav-mobile-auth {
-        display: none;
-    }
-
-    .hamburger {
-        display: none;
-    }
-
-    .mobile-account {
+    .primary-nav .nav-mobile-auth,
+    .hamburger,
+    .mobile-account,
+    .ham-overlay,
+    .ham-overlay.show {
         display: none;
     }
 
@@ -579,15 +559,10 @@ header {
         max-width: none;
         transform: none;
     }
-
-    .ham-overlay,
-    .ham-overlay.show {
-        display: none;
-    }
 }
 
 @media print {
-    #root {
+    :global(#root) {
         padding-top: 0;
     }
 

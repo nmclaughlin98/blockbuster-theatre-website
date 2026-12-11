@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { asset, HeroButton } from '../../components';
 import { getBookedSeatDetails, sortSeatIds } from '../../api/booking-api';
 import { BookingLoader, StepActions, StepHeader } from './BookingStepComponents';
+import { SeatSelectionStatus } from './SeatSelectionStatus';
+import styles from './SeatSelection.module.css';
 
 const accessibleSeats = new Set(['A1', 'A5', 'A6', 'A10']);
 
@@ -54,17 +56,6 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
     : null;
   const maxSeats = Object.values(initialData.tickets || {})
     .reduce((total, count) => total + count, 0);
-  const seatsRemaining = Math.max(maxSeats - selectedSeats.length, 0);
-  const seatsComplete = maxSeats > 0 && selectedSeats.length === maxSeats;
-  const seatsOverLimit = selectedSeats.length > maxSeats;
-  const selectionStatus = maxSeats === 0
-    ? 'Choose ticket quantities before selecting seats.'
-    : seatsOverLimit
-      ? `Remove ${selectedSeats.length - maxSeats} seat${selectedSeats.length - maxSeats === 1 ? '' : 's'} to continue.`
-      : seatsComplete
-        ? `✓ ${selectedSeats.length} of ${maxSeats} seat${maxSeats === 1 ? '' : 's'} selected`
-        : `Please select ${seatsRemaining} more seat${seatsRemaining === 1 ? '' : 's'}`;
-
   useEffect(() => () => {
     seatDragRef.current = null;
     unlockSeatSelectionScroll();
@@ -208,19 +199,14 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
   }
 
   return (
-    <fieldset className="active" data-step="1">
+    <fieldset className={`active ${styles.root}`} data-step="1">
       <StepHeader
         title="Step 2: Choose Your Seats"
-        description={(
-          <span
-            className={`seat-selection-status${seatsComplete ? ' seat-selection-status--complete' : ''}${seatsOverLimit ? ' seat-selection-status--warning' : ''}`}
-            role="status"
-            aria-live="polite"
-          >
-            {selectionStatus}
-          </span>
-        )}
+        description={
+          'Reserve the best seats in the house with our interactive seat picker.'
+        }
       />
+      <SeatSelectionStatus selectedCount={selectedSeats.length} maxSeats={maxSeats} />
       {bookedSeatsLoading && <BookingLoader>Checking seat availability...</BookingLoader>}
       {bookedSeatsError && (
         <div className="form-notice" role="alert">
