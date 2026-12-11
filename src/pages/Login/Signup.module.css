@@ -60,11 +60,14 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-:global(html[data-pointer="fine"]) .loginLink:hover {
-    color: var(--accent-red-hover);
+@media (any-hover: hover) and (any-pointer: fine) {
+    .loginLink:where(:not(:disabled)):hover {
+        color: var(--accent-red-hover);
+    }
 }
 
-.loginLink:active {
+.loginLink:where(:not(:disabled)):focus-visible,
+.loginLink:where(:not(:disabled)):active {
     color: var(--accent-red-hover);
 }
 

@@ -86,29 +86,6 @@ export default function App() {
   }, [location.pathname]);
 
   useEffect(() => {
-    const root = document.documentElement;
-
-    const handlePointerMove = (e) => {
-      if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
-        root.dataset.pointer = 'fine';
-      }
-    };
-
-    const handleTouchStart = () => {
-      delete root.dataset.pointer;
-    };
-
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('touchstart', handleTouchStart, { passive: true });
-
-    return () => {
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('touchstart', handleTouchStart);
-    };
-  }, []);
-
-
-  useEffect(() => {
     function handleAuthChange(event) {
       if (event.detail?.toastMessage) setToastMessage(event.detail.toastMessage, 'success');
     }

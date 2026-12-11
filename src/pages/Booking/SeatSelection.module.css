@@ -105,7 +105,15 @@
     -webkit-user-select: none;
 }
 
-.root :global(.seat):hover:not(:global(.booked-seat)):not(:global(.seat-spacer)) {
+@media (any-hover: hover) and (any-pointer: fine) {
+        .root :global(.seat):where(:not(:disabled)):hover:not(:global(.booked-seat)):not(:global(.seat-spacer)) {
+                background: #3e4668;
+                transform: scale(1.15);
+        }
+}
+
+.root :global(.seat):where(:not(:disabled)):focus-visible:not(:global(.booked-seat)):not(:global(.seat-spacer)),
+.root :global(.seat):where(:not(:disabled)):active:not(:global(.booked-seat)):not(:global(.seat-spacer)) {
     background: #3e4668;
     transform: scale(1.15);
 }

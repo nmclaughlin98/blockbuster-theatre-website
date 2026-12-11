@@ -15,7 +15,15 @@
     margin-bottom: 2rem
 }
 
-.root :global(.wallet-badge-btn):hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .root :global(.wallet-badge-btn):where(:not(:disabled)):hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+}
+
+.root :global(.wallet-badge-btn):where(:not(:disabled)):focus-visible,
+.root :global(.wallet-badge-btn):where(:not(:disabled)):active {
     opacity: 0.9;
     transform: translateY(-1px);
 }

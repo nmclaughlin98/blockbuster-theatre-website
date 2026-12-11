@@ -153,7 +153,14 @@ a {
     touch-action: manipulation;
 }
 
-a:hover {
+@media (any-hover: hover) and (any-pointer: fine){
+    a:where(:not(:disabled)):hover {
+        color: var(--accent-red);
+    }
+}
+
+a:where(:not(:disabled)):focus-visible,
+a:where(:not(:disabled)):active {
     color: var(--accent-red);
 }
 
@@ -300,7 +307,15 @@ fieldset.active {
     line-height: 1.2;
 }
 
-.showtime-chip:hover {
+@media (any-hover: hover) and (any-pointer: fine){
+    .showtime-chip:where(:not(:disabled)):hover {
+        border-color: var(--accent-red);
+        color: #fff;
+    }
+}
+
+.showtime-chip:where(:not(:disabled)):focus-visible,
+.showtime-chip:where(:not(:disabled)):active {
     border-color: var(--accent-red);
     color: #fff;
 }
@@ -396,7 +411,16 @@ html.seat-selection-dragging {
     touch-action: manipulation;
 }
 
-.day-time-btn:hover {
+@media (any-hover: hover) and (any-pointer: fine){
+    .day-time-btn:where(:not(:disabled)):hover {
+        background: var(--accent-red);
+        border-color: var(--accent-red);
+        color: #fff;
+    }
+}
+
+.day-time-btn:where(:not(:disabled)):focus-visible,
+.day-time-btn:where(:not(:disabled)):active {
     background: var(--accent-red);
     border-color: var(--accent-red);
     color: #fff;

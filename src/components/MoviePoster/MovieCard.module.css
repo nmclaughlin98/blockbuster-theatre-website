@@ -17,22 +17,30 @@
     flex-direction: column;
 }
 
-:global(html[data-pointer="fine"]) .posterCardContainer {
-
-    &:hover .posterColumn,
-    &:focus-within .posterColumn,
-    &:active .posterColumn {
-        transform: translateY(-800px) scale(1.02);
+@media (any-hover: hover) and (any-pointer: fine) {
+    .posterCardContainer:hover .posterColumn {
+        transform: translateY(-4px) scale(1.02);
         box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
         border-color: var(--border-accent);
-        border-width: 1px;
-        color: inherit;
         filter: brightness(0.9);
     }
+}
 
-    &:active .posterColumn {
-        transition-duration: 0.2s;
-    }
+.posterColumn:focus-visible,
+.posterColumn:active {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
+    border-color: var(--border-accent);
+    filter: brightness(0.9);
+}
+
+.posterColumn:focus-visible {
+    outline: 2px solid var(--accent-red);
+    outline-offset: 3px;
+}
+
+.posterColumn:active {
+    transition-duration: 0.2s;
 }
 
 .poster {
@@ -86,32 +94,28 @@
     z-index: 1;
 }
 
-:global(html[data-pointer="fine"]) .posterCardContainer {
-
-    /* Hover and focus states */
-    &:hover,
-    &:focus-within {
-        .overlay::before {
-            opacity: 0;
-        }
-
-        .overlay::after {
-            opacity: 1;
-        }
+@media (any-hover: hover) and (any-pointer: fine) {
+    .posterCardContainer:hover .overlay::before {
+        opacity: 0;
     }
-
-    /* Active (click/press) states */
-    &:active {
-        .overlay::before {
-            opacity: 0;
-            transition-duration: 0.2s;
-        }
-
-        .overlay::after {
-            opacity: 1;
-            transition-duration: 0.2s;
-        }
+    .posterCardContainer:hover .overlay::after {
+        opacity: 1;
     }
+}
+
+.posterColumn:focus-visible .overlay::before,
+.posterColumn:active .overlay::before {
+    opacity: 0;
+}
+
+.posterColumn:focus-visible .overlay::after,
+.posterColumn:active .overlay::after {
+    opacity: 1;
+}
+
+.posterColumn:active .overlay::before,
+.posterColumn:active .overlay::after {
+    transition-duration: 0.2s;
 }
 
 .overlayText {
@@ -151,8 +155,16 @@
     margin: 12px 0;
 }
 
-.posterCardContainer:hover .rating,
-.posterCardContainer:focus-within .rating {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .posterCardContainer:where(:not(:disabled)):hover .rating {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+.posterCardContainer:where(:not(:disabled)):focus-within .rating,
+.posterCardContainer:where(:not(:disabled)):active .rating {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);

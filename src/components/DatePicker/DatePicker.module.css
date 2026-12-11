@@ -97,27 +97,51 @@
     min-height: 2.75rem;
 }
 
-.date-picker__calendar :global(.react-datepicker__day) {
+:global(.react-datepicker).date-picker__calendar :global(.react-datepicker__day) {
     color: #f3f4f6;
     border-radius: 8px;
     background: #282a35;
     font-weight: 600;
 }
 
-.date-picker__calendar :global(.react-datepicker__day):hover,
-.date-picker__calendar :global(.react-datepicker__day--keyboard-selected) {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .date-picker__calendar :global(.react-datepicker__day):where(:not(:global(.react-datepicker__day--disabled)):not(:global(.booking-calendar-day--none))):hover {
+        background: rgba(255, 255, 255, 0.12);
+    }
+}
+
+:global(.react-datepicker).date-picker__calendar :global(.react-datepicker__day--keyboard-selected),
+.date-picker__calendar :global(.react-datepicker__day):where(:not(:global(.react-datepicker__day--disabled)):not(:global(.booking-calendar-day--none))):focus-visible,
+.date-picker__calendar :global(.react-datepicker__day):where(:not(:global(.react-datepicker__day--disabled)):not(:global(.booking-calendar-day--none))):active {
     background: rgba(255, 255, 255, 0.12);
 }
 
-.date-picker__calendar :global(.react-datepicker__day--selected),
-.date-picker__calendar :global(.react-datepicker__day--selected):hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .date-picker__calendar :global(.react-datepicker__day--selected):where(:not(:global(.react-datepicker__day--disabled)):not(:global(.booking-calendar-day--none))):hover {
+        background: var(--accent-red);
+        color: #fff;
+    }
+}
+
+:global(.react-datepicker).date-picker__calendar :global(.react-datepicker__day--selected),
+.date-picker__calendar :global(.react-datepicker__day--selected):where(:not(:global(.react-datepicker__day--disabled)):not(:global(.booking-calendar-day--none))):focus-visible,
+.date-picker__calendar :global(.react-datepicker__day--selected):where(:not(:global(.react-datepicker__day--disabled)):not(:global(.booking-calendar-day--none))):active {
     background: var(--accent-red);
     color: #fff;
 }
 
-.date-picker__calendar :global(.react-datepicker__day--disabled),
-.date-picker__calendar :global(.booking-calendar-day--none),
-.date-picker__calendar :global(.booking-calendar-day--none):hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .date-picker__calendar :global(.booking-calendar-day--none):hover {
+        color: #737783;
+        background: #171923;
+        opacity: 0.55;
+        font-weight: 400;
+        cursor: not-allowed;
+    }
+}
+
+:global(.react-datepicker).date-picker__calendar :global(.react-datepicker__day--disabled),
+:global(.react-datepicker).date-picker__calendar :global(.booking-calendar-day--none) {
     color: #737783;
     background: #171923;
     opacity: 0.55;

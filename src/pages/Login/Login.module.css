@@ -48,11 +48,14 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-:global(html[data-pointer="fine"]) .signupLink:hover {
-    color: var(--accent-red-hover);
+@media (any-hover: hover) and (any-pointer: fine) {
+    .signupLink:where(:not(:disabled)):hover {
+        color: var(--accent-red-hover);
+    }
 }
 
-.signupLink:active {
+.signupLink:where(:not(:disabled)):focus-visible,
+.signupLink:where(:not(:disabled)):active {
     color: var(--accent-red-hover);
 }
 

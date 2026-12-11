@@ -242,7 +242,31 @@
         box-shadow 0.25s ease;
 }
 
-.indicators li:hover {
+.indicatorButton {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.indicators li:has(.indicatorButton:focus-visible) {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+        .indicators li:where(:not(:disabled)):hover {
+                background: rgba(255, 255, 255, 0.45);
+        }
+}
+
+.indicators li:where(:not(:disabled)):has(.indicatorButton:focus-visible),
+.indicators li:where(:not(:disabled)):active {
     background: rgba(255, 255, 255, 0.45);
 }
 
@@ -292,17 +316,24 @@
     touch-action: manipulation;
 }
 
-:global(html[data-pointer="fine"]) .control:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+        .control:where(:not(:disabled)):hover {
+                background: var(--accent-red-transparent);
+                box-shadow: 0 0 20px var(--accent-glow);
+                color: #fff;
+                transform: translateY(-50%) scale(1.2);
+        }
+}
+
+.control:where(:not(:disabled)):focus-visible,
+.control:where(:not(:disabled)):active {
     background: var(--accent-red-transparent);
     box-shadow: 0 0 20px var(--accent-glow);
     color: #fff;
     transform: translateY(-50%) scale(1.2);
 }
 
-.control:hover:active {
-    background: var(--accent-red-transparent);
-    box-shadow: 0 0 20px var(--accent-glow);
-    color: #fff;
+.control:active {
     transition-duration: 0.2s;
 }
 

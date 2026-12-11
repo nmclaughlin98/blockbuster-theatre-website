@@ -172,7 +172,16 @@
     box-sizing: border-box;
 }
 
-.dropdownLink:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .dropdownLink:where(:not(:disabled)):hover {
+        background: var(--accent-hover-grey);
+        color: var(--text-primary);
+        transform: translateY(-2px);
+    }
+}
+
+.dropdownLink:where(:not(:disabled)):focus-visible,
+.dropdownLink:where(:not(:disabled)):active {
     background: var(--accent-hover-grey);
     color: var(--text-primary);
     transform: translateY(-2px);
@@ -201,8 +210,19 @@
     box-sizing: border-box;
 }
 
-.signInLink:hover,
-.signUpLink:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .signInLink:where(:not(:disabled)):hover,
+    .signUpLink:where(:not(:disabled)):hover {
+        background: var(--accent-hover-grey);
+        color: var(--text-primary);
+        transform: translateY(-2px);
+    }
+}
+
+.signInLink:where(:not(:disabled)):focus-visible,
+.signInLink:where(:not(:disabled)):active,
+.signUpLink:where(:not(:disabled)):focus-visible,
+.signUpLink:where(:not(:disabled)):active {
     background: var(--accent-hover-grey);
     color: var(--text-primary);
     transform: translateY(-2px);

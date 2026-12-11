@@ -58,7 +58,14 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
-.nowShowingSort:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .nowShowingSort:where(:not(:disabled)):hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.nowShowingSort:where(:not(:disabled)):focus-visible,
+.nowShowingSort:where(:not(:disabled)):active {
   border-color: rgba(255, 255, 255, 0.2);
 }
 

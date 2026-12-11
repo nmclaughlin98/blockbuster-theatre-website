@@ -54,13 +54,15 @@
   margin: 16px 0 0 auto;
 }
 
-.bookingContinue.is-loading {
+.bookingContinue:global(.is-loading) {
   cursor: wait;
 }
 
-.bookingContinue.is-loading:hover {
-  box-shadow: none;
-  transform: none;
+@media (any-hover: hover) and (any-pointer: fine) {
+  .bookingContinue:global(.is-loading):where(:not(:disabled)):hover {
+    box-shadow: none;
+    transform: none;
+  }
 }
 
 @media (max-width: 768px) {
@@ -92,7 +94,16 @@
   user-select: none;
 }
 
-.primary:hover:not(:disabled) {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--accent-glow);
+  }
+}
+
+.primary:focus-visible:not(:disabled),
+.primary:active:not(:disabled) {
   background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
   transform: translateY(-2px);
   box-shadow: 0 8px 25px var(--accent-glow);
@@ -125,7 +136,16 @@
   border: 1px solid var(--border-subtle);
 }
 
-.glass:hover:not(:disabled) {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .glass:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+  }
+}
+
+.glass:focus-visible:not(:disabled),
+.glass:active:not(:disabled) {
   background: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.3);
   transform: translateY(-2px);
@@ -151,7 +171,15 @@
   transition: all var(--transition);
 }
 
-.showtimeChip:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .showtimeChip:where(:not(:disabled)):hover {
+    border-color: var(--accent-red);
+    color: #fff;
+  }
+}
+
+.showtimeChip:where(:not(:disabled)):focus-visible,
+.showtimeChip:where(:not(:disabled)):active {
   border-color: var(--accent-red);
   color: #fff;
 }
@@ -185,7 +213,15 @@
   color: #fff;
 }
 
-.previous:hover:not(:disabled) {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .previous:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: none;
+  }
+}
+
+.previous:focus-visible:not(:disabled),
+.previous:active:not(:disabled) {
   background: rgba(255, 255, 255, 0.16);
   box-shadow: none;
 }
@@ -223,7 +259,15 @@
   transition: background-color var(--transition), transform var(--transition);
 }
 
-.movieTrailerLaunch:hover svg {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .movieTrailerLaunch:where(:not(:disabled)):hover svg {
+    background: var(--accent-red);
+    transform: scale(1.08);
+  }
+}
+
+.movieTrailerLaunch:where(:not(:disabled)):focus-visible svg,
+.movieTrailerLaunch:where(:not(:disabled)):active svg {
   background: var(--accent-red);
   transform: scale(1.08);
 }
@@ -251,8 +295,18 @@
   touch-action: manipulation;
 }
 
-.accountSwitcher:hover,
-.accountSwitcher[aria-pressed='true'] {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .accountSwitcher:where(:not(:disabled)):hover {
+    color: #fff;
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    box-shadow: 0 4px 15px var(--accent-glow);
+  }
+}
+
+.accountSwitcher[aria-pressed='true'],
+.accountSwitcher:where(:not(:disabled)):focus-visible,
+.accountSwitcher:where(:not(:disabled)):active {
   color: #fff;
   background: var(--accent-red);
   border-color: var(--accent-red);
@@ -279,7 +333,14 @@
   transition: color var(--transition);
 }
 
-.nowShowingSwitch:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .nowShowingSwitch:where(:not(:disabled)):hover {
+    color: var(--text-primary);
+  }
+}
+
+.nowShowingSwitch:where(:not(:disabled)):focus-visible,
+.nowShowingSwitch:where(:not(:disabled)):active {
   color: var(--text-primary);
 }
 
@@ -307,7 +368,15 @@
   transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
 }
 
-.statusRetry:hover:not(:disabled) {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .statusRetry:hover:not(:disabled) {
+    background-color: #e62e32;
+    transform: translateY(-1px);
+  }
+}
+
+.statusRetry:focus-visible:not(:disabled),
+.statusRetry:active:not(:disabled) {
   background-color: #e62e32;
   transform: translateY(-1px);
 }
@@ -332,7 +401,15 @@
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.walletBadge:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .walletBadge:where(:not(:disabled)):hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+}
+
+.walletBadge:where(:not(:disabled)):focus-visible,
+.walletBadge:where(:not(:disabled)):active {
   opacity: 0.9;
   transform: translateY(-1px);
 }
@@ -388,7 +465,15 @@
   background: rgba(255, 255, 255, 0.02);
 }
 
-.ticketStepper:hover:not(:disabled) {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .ticketStepper:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #596174;
+  }
+}
+
+.ticketStepper:focus-visible:not(:disabled),
+.ticketStepper:active:not(:disabled) {
   background: rgba(255, 255, 255, 0.2);
   border-color: #596174;
 }
@@ -425,15 +510,22 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-:global(html[data-pointer="fine"]) .authSubmit:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .authSubmit:where(:not(:disabled)):hover {
+    background: var(--accent-red-hover);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+}
+
+.authSubmit:where(:not(:disabled)):focus-visible,
+.authSubmit:where(:not(:disabled)):active {
   background: var(--accent-red-hover);
   color: #fff;
   transform: translateY(-2px);
 }
 
 .authSubmit:active {
-  background: var(--accent-red-hover);
-  transform: translateY(-2px);
   transition-duration: 0.2s;
 }
 
@@ -442,9 +534,7 @@
   outline-offset: 3px;
 }
 
-.authSubmit:disabled,
-.authSubmit:disabled:hover,
-.authSubmit:disabled:active {
+.authSubmit:disabled {
   opacity: 0.65;
   cursor: wait;
   transform: none;
@@ -492,11 +582,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.passwordToggle:active {
-  color: var(--text-primary);
+@media (any-hover: hover) and (any-pointer: fine) {
+  .passwordToggle:where(:not(:disabled)):hover {
+    color: var(--text-primary);
+  }
 }
 
-:global(html[data-pointer="fine"]) .passwordToggle:hover {
+.passwordToggle:where(:not(:disabled)):focus-visible,
+.passwordToggle:where(:not(:disabled)):active {
   color: var(--text-primary);
 }
 
@@ -540,7 +633,15 @@
   touch-action: manipulation;
 }
 
-.accordion:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .accordion:where(:not(:disabled)):hover {
+    background: var(--accent-red-hover-transparent);
+    border-color: var(--border-highlight);
+  }
+}
+
+.accordion:where(:not(:disabled)):focus-visible,
+.accordion:where(:not(:disabled)):active {
   background: var(--accent-red-hover-transparent);
   border-color: var(--border-highlight);
 }
@@ -587,8 +688,16 @@
   touch-action: manipulation;
 }
 
-.genreChip:hover,
-.genreChip:focus-visible {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .genreChip:where(:not(:disabled)):hover {
+    color: #fff;
+    background: var(--accent-red-hover-transparent);
+    border-color: var(--accent-red);
+  }
+}
+
+.genreChip:where(:not(:disabled)):focus-visible,
+.genreChip:where(:not(:disabled)):active {
   color: #fff;
   background: var(--accent-red-hover-transparent);
   border-color: var(--accent-red);
@@ -616,14 +725,27 @@
   transition: all var(--transition);
 }
 
-.timetableDayTab:hover,
-.timetableDayTab:focus-visible,
-.timetableDayTab[aria-selected='true'] {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .timetableDayTab:where(:not(:disabled)):hover {
+    background: linear-gradient(135deg, var(--accent-red), #ff4968);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(255, 51, 75, 0.28);
+  }
+}
+
+.timetableDayTab[aria-selected='true'],
+.timetableDayTab:where(:not(:disabled)):focus-visible,
+.timetableDayTab:where(:not(:disabled)):active {
   background: linear-gradient(135deg, var(--accent-red), #ff4968);
   border-color: rgba(255, 255, 255, 0.26);
   color: #fff;
   box-shadow: 0 10px 22px rgba(255, 51, 75, 0.28);
-  outline: none;
+}
+
+.timetableDayTab:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
 }
 
 /* Origin: src/components/Header/Header.module.css .hamburger. */
@@ -645,15 +767,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.headerHamburger:active {
-  background: rgba(255, 255, 255, 0.1);
-  transition-duration: 0.2s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .headerHamburger:hover:not(:active) {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .headerHamburger:where(:not(:disabled)):hover {
     background: rgba(255, 255, 255, 0.1);
   }
+}
+
+.headerHamburger:where(:not(:disabled)):focus-visible,
+.headerHamburger:where(:not(:disabled)):active {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* Origin: src/components/Header/UserDropdown.module.css .avatarTrigger. */
@@ -701,7 +823,16 @@
   cursor: pointer;
 }
 
-.userMenuSignOut:hover:not(:disabled) {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .userMenuSignOut:hover:not(:disabled) {
+    background: transparent;
+    color: var(--accent-red-hover);
+    text-decoration: underline;
+  }
+}
+
+.userMenuSignOut:focus-visible:not(:disabled),
+.userMenuSignOut:active:not(:disabled) {
   background: transparent;
   color: var(--accent-red-hover);
   text-decoration: underline;
@@ -733,7 +864,14 @@
   cursor: pointer;
 }
 
-.ticketModalClose:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .ticketModalClose:where(:not(:disabled)):hover {
+    border-color: #fff;
+  }
+}
+
+.ticketModalClose:where(:not(:disabled)):focus-visible,
+.ticketModalClose:where(:not(:disabled)):active {
   border-color: #fff;
 }
 
@@ -761,7 +899,14 @@
   transition: color var(--transition);
 }
 
-.trailerModalClose:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .trailerModalClose:where(:not(:disabled)):hover {
+    color: var(--accent-red);
+  }
+}
+
+.trailerModalClose:where(:not(:disabled)):focus-visible,
+.trailerModalClose:where(:not(:disabled)):active {
   color: var(--accent-red);
 }
 
@@ -790,38 +935,46 @@
   -webkit-user-select: none;
 }
 
-.seatControl:hover:not(.booked-seat) {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .seatControl:where(:not(:disabled)):hover:not(:global(.booked-seat)):not(:global(.selected-seat)) {
+    background: #3e4668;
+    transform: scale(1.15);
+  }
+}
+
+.seatControl:where(:not(:disabled)):focus-visible:not(:global(.booked-seat)):not(:global(.selected-seat)),
+.seatControl:where(:not(:disabled)):active:not(:global(.booked-seat)):not(:global(.selected-seat)) {
   background: #3e4668;
   transform: scale(1.15);
 }
 
-.seatControl.selected-seat {
+.seatControl:global(.selected-seat) {
   background: var(--accent-red) !important;
   box-shadow: 0 0 12px rgba(207, 85, 101, 0.3);
 }
 
-.seatControl.booked-seat {
+.seatControl:global(.booked-seat) {
   background: #181922;
   cursor: not-allowed;
   opacity: 0.45;
 }
 
-.seatControl.booked-seat::after {
+.seatControl:global(.booked-seat)::after {
   content: '×';
   color: #64748b;
   font-size: 1.5rem;
 }
 
-.seatControl.seat-accessible {
+.seatControl:global(.seat-accessible) {
   background: #1e3a5f;
 }
 
-.seatControl.my-booked-seat {
+.seatControl:global(.my-booked-seat) {
   background: #176b62;
   opacity: 0.9;
 }
 
-.seatControl.my-booked-seat::after {
+.seatControl:global(.my-booked-seat)::after {
   content: '✓';
   color: #c8fff3;
   font-size: 1.15rem;
@@ -874,7 +1027,17 @@
   transform: translateY(0);
 }
 
-.backToTop:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+  .backToTop:where(:not(:disabled)):hover {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px var(--accent-glow);
+  }
+}
+
+.backToTop:where(:not(:disabled)):focus-visible,
+.backToTop:where(:not(:disabled)):active {
   background: var(--accent-red);
   border-color: var(--accent-red);
   transform: translateY(-4px);

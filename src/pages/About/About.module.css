@@ -113,7 +113,15 @@
     text-underline-offset: 3px;
 }
 
-.root :global(.panel) a:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .root :global(.panel) a:where(:not(:disabled)):hover {
+        color: #fff;
+        text-decoration-color: currentColor;
+    }
+}
+
+.root :global(.panel) a:where(:not(:disabled)):focus-visible,
+.root :global(.panel) a:where(:not(:disabled)):active {
     color: #fff;
     text-decoration-color: currentColor;
 }

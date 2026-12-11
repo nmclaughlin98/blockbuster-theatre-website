@@ -12,7 +12,15 @@
     transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.card:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .card:where(:not(:disabled)):hover {
+        background: #1c2232;
+        border-color: #363d4e;
+    }
+}
+
+.card:where(:not(:disabled)):has(:focus-visible),
+.card:where(:not(:disabled)):active {
     background: #1c2232;
     border-color: #363d4e;
 }

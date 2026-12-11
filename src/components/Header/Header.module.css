@@ -75,15 +75,25 @@ header {
     transition: opacity var(--transition-smooth);
 }
 
-:global(html[data-pointer="fine"]) .header-box:hover:not(:active) .logo,
-.header-box:focus-visible .logo,
-.header-box:active .logo {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .header-box:where(:not(:disabled)):hover .logo {
+        transform: scale(1.1) rotate(-6deg);
+    }
+}
+
+.header-box:where(:not(:disabled)):focus-visible .logo,
+.header-box:where(:not(:disabled)):active .logo {
     transform: scale(1.1) rotate(-6deg);
 }
 
-:global(html[data-pointer="fine"]) .header-box:hover:not(:active) .header-text::after,
-.header-box:focus-visible .header-text::after,
-.header-box:active .header-text::after {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .header-box:where(:not(:disabled)):hover .header-text::after {
+        opacity: 1;
+    }
+}
+
+.header-box:where(:not(:disabled)):focus-visible .header-text::after,
+.header-box:where(:not(:disabled)):active .header-text::after {
     opacity: 1;
 }
 
@@ -123,9 +133,16 @@ header {
     -webkit-tap-highlight-color: transparent;
 }
 
-:global(html[data-pointer="fine"]) .primary-nav .menu>li>a:hover:not(:active),
-.primary-nav .menu>li>a:focus-visible,
-.primary-nav .menu>li>a:active {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .primary-nav .menu>li>a:where(:not(:disabled)):hover {
+        color: var(--text-primary);
+        background: var(--accent-hover-grey);
+        transform: translateY(-2px) !important;
+    }
+}
+
+.primary-nav .menu>li>a:where(:not(:disabled)):focus-visible,
+.primary-nav .menu>li>a:where(:not(:disabled)):active {
     color: var(--text-primary);
     background: var(--accent-hover-grey);
     transform: translateY(-2px) !important;
@@ -142,9 +159,14 @@ header {
     transition: all var(--transition-smooth);
 }
 
-:global(html[data-pointer="fine"]) .primary-nav .menu>li>a.current:hover:not(:active),
-.primary-nav .menu>li>a.current:focus-visible,
-.primary-nav .menu>li>a.current:active {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .primary-nav .menu>li>a.current:where(:not(:disabled)):hover {
+        background: var(--accent-red-hover);
+    }
+}
+
+.primary-nav .menu>li>a.current:where(:not(:disabled)):focus-visible,
+.primary-nav .menu>li>a.current:where(:not(:disabled)):active {
     background: var(--accent-red-hover);
 }
 
@@ -185,9 +207,16 @@ header {
     stroke-linejoin: round;
 }
 
-:global(html[data-pointer="fine"]) .primary-nav .menu>li>.nav-account-cta-btn:hover:not(:active),
-.primary-nav .menu>li>.nav-account-cta-btn:focus-visible,
-.primary-nav .menu>li>.nav-account-cta-btn:active {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .primary-nav .menu>li>.nav-account-cta-btn:where(:not(:disabled)):hover {
+        background: var(--accent-red-hover-transparent);
+        color: #fff;
+        transform: translateY(-2px);
+    }
+}
+
+.primary-nav .menu>li>.nav-account-cta-btn:where(:not(:disabled)):focus-visible,
+.primary-nav .menu>li>.nav-account-cta-btn:where(:not(:disabled)):active {
     background: var(--accent-red-hover-transparent);
     color: #fff;
     transform: translateY(-2px);
@@ -219,15 +248,15 @@ header {
     transition: transform var(--transition-line), opacity var(--transition-line-2);
 }
 
-.hamburger .line:global(.transition):nth-child(1) {
+.hamburger .line.transition:nth-child(1) {
     transform: translateY(8.5px) rotate(45deg);
 }
 
-.hamburger .line:global(.transition):nth-child(2) {
+.hamburger .line.transition:nth-child(2) {
     opacity: 0;
 }
 
-.hamburger .line:global(.transition):nth-child(3) {
+.hamburger .line.transition:nth-child(3) {
     transform: translateY(-8.5px) rotate(-45deg);
 }
 
@@ -272,7 +301,7 @@ header {
 }
 
 @media (max-width: 965px) {
-    :global(html.nav-menu-open) {
+    :global(html).nav-menu-open {
         overflow-y: hidden;
     }
 
@@ -478,11 +507,11 @@ header {
         gap: 5px;
     }
 
-    .hamburger .line:global(.transition):nth-child(1) {
+    .hamburger .line.transition:nth-child(1) {
         transform: translateY(7px) rotate(45deg);
     }
 
-    .hamburger .line:global(.transition):nth-child(3) {
+    .hamburger .line.transition:nth-child(3) {
         transform: translateY(-7px) rotate(-45deg);
     }
 
@@ -494,7 +523,7 @@ header {
 }
 
 @media only screen and (min-width: 840px) and (max-width: 980px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 3) {
-    :global(html.nav-menu-open) {
+    :global(html).nav-menu-open {
         overflow-y: auto;
     }
 

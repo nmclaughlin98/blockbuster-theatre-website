@@ -89,13 +89,20 @@ export function HeroCarousel({ movies }) {
                                     isActive && styles.activeIndicator,
                                     isActive && paused && styles.pausedIndicator,
                                 ].filter(Boolean).join(' ')}
-                                onClick={(e) => handleBlurClick(e, () => changeSlide(itemIndex, itemIndex > index ? 'right' : 'left'))}
                                 onAnimationEnd={() => {
                                     if (isActive) {
                                         changeSlide((index + 1) % movies.length, 'right');
                                     }
                                 }}
-                            />
+                            >
+                                <button
+                                    className={styles.indicatorButton}
+                                    type="button"
+                                    aria-label={`Go to slide ${itemIndex + 1}: ${item.title}`}
+                                    aria-current={isActive ? 'true' : undefined}
+                                    onClick={() => changeSlide(itemIndex, itemIndex > index ? 'right' : 'left')}
+                                />
+                            </li>
                         );
                     })}
                 </ol>

@@ -67,8 +67,18 @@
     transition: all var(--transition);
 }
 
-.tab:hover,
-.tab[aria-current='page'] {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .tab:where(:not(:disabled)):hover {
+        color: #fff;
+        background: var(--accent-red);
+        border-color: var(--accent-red);
+        box-shadow: 0 4px 15px var(--accent-glow);
+    }
+}
+
+.tab[aria-current='page'],
+.tab:where(:not(:disabled)):focus-visible,
+.tab:where(:not(:disabled)):active {
     color: #fff;
     background: var(--accent-red);
     border-color: var(--accent-red);
@@ -111,7 +121,15 @@
     text-decoration: none;
 }
 
-.panelAction:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .panelAction:where(:not(:disabled)):hover {
+        color: var(--accent-red-hover);
+        text-decoration: underline;
+    }
+}
+
+.panelAction:where(:not(:disabled)):focus-visible,
+.panelAction:where(:not(:disabled)):active {
     color: var(--accent-red-hover);
     text-decoration: underline;
 }

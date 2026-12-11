@@ -93,7 +93,14 @@
     width: auto;
 }
 
-.root :global(.movie-title):hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .root :global(.movie-title):where(:not(:disabled)):hover {
+        color: var(--accent-red);
+    }
+}
+
+.root :global(.movie-title):where(:not(:disabled)):focus-visible,
+.root :global(.movie-title):where(:not(:disabled)):active {
     color: var(--accent-red);
 }
 
