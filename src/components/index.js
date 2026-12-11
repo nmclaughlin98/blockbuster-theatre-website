@@ -1,4 +1,5 @@
 export { asset } from './asset/asset';
+export { AuthCard } from './AuthCard/AuthCard';
 export { BackToTop } from './BackToTop/BackToTop';
 export { BookNowFab } from './BookNowFab/BookNowFab';
 export { Button, ButtonLink } from './Button';

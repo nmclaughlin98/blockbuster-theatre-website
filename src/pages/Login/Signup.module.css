@@ -1,24 +1,3 @@
-.page {
-    display: grid;
-    place-items: center;
-}
-
-.card {
-    width: min(100%, 30rem);
-    padding: clamp(1.35rem, 4vw, 2rem);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    background: var(--bg-surface);
-    box-shadow: var(--shadow-md);
-}
-
-.description {
-    margin: 0.5rem 0 1.25rem;
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    text-align: center;
-}
-
 .nameFields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -69,15 +48,6 @@
 .loginLink:where(:not(:disabled)):focus-visible,
 .loginLink:where(:not(:disabled)):active {
     color: var(--accent-red-hover);
-}
-
-@media (max-width: 600px) {
-    .page {
-        min-height: 0;
-        align-content: start;
-        padding-top: clamp(2rem, 6vh, 3rem);
-        padding-bottom: 1.5rem;
-    }
 }
 
 @media (max-width: 350px) {

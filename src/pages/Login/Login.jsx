@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { HeroButton, Form, Heading, Input, Layout } from '../../components';
+import { AuthCard, HeroButton, Form, Input, Layout } from '../../components';
 import { Toast } from '../../components/Toast/Toast';
 import { useToast } from '../../components/Toast/useToast';
 import {
@@ -228,13 +228,12 @@ export function Login({
   }
 
   return (
-    <Layout className={styles.root} current="login">
-      <section className={styles.page} aria-labelledby="login-heading">
-        <div className={styles.card}>
-          <Heading level={1} variant="authTitle" id="login-heading">Log In</Heading>
-          <p className={styles.description}>
-            {statusMessage || 'Sign in to your Blockbuster Theatre account.'}
-          </p>
+    <Layout current="login">
+      <AuthCard
+        headingId="login-heading"
+        title="Log In"
+        description={statusMessage || 'Sign in to your Blockbuster Theatre account.'}
+      >
           {isRedirecting ? (
             <p className={styles.notice} role="status">Redirecting to your account...</p>
           ) : isSessionChecking ? (
@@ -278,13 +277,12 @@ export function Login({
               )}
             </Form>
           )}
-        </div>
-        <Toast
-          message={toast.message}
-          type={toast.type}
-          onDismiss={() => setToastMessage('')}
-        />
-      </section>
+      </AuthCard>
+      <Toast
+        message={toast.message}
+        type={toast.type}
+        onDismiss={() => setToastMessage('')}
+      />
     </Layout>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cognitoAuth } from '../../auth/cognitoAuth';
-import { HeroButton, Form, Heading, Input, Layout } from '../../components';
+import { AuthCard, HeroButton, Form, Input, Layout } from '../../components';
 import { Toast } from '../../components/Toast/Toast';
 import { useToast } from '../../components/Toast/useToast';
 import styles from './Signup.module.css';
@@ -174,13 +174,12 @@ export function Signup({ authClient = cognitoAuth } = {}) {
   const togglePasswordVisibility = () => setIsPasswordVisible((visible) => !visible);
 
   return (
-    <Layout className={styles.root} current="login">
-      <section className={styles.page} aria-labelledby="signup-heading">
-        <div className={styles.card}>
-          <Heading level={1} variant="authTitle" id="signup-heading">Create your account</Heading>
-          <p className={styles.description}>
-            {statusMessage || 'Sign up for your Blockbuster Theatre account.'}
-          </p>
+    <Layout current="login">
+      <AuthCard
+        headingId="signup-heading"
+        title="Create your account"
+        description={statusMessage || 'Sign up for your Blockbuster Theatre account.'}
+      >
 
           {isComplete ? (
             <HeroButton as={Link} variant="authSubmit" to="/login">Go to Log In</HeroButton>
@@ -268,13 +267,12 @@ export function Signup({ authClient = cognitoAuth } = {}) {
               <Link className={styles.loginLink} to="/login">Log in</Link>
             </p>
           )}
-        </div>
-        <Toast
-          message={toast.message}
-          type={toast.type}
-          onDismiss={() => setToastMessage('')}
-        />
-      </section>
+      </AuthCard>
+      <Toast
+        message={toast.message}
+        type={toast.type}
+        onDismiss={() => setToastMessage('')}
+      />
     </Layout>
   );
 }
