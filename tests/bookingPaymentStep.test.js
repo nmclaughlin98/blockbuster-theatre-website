@@ -43,7 +43,6 @@ test('formats the screening date and sorts selected seats on review', async () =
       }),
     ));
 
-    assert.doesNotMatch(markup, /class="step-header"/);
     assert.match(markup, /Thurs 30 Oct 2025 - 11:00/);
     assert.match(markup, /Seats<\/span><strong>D1, D2<\/strong>/);
     assert.match(markup, /<h3[^>]*>Booking Details<\/h3>.*Film<\/span><strong>Inception<\/strong>.*Showtime<\/span>.*Screen<\/span>.*Seats<\/span>.*Tickets<\/span><strong>2 Tickets<\/strong>.*<h3[^>]*>Guest Details<\/h3>.*Guest Name<\/span><strong>Niall McLaughlin<\/strong>.*Email<\/span><strong>customer@example\.com<\/strong>.*Total<\/span><strong>£12\.00<\/strong>/);

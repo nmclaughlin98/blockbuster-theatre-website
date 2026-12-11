@@ -8,7 +8,7 @@
 .bookingForm {
   position: relative;
   overflow: hidden;
-  padding: clamp(16px, 8vw, 48px) clamp(20px, 5vw, 30px);
+  padding: clamp(16px, 8vw, 30px) clamp(20px, 5vw, 40px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   background: var(--bg-surface);

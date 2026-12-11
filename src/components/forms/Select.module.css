@@ -25,9 +25,19 @@
 
 /* Origin: src/pages/Booking/BookingPage.module.css .form-control. */
 .bookingControl {
+  box-sizing: border-box;
   width: 100%;
-  padding: 14px 18px;
+  height: 3.125rem;
+  min-height: 3.125rem;
+  padding: 0 2.75rem 0 1.125rem;
+  appearance: none;
+  -webkit-appearance: none;
+  line-height: 1.2;
   background: var(--bg-surface-elevated);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1aabe' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 1.125rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   color: #fff;
