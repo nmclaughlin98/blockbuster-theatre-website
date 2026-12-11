@@ -103,6 +103,7 @@ body {
     flex-direction: column;
     min-height: 100vh;
     min-height: 100svh;
+    min-height: 100dvh;
 }
 
 .app-shell {
@@ -110,6 +111,8 @@ body {
     flex: 1;
     flex-direction: column;
     min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
     padding-top: var(--header-height);
 }
 
