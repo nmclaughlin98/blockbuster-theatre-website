@@ -23,6 +23,7 @@ export function DatePicker({
   formatWeekDay = (dayName) => dayName.slice(0, 3),
   onChangeRaw,
   onKeyDown,
+  renderDayContents,
   readOnly = false,
   showIcon = true,
   toggleCalendarOnIconClick = true,
@@ -59,6 +60,11 @@ export function DatePicker({
       formatWeekDay={formatWeekDay}
       onChangeRaw={handleChangeRaw}
       onKeyDown={handleKeyDown}
+      renderDayContents={(day, date) => (
+        <span className={styles.tapTarget} data-tap-target>
+          {renderDayContents ? renderDayContents(day, date) : day}
+        </span>
+      )}
       readOnly={readOnly}
       showIcon={showIcon}
       toggleCalendarOnIconClick={toggleCalendarOnIconClick}

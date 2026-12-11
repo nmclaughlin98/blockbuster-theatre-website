@@ -16,7 +16,7 @@ function cssFiles(directory) {
   });
 }
 
-test('hover styles use native fine-hover media queries without pointer attributes', () => {
+test('hover and active styles use fine-pointer media queries and scoped touch feedback', () => {
   const errors = [];
   for (const file of cssFiles(sourceDirectory)) {
     const source = readFileSync(file, 'utf8');
@@ -25,7 +25,11 @@ test('hover styles use native fine-hover media queries without pointer attribute
       if (rule.selector.includes('data-pointer') || rule.selector.includes(':not(:active)')) {
         errors.push(`${file}:${rule.source.start.line}: ${rule.selector}`);
       }
-      if (!rule.selector.includes(':hover')) return;
+      if (file.endsWith('.module.css') && rule.selector.includes('[data-pressed="true"]')
+        && !rule.selector.includes(':global([data-pressed="true"])')) {
+        errors.push(`${file}:${rule.source.start.line}: ${rule.selector}`);
+      }
+      if (!rule.selector.includes(':hover') && !rule.selector.includes(':active')) return;
       let parent = rule.parent;
       while (parent && !(parent.type === 'atrule' && parent.name === 'media'
         && parent.params === '(any-hover: hover) and (any-pointer: fine)')) {
@@ -36,5 +40,5 @@ test('hover styles use native fine-hover media queries without pointer attribute
   }
   assert.deepEqual(errors, []);
   assert.doesNotMatch(readFileSync(join(sourceDirectory, 'App.jsx'), 'utf8'), /dataset\.pointer|data-pointer/);
-  assert.match(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /<body\b[^>]*\bontouchstart=""/);
+  assert.doesNotMatch(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /<body\b[^>]*\bontouchstart=/);
 });

@@ -173,7 +173,9 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    .dropdownLink:where(:not(:disabled)):hover {
+
+    :where(:global(html:not([data-touch-input="true"]))) .dropdownLink:where(:not(:disabled)):hover,
+    :where(:global(html:not([data-touch-input="true"]))) .dropdownLink:where(:not(:disabled)):active {
         background: var(--accent-hover-grey);
         color: var(--text-primary);
         transform: translateY(-2px);
@@ -181,7 +183,7 @@
 }
 
 .dropdownLink:where(:not(:disabled)):focus-visible,
-.dropdownLink:where(:not(:disabled)):active {
+.dropdownLink:where(:not(:disabled)):global([data-pressed="true"]) {
     background: var(--accent-hover-grey);
     color: var(--text-primary);
     transform: translateY(-2px);
@@ -211,8 +213,11 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    .signInLink:where(:not(:disabled)):hover,
-    .signUpLink:where(:not(:disabled)):hover {
+
+    :where(:global(html:not([data-touch-input="true"]))) .signInLink:where(:not(:disabled)):hover,
+    :where(:global(html:not([data-touch-input="true"]))) .signUpLink:where(:not(:disabled)):hover,
+    :where(:global(html:not([data-touch-input="true"]))) .signInLink:where(:not(:disabled)):active,
+    :where(:global(html:not([data-touch-input="true"]))) .signUpLink:where(:not(:disabled)):active {
         background: var(--accent-hover-grey);
         color: var(--text-primary);
         transform: translateY(-2px);
@@ -220,9 +225,9 @@
 }
 
 .signInLink:where(:not(:disabled)):focus-visible,
-.signInLink:where(:not(:disabled)):active,
 .signUpLink:where(:not(:disabled)):focus-visible,
-.signUpLink:where(:not(:disabled)):active {
+.signInLink:where(:not(:disabled)):global([data-pressed="true"]),
+.signUpLink:where(:not(:disabled)):global([data-pressed="true"]) {
     background: var(--accent-hover-grey);
     color: var(--text-primary);
     transform: translateY(-2px);

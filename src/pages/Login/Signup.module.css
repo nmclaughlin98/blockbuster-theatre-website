@@ -61,13 +61,14 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    .loginLink:where(:not(:disabled)):hover {
+    :where(:global(html:not([data-touch-input="true"]))) .loginLink:where(:not(:disabled)):hover,
+    :where(:global(html:not([data-touch-input="true"]))) .loginLink:where(:not(:disabled)):active {
         color: var(--accent-red-hover);
     }
 }
 
 .loginLink:where(:not(:disabled)):focus-visible,
-.loginLink:where(:not(:disabled)):active {
+.loginLink:where(:not(:disabled)):global([data-pressed="true"]) {
     color: var(--accent-red-hover);
 }
 

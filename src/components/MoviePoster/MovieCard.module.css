@@ -18,7 +18,8 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    .posterCardContainer:hover .posterColumn {
+    :where(:global(html:not([data-touch-input="true"]))) .posterCardContainer:hover .posterColumn,
+    :where(:global(html:not([data-touch-input="true"]))) .posterColumn:active {
         transform: translateY(-4px) scale(1.02);
         box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
         border-color: var(--border-accent);
@@ -27,7 +28,7 @@
 }
 
 .posterColumn:focus-visible,
-.posterColumn:active {
+.posterColumn:global([data-pressed="true"]) {
     transform: translateY(-4px) scale(1.02);
     box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
     border-color: var(--border-accent);
@@ -39,7 +40,13 @@
     outline-offset: 3px;
 }
 
-.posterColumn:active {
+@media (any-hover: hover) and (any-pointer: fine) {
+    :where(:global(html:not([data-touch-input="true"]))) .posterColumn:active {
+        transition-duration: 0.2s;
+    }
+}
+
+.posterColumn:global([data-pressed="true"]) {
     transition-duration: 0.2s;
 }
 
@@ -95,26 +102,45 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    .posterCardContainer:hover .overlay::before {
+    :where(:global(html:not([data-touch-input="true"]))) .posterCardContainer:hover .overlay::before {
         opacity: 0;
     }
-    .posterCardContainer:hover .overlay::after {
+    :where(:global(html:not([data-touch-input="true"]))) .posterCardContainer:hover .overlay::after {
         opacity: 1;
     }
 }
 
+@media (any-hover: hover) and (any-pointer: fine) {
+    :where(:global(html:not([data-touch-input="true"]))) .posterColumn:active .overlay::before {
+        opacity: 0;
+    }
+}
+
 .posterColumn:focus-visible .overlay::before,
-.posterColumn:active .overlay::before {
+.posterColumn:global([data-pressed="true"]) .overlay::before {
     opacity: 0;
 }
 
+@media (any-hover: hover) and (any-pointer: fine) {
+    :where(:global(html:not([data-touch-input="true"]))) .posterColumn:active .overlay::after {
+        opacity: 1;
+    }
+}
+
 .posterColumn:focus-visible .overlay::after,
-.posterColumn:active .overlay::after {
+.posterColumn:global([data-pressed="true"]) .overlay::after {
     opacity: 1;
 }
 
-.posterColumn:active .overlay::before,
-.posterColumn:active .overlay::after {
+@media (any-hover: hover) and (any-pointer: fine) {
+    :where(:global(html:not([data-touch-input="true"]))) .posterColumn:active .overlay::before,
+    :where(:global(html:not([data-touch-input="true"]))) .posterColumn:active .overlay::after {
+        transition-duration: 0.2s;
+    }
+}
+
+.posterColumn:global([data-pressed="true"]) .overlay::before,
+.posterColumn:global([data-pressed="true"]) .overlay::after {
     transition-duration: 0.2s;
 }
 
@@ -156,7 +182,8 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    .posterCardContainer:where(:not(:disabled)):hover .rating {
+    :where(:global(html:not([data-touch-input="true"]))) .posterCardContainer:where(:not(:disabled)):hover .rating,
+    :where(:global(html:not([data-touch-input="true"]))) .posterCardContainer:where(:not(:disabled)):active .rating {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
@@ -164,7 +191,7 @@
 }
 
 .posterCardContainer:where(:not(:disabled)):focus-within .rating,
-.posterCardContainer:where(:not(:disabled)):active .rating {
+.posterCardContainer:where(:not(:disabled)):has(:global([data-pressed="true"])) .rating {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);

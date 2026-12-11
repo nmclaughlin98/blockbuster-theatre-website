@@ -9,6 +9,7 @@ function getVariantClasses(variant) {
 export function Select({ variant, className = '', children, ...props }) {
   return (
     <select
+      data-tap-target
       className={[styles.select ? styles.select : null, ...getVariantClasses(variant), className].filter(Boolean).join(' ')}
       {...props}
     >

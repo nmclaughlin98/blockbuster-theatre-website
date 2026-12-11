@@ -31,7 +31,8 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    .root :global(.collection-card):where(:not(:disabled)):hover {
+    :where(:global(html:not([data-touch-input="true"]))) .root :global(.collection-card):where(:not(:disabled)):hover,
+    :where(:global(html:not([data-touch-input="true"]))) .root :global(.collection-card):where(:not(:disabled)):active {
         transform: translateY(-4px);
         border-color: var(--border-accent);
         box-shadow: var(--shadow-lg), 0 0 24px rgba(255, 51, 75, 0.16);
@@ -39,7 +40,7 @@
 }
 
 .root :global(.collection-card):where(:not(:disabled)):focus-visible,
-.root :global(.collection-card):where(:not(:disabled)):active {
+.root :global(.collection-card):where(:not(:disabled)):global([data-pressed="true"]) {
     transform: translateY(-4px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-lg), 0 0 24px rgba(255, 51, 75, 0.16);
@@ -71,13 +72,14 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    .root :global(.collection-card):where(:not(:disabled)):hover :global(.collection-card-image) {
+    :where(:global(html:not([data-touch-input="true"]))) .root :global(.collection-card):where(:not(:disabled)):hover :global(.collection-card-image),
+    :where(:global(html:not([data-touch-input="true"]))) .root :global(.collection-card):where(:not(:disabled)):active :global(.collection-card-image) {
         transform: scale(1.04);
     }
 }
 
 .root :global(.collection-card):where(:not(:disabled)):focus-visible :global(.collection-card-image),
-.root :global(.collection-card):where(:not(:disabled)):active :global(.collection-card-image) {
+.root :global(.collection-card):where(:not(:disabled)):global([data-pressed="true"]) :global(.collection-card-image) {
     transform: scale(1.04);
 }
 

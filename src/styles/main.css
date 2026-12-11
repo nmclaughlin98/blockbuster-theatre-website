@@ -154,13 +154,14 @@ a {
 }
 
 @media (any-hover: hover) and (any-pointer: fine){
-    a:where(:not(:disabled)):hover {
+    :where(html:not([data-touch-input="true"])) a:where(:not(:disabled)):hover,
+    :where(html:not([data-touch-input="true"])) a:where(:not(:disabled)):active {
         color: var(--accent-red);
     }
 }
 
 a:where(:not(:disabled)):focus-visible,
-a:where(:not(:disabled)):active {
+a:where(:not(:disabled))[data-pressed="true"] {
     color: var(--accent-red);
 }
 
@@ -308,14 +309,15 @@ fieldset.active {
 }
 
 @media (any-hover: hover) and (any-pointer: fine){
-    .showtime-chip:where(:not(:disabled)):hover {
+    :where(html:not([data-touch-input="true"])) .showtime-chip:where(:not(:disabled)):hover,
+    :where(html:not([data-touch-input="true"])) .showtime-chip:where(:not(:disabled)):active {
         border-color: var(--accent-red);
         color: #fff;
     }
 }
 
 .showtime-chip:where(:not(:disabled)):focus-visible,
-.showtime-chip:where(:not(:disabled)):active {
+.showtime-chip:where(:not(:disabled))[data-pressed="true"] {
     border-color: var(--accent-red);
     color: #fff;
 }
@@ -412,7 +414,8 @@ html.seat-selection-dragging {
 }
 
 @media (any-hover: hover) and (any-pointer: fine){
-    .day-time-btn:where(:not(:disabled)):hover {
+    :where(html:not([data-touch-input="true"])) .day-time-btn:where(:not(:disabled)):hover,
+    :where(html:not([data-touch-input="true"])) .day-time-btn:where(:not(:disabled)):active {
         background: var(--accent-red);
         border-color: var(--accent-red);
         color: #fff;
@@ -420,7 +423,7 @@ html.seat-selection-dragging {
 }
 
 .day-time-btn:where(:not(:disabled)):focus-visible,
-.day-time-btn:where(:not(:disabled)):active {
+.day-time-btn:where(:not(:disabled))[data-pressed="true"] {
     background: var(--accent-red);
     border-color: var(--accent-red);
     color: #fff;

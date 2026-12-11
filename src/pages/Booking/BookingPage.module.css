@@ -101,7 +101,7 @@
 }
 
 .root :global(.step-header) {
-    margin-bottom: clamp(2rem, 2vw, 43rem);
+    margin-bottom: 2rem;
     text-align: center;
 }
 

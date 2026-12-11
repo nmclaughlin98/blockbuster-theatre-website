@@ -260,13 +260,14 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-        .indicators li:where(:not(:disabled)):hover {
+        :where(:global(html:not([data-touch-input="true"]))) .indicators li:where(:not(:disabled)):hover,
+        :where(:global(html:not([data-touch-input="true"]))) .indicators li:where(:not(:disabled)):active {
                 background: rgba(255, 255, 255, 0.45);
         }
 }
 
 .indicators li:where(:not(:disabled)):has(.indicatorButton:focus-visible),
-.indicators li:where(:not(:disabled)):active {
+.indicators li:where(:not(:disabled)):has(:global([data-pressed="true"])) {
     background: rgba(255, 255, 255, 0.45);
 }
 
@@ -317,7 +318,8 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-        .control:where(:not(:disabled)):hover {
+        :where(:global(html:not([data-touch-input="true"]))) .control:where(:not(:disabled)):hover,
+        :where(:global(html:not([data-touch-input="true"]))) .control:where(:not(:disabled)):active {
                 background: var(--accent-red-transparent);
                 box-shadow: 0 0 20px var(--accent-glow);
                 color: #fff;
@@ -326,14 +328,20 @@
 }
 
 .control:where(:not(:disabled)):focus-visible,
-.control:where(:not(:disabled)):active {
+.control:where(:not(:disabled)):global([data-pressed="true"]) {
     background: var(--accent-red-transparent);
     box-shadow: 0 0 20px var(--accent-glow);
     color: #fff;
     transform: translateY(-50%) scale(1.2);
 }
 
-.control:active {
+@media (any-hover: hover) and (any-pointer: fine) {
+        :where(:global(html:not([data-touch-input="true"]))) .control:active {
+                transition-duration: 0.2s;
+        }
+}
+
+.control:global([data-pressed="true"]) {
     transition-duration: 0.2s;
 }
 

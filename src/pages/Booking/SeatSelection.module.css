@@ -18,7 +18,7 @@
     border: 1px solid var(--border-subtle);
     max-width: 1000px;
     overflow-x: auto;
-    touch-action: manipulation;
+    touch-action: pan-x pan-y;
 }
 
 .root :global(.screen-container) {
@@ -69,6 +69,7 @@
     flex-direction: column;
     gap: 10px;
     align-items: center;
+    touch-action: pan-x pan-y;
 }
 
 .root :global(.seat-row) {
@@ -100,22 +101,26 @@
 }
 
 .root :global(.seat-grid) :global(.seat) {
-    touch-action: none;
+    touch-action: pan-x pan-y;
     user-select: none;
     -webkit-user-select: none;
 }
 
+.root :global(.seat-grid) button[data-seat-id]:not(:disabled) {
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+}
+
 @media (any-hover: hover) and (any-pointer: fine) {
-        .root :global(.seat):where(:not(:disabled)):hover:not(:global(.booked-seat)):not(:global(.seat-spacer)) {
+        :where(:global(html:not([data-touch-input="true"]))) .root :global(.seat):where(:not(:disabled)):hover:not(:global(.booked-seat)):not(:global(.seat-spacer)),
+        :where(:global(html:not([data-touch-input="true"]))) .root :global(.seat):where(:not(:disabled)):active:not(:global(.booked-seat)):not(:global(.seat-spacer)) {
                 background: #3e4668;
-                transform: scale(1.15);
         }
 }
 
 .root :global(.seat):where(:not(:disabled)):focus-visible:not(:global(.booked-seat)):not(:global(.seat-spacer)),
-.root :global(.seat):where(:not(:disabled)):active:not(:global(.booked-seat)):not(:global(.seat-spacer)) {
+.root :global(.seat):where(:not(:disabled)):global([data-pressed="true"]):not(:global(.booked-seat)):not(:global(.seat-spacer)) {
     background: #3e4668;
-    transform: scale(1.15);
 }
 
 .root :global(.seat-hover-tooltip) {

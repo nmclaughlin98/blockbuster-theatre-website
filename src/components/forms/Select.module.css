@@ -59,13 +59,14 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-  .nowShowingSort:where(:not(:disabled)):hover {
+  :where(:global(html:not([data-touch-input="true"]))) .nowShowingSort:where(:not(:disabled)):hover,
+  :where(:global(html:not([data-touch-input="true"]))) .nowShowingSort:where(:not(:disabled)):active {
     border-color: rgba(255, 255, 255, 0.2);
   }
 }
 
 .nowShowingSort:where(:not(:disabled)):focus-visible,
-.nowShowingSort:where(:not(:disabled)):active {
+.nowShowingSort:where(:not(:disabled)):global([data-pressed="true"]) {
   border-color: rgba(255, 255, 255, 0.2);
 }
 

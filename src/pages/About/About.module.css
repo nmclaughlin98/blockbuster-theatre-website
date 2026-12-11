@@ -114,14 +114,15 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    .root :global(.panel) a:where(:not(:disabled)):hover {
+    :where(:global(html:not([data-touch-input="true"]))) .root :global(.panel) a:where(:not(:disabled)):hover,
+    :where(:global(html:not([data-touch-input="true"]))) .root :global(.panel) a:where(:not(:disabled)):active {
         color: #fff;
         text-decoration-color: currentColor;
     }
 }
 
 .root :global(.panel) a:where(:not(:disabled)):focus-visible,
-.root :global(.panel) a:where(:not(:disabled)):active {
+.root :global(.panel) a:where(:not(:disabled)):global([data-pressed="true"]) {
     color: #fff;
     text-decoration-color: currentColor;
 }
