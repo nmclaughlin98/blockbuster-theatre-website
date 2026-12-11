@@ -1,37 +1,56 @@
 name: 1. Deploy react-website 🚀
 
 on:
-  # Listens for the completion of the TMDB update workflow
+  # Listens for the completion of the TMDB update workflow (deploys to production)
   workflow_run:
     workflows: [ "Update Movies JSON from TMDB" ] # Must match the exact `name:` inside update-tmdb.yml
     types:
       - completed
 
-  # Automatically deploy whenever changes are merged/pushed to main or dev
+  # Automatically deploy to production whenever changes are merged/pushed to main
   push:
     branches:
       - main
-      - dev
 
-  # Allows manual triggers directly from the Actions tab
+  # Allows manual triggers from the Actions tab targeting any environment
   workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment to deploy to'
+        required: true
+        type: choice
+        options:
+          - dev
+          - production
+        default: 'dev'
 
 permissions:
   contents: read
   deployments: write
 
-# Allow one concurrent deployment per branch (main and dev won't block each other)
+# Allow one concurrent deployment per target environment
 concurrency:
-  group: "cloudflare-pages-${{ github.ref_name }}"
+  group: "cloudflare-pages-${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'production' }}"
   cancel-in-progress: false
 
 jobs:
+  # Resolve target environment once for downstream jobs
+  resolve-env:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      target_env: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'production' }}
+      cf_branch: ${{ (github.event_name == 'workflow_dispatch' && inputs.environment == 'dev') && 'dev' || 'main' }}
+    steps:
+      - name: Log deployment target
+        run: |
+          echo "Trigger: ${{ github.event_name }}"
+          echo "Target Environment: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'production' }}"
+
   # Build job
   build:
-    # Only run if triggered manually/push OR if the upstream TMDB workflow succeeded
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
-    # Automatically switches between 'dev' and 'prod' GitHub Environment variables
-    environment: ${{ github.ref_name == 'dev' && 'dev' || 'prod' }}
+    needs: resolve-env
+    environment: ${{ needs.resolve-env.outputs.target_env }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -86,22 +105,22 @@ jobs:
       - name: Upload dist artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dist-${{ github.ref_name }}
+          name: dist-${{ needs.resolve-env.outputs.target_env }}
           path: ./dist
           retention-days: 1
 
   # Deployment job
   deploy:
+    needs: [resolve-env, build]
     environment:
-      name: ${{ github.ref_name == 'dev' && 'dev' || 'prod' }}
+      name: ${{ needs.resolve-env.outputs.target_env }}
       url: ${{ steps.deployment.outputs.deployment-url }}
     runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Download dist artifact
         uses: actions/download-artifact@v4
         with:
-          name: dist-${{ github.ref_name }}
+          name: dist-${{ needs.resolve-env.outputs.target_env }}
           path: ./dist
 
       - name: Deploy to Cloudflare Pages
@@ -110,4 +129,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy ./dist --project-name=blockbuster-theatre --branch=${{ github.ref_name == 'dev' && 'dev' || 'main' }}
+          command: pages deploy ./dist --project-name=blockbuster-theatre --branch=${{ needs.resolve-env.outputs.cf_branch }}
