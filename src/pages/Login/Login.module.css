@@ -49,14 +49,13 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .signupLink:where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .signupLink:where(:not(:disabled)):active {
+    .signupLink:where(:not(:disabled)):hover {
         color: var(--accent-red-hover);
     }
 }
 
 .signupLink:where(:not(:disabled)):focus-visible,
-.signupLink:where(:not(:disabled)):global([data-pressed="true"]) {
+.signupLink:where(:not(:disabled)):active {
     color: var(--accent-red-hover);
 }
 

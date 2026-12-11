@@ -68,8 +68,7 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .tab:where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .tab:where(:not(:disabled)):active {
+    .tab:where(:not(:disabled)):hover {
         color: #fff;
         background: var(--accent-red);
         border-color: var(--accent-red);
@@ -79,7 +78,7 @@
 
 .tab[aria-current='page'],
 .tab:where(:not(:disabled)):focus-visible,
-.tab:where(:not(:disabled)):global([data-pressed="true"]) {
+.tab:where(:not(:disabled)):active {
     color: #fff;
     background: var(--accent-red);
     border-color: var(--accent-red);
@@ -123,15 +122,14 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .panelAction:where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .panelAction:where(:not(:disabled)):active {
+    .panelAction:where(:not(:disabled)):hover {
         color: var(--accent-red-hover);
         text-decoration: underline;
     }
 }
 
 .panelAction:where(:not(:disabled)):focus-visible,
-.panelAction:where(:not(:disabled)):global([data-pressed="true"]) {
+.panelAction:where(:not(:disabled)):active {
     color: var(--accent-red-hover);
     text-decoration: underline;
 }

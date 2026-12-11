@@ -27,8 +27,7 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .card:where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .card:where(:not(:disabled)):active {
+    .card:where(:not(:disabled)):hover {
         transform: translateY(-2px);
         background: var(--bg-card-hover);
         border-color: var(--border-highlight);
@@ -37,7 +36,7 @@
 }
 
 .card:where(:not(:disabled)):focus-visible,
-.card:where(:not(:disabled)):global([data-pressed="true"]) {
+.card:where(:not(:disabled)):active {
     transform: translateY(-2px);
     background: var(--bg-card-hover);
     border-color: var(--border-highlight);
@@ -45,14 +44,13 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .card:where(:not(:disabled)):hover::before,
-    :where(:global(html:not([data-touch-input="true"]))) .card:where(:not(:disabled)):active::before {
+    .card:where(:not(:disabled)):hover::before {
         opacity: 1;
     }
 }
 
 .card:where(:not(:disabled)):focus-visible::before,
-.card:where(:not(:disabled)):global([data-pressed="true"])::before {
+.card:where(:not(:disabled)):active::before {
     opacity: 1;
 }
 
@@ -66,8 +64,7 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .card:where(:not(:disabled)):hover .chevron,
-    :where(:global(html:not([data-touch-input="true"]))) .card:where(:not(:disabled)):active .chevron {
+    .card:where(:not(:disabled)):hover .chevron {
         background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -76,7 +73,7 @@
 }
 
 .card:where(:not(:disabled)):focus-visible .chevron,
-.card:where(:not(:disabled)):global([data-pressed="true"]) .chevron {
+.card:where(:not(:disabled)):active .chevron {
     background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -88,14 +85,7 @@
     outline-offset: 3px;
 }
 
-@media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .card:active {
-        transform: scale(0.99);
-        background: var(--bg-surface-elevated);
-    }
-}
-
-.card:global([data-pressed="true"]) {
+.card:active {
     transform: scale(0.99);
     background: var(--bg-surface-elevated);
 }

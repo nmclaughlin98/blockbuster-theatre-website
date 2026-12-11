@@ -77,40 +77,30 @@ header {
 
 @media (any-hover: hover) and (any-pointer: fine) {
 
-    :where(:global(html:not([data-touch-input="true"]))) .header-box:where(:not(:disabled)):hover .logo,
-    :where(:global(html:not([data-touch-input="true"]))) .header-box:where(:not(:disabled)):active .logo {
+    .header-box:where(:not(:disabled)):hover .logo {
         transform: scale(1.1) rotate(-6deg);
     }
 }
 
 .header-box:where(:not(:disabled)):focus-visible .logo,
-.header-box:where(:not(:disabled)):global([data-pressed="true"]) .logo {
+.header-box:where(:not(:disabled)):active .logo {
     transform: scale(1.1) rotate(-6deg);
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
 
-    :where(:global(html:not([data-touch-input="true"]))) .header-box:where(:not(:disabled)):hover .header-text::after,
-    :where(:global(html:not([data-touch-input="true"]))) .header-box:where(:not(:disabled)):active .header-text::after {
+    .header-box:where(:not(:disabled)):hover .header-text::after {
         opacity: 1;
     }
 }
 
 .header-box:where(:not(:disabled)):focus-visible .header-text::after,
-.header-box:where(:not(:disabled)):global([data-pressed="true"]) .header-text::after {
+.header-box:where(:not(:disabled)):active .header-text::after {
     opacity: 1;
 }
 
-@media (any-hover: hover) and (any-pointer: fine) {
-
-    :where(:global(html:not([data-touch-input="true"]))) .header-box:active .logo,
-    :where(:global(html:not([data-touch-input="true"]))) .header-box:active .header-text::after {
-        transition-duration: 0.2s;
-    }
-}
-
-.header-box:global([data-pressed="true"]) .logo,
-.header-box:global([data-pressed="true"]) .header-text::after {
+.header-box:active .logo,
+.header-box:active .header-text::after {
     transition-duration: 0.2s;
 }
 
@@ -147,8 +137,7 @@ header {
 
 @media (any-hover: hover) and (any-pointer: fine) {
 
-    :where(:global(html:not([data-touch-input="true"]))) .primary-nav .menu>li>a:where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .primary-nav .menu>li>a:where(:not(:disabled)):active {
+    .primary-nav .menu>li>a:where(:not(:disabled)):hover {
         color: var(--text-primary);
         background: var(--accent-hover-grey);
         transform: translateY(-2px) !important;
@@ -156,19 +145,13 @@ header {
 }
 
 .primary-nav .menu>li>a:where(:not(:disabled)):focus-visible,
-.primary-nav .menu>li>a:where(:not(:disabled)):global([data-pressed="true"]) {
+.primary-nav .menu>li>a:where(:not(:disabled)):active {
     color: var(--text-primary);
     background: var(--accent-hover-grey);
     transform: translateY(-2px) !important;
 }
 
-@media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .primary-nav .menu>li>a:active {
-        transition-duration: 0.2s;
-    }
-}
-
-.primary-nav .menu>li>a:global([data-pressed="true"]) {
+.primary-nav .menu>li>a:active {
     transition-duration: 0.2s;
 }
 
@@ -181,24 +164,17 @@ header {
 
 @media (any-hover: hover) and (any-pointer: fine) {
 
-    :where(:global(html:not([data-touch-input="true"]))) .primary-nav .menu>li>a.current:where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .primary-nav .menu>li>a.current:where(:not(:disabled)):active {
+    .primary-nav .menu>li>a.current:where(:not(:disabled)):hover {
         background: var(--accent-red-hover);
     }
 }
 
 .primary-nav .menu>li>a.current:where(:not(:disabled)):focus-visible,
-.primary-nav .menu>li>a.current:where(:not(:disabled)):global([data-pressed="true"]) {
+.primary-nav .menu>li>a.current:where(:not(:disabled)):active {
     background: var(--accent-red-hover);
 }
 
-@media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .primary-nav .menu>li>a.current:active {
-        transition-duration: 0.2s;
-    }
-}
-
-.primary-nav .menu>li>a.current:global([data-pressed="true"]) {
+.primary-nav .menu>li>a.current:active {
     transition-duration: 0.2s;
 }
 
@@ -237,8 +213,7 @@ header {
 
 @media (any-hover: hover) and (any-pointer: fine) {
 
-    :where(:global(html:not([data-touch-input="true"]))) .primary-nav .menu>li>.nav-account-cta-btn:where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .primary-nav .menu>li>.nav-account-cta-btn:where(:not(:disabled)):active {
+    .primary-nav .menu>li>.nav-account-cta-btn:where(:not(:disabled)):hover {
         background: var(--accent-red-hover-transparent);
         color: #fff;
         transform: translateY(-2px);
@@ -246,19 +221,13 @@ header {
 }
 
 .primary-nav .menu>li>.nav-account-cta-btn:where(:not(:disabled)):focus-visible,
-.primary-nav .menu>li>.nav-account-cta-btn:where(:not(:disabled)):global([data-pressed="true"]) {
+.primary-nav .menu>li>.nav-account-cta-btn:where(:not(:disabled)):active {
     background: var(--accent-red-hover-transparent);
     color: #fff;
     transform: translateY(-2px);
 }
 
-@media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .primary-nav .menu>li>.nav-account-cta-btn:active {
-        transition-duration: 0.2s;
-    }
-}
-
-.primary-nav .menu>li>.nav-account-cta-btn:global([data-pressed="true"]) {
+.primary-nav .menu>li>.nav-account-cta-btn:active {
     transition-duration: 0.2s;
 }
 
@@ -459,16 +428,7 @@ header {
         -webkit-tap-highlight-color: transparent;
     }
 
-    @media (any-hover: hover) and (any-pointer: fine) {
-        :where(:global(html:not([data-touch-input="true"]))) .nav-mobile-auth .nav-account-cta-btn:active {
-            background: var(--accent-red-hover-transparent);
-            color: #fff;
-            transform: translateY(-2px);
-            transition-duration: 0.1s;
-        }
-    }
-
-    .nav-mobile-auth .nav-account-cta-btn:global([data-pressed="true"]) {
+    .nav-mobile-auth .nav-account-cta-btn:active {
         background: var(--accent-red-hover-transparent);
         color: #fff;
         transform: translateY(-2px);

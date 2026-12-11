@@ -94,14 +94,13 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .root :global(.movie-title):where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .root :global(.movie-title):where(:not(:disabled)):active {
+    .root :global(.movie-title):where(:not(:disabled)):hover {
         color: var(--accent-red);
     }
 }
 
 .root :global(.movie-title):where(:not(:disabled)):focus-visible,
-.root :global(.movie-title):where(:not(:disabled)):global([data-pressed="true"]) {
+.root :global(.movie-title):where(:not(:disabled)):active {
     color: var(--accent-red);
 }
 

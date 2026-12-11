@@ -31,14 +31,13 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .secondaryNav ul li a:where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .secondaryNav ul li a:where(:not(:disabled)):active {
+    .secondaryNav ul li a:where(:not(:disabled)):hover {
         color: var(--accent-red);
     }
 }
 
 .secondaryNav ul li a:where(:not(:disabled)):focus-visible,
-.secondaryNav ul li a:where(:not(:disabled)):global([data-pressed="true"]) {
+.secondaryNav ul li a:where(:not(:disabled)):active {
     color: var(--accent-red);
 }
 

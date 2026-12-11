@@ -1,6 +1,6 @@
 import styles from './SeatSelectionStatus.module.css';
 
-export function SeatSelectionStatus({ selectedCount, maxSeats }) {
+export function SeatSelectionStatus({ selectedCount, maxSeats, isMultiRowDragActive = false }) {
   const seatsRemaining = Math.max(maxSeats - selectedCount, 0);
   const seatsComplete = maxSeats > 0 && selectedCount === maxSeats;
   const seatsOverLimit = selectedCount > maxSeats;
@@ -16,13 +16,14 @@ export function SeatSelectionStatus({ selectedCount, maxSeats }) {
     <span
       className={[
         styles['seat-selection-status'],
-        seatsComplete && styles['seat-selection-status--complete'],
-        seatsOverLimit && styles['seat-selection-status--warning'],
+        !isMultiRowDragActive && seatsComplete && styles['seat-selection-status--complete'],
+        !isMultiRowDragActive && seatsOverLimit && styles['seat-selection-status--warning'],
+        isMultiRowDragActive && styles['seat-selection-status--drag-active'],
       ].filter(Boolean).join(' ')}
       role="status"
       aria-live="polite"
     >
-      {selectionStatus}
+      {isMultiRowDragActive ? 'Multi-row select active — drag across seats' : selectionStatus}
     </span>
   );
 }

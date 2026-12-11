@@ -12,20 +12,6 @@
     transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-@media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .card:where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .card:where(:not(:disabled)):active {
-        background: #1c2232;
-        border-color: #363d4e;
-    }
-}
-
-.card:where(:not(:disabled)):has(:focus-visible),
-.card:where(:not(:disabled)):has(:global([data-pressed="true"])) {
-    background: #1c2232;
-    border-color: #363d4e;
-}
-
 .info {
     flex: 1 1 auto;
     min-width: 0;

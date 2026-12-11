@@ -37,8 +37,7 @@
 
 @media (any-hover: hover) and (any-pointer: fine) {
 
-  :where(:global(html:not([data-touch-input="true"]))) .variant-primary:not(:disabled):hover,
-  :where(:global(html:not([data-touch-input="true"]))) .variant-primary:not(:disabled):active {
+  .variant-primary:not(:disabled):hover {
     background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
     transform: translateY(-2px);
     box-shadow: 0 8px 25px var(--accent-glow);
@@ -46,7 +45,7 @@
 }
 
 .variant-primary:not(:disabled):focus-visible,
-.variant-primary:not(:disabled):global([data-pressed="true"]) {
+.variant-primary:not(:disabled):active {
   background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
   transform: translateY(-2px);
   box-shadow: 0 8px 25px var(--accent-glow);
@@ -60,14 +59,13 @@
 
 @media (any-hover: hover) and (any-pointer: fine) {
 
-  :where(:global(html:not([data-touch-input="true"]))) .variant-secondary:not(:disabled):hover,
-  :where(:global(html:not([data-touch-input="true"]))) .variant-secondary:not(:disabled):active {
+  .variant-secondary:not(:disabled):hover {
     border-color: var(--accent-red);
   }
 }
 
 .variant-secondary:not(:disabled):focus-visible,
-.variant-secondary:not(:disabled):global([data-pressed="true"]) {
+.variant-secondary:not(:disabled):active {
   border-color: var(--accent-red);
 }
 
@@ -80,8 +78,7 @@
 
 @media (any-hover: hover) and (any-pointer: fine) {
 
-  :where(:global(html:not([data-touch-input="true"]))) .variant-glass:not(:disabled):hover,
-  :where(:global(html:not([data-touch-input="true"]))) .variant-glass:not(:disabled):active {
+  .variant-glass:not(:disabled):hover {
     background: rgba(255, 255, 255, 0.16);
     border-color: rgba(255, 255, 255, 0.3);
     transform: translateY(-2px);
@@ -89,7 +86,7 @@
 }
 
 .variant-glass:not(:disabled):focus-visible,
-.variant-glass:not(:disabled):global([data-pressed="true"]) {
+.variant-glass:not(:disabled):active {
   background: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.3);
   transform: translateY(-2px);
@@ -129,13 +126,12 @@
 
 @media (any-hover: hover) and (any-pointer: fine) {
 
-  :where(:global(html:not([data-touch-input="true"]))) .button a:where(:not(:disabled)):hover,
-  :where(:global(html:not([data-touch-input="true"]))) .button a:where(:not(:disabled)):active {
+  .button a:where(:not(:disabled)):hover {
     text-decoration: underline;
   }
 }
 
 .button a:where(:not(:disabled)):focus-visible,
-.button a:where(:not(:disabled)):global([data-pressed="true"]) {
+.button a:where(:not(:disabled)):active {
   text-decoration: underline;
 }

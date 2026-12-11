@@ -32,8 +32,7 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .book-now-fab:where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .book-now-fab:where(:not(:disabled)):active {
+    .book-now-fab:where(:not(:disabled)):hover {
         background: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%);
         color: #000;
         transform: translateY(-3px);
@@ -42,7 +41,7 @@
 }
 
 .book-now-fab:where(:not(:disabled)):focus-visible,
-.book-now-fab:where(:not(:disabled)):global([data-pressed="true"]) {
+.book-now-fab:where(:not(:disabled)):active {
     background: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%);
     color: #000;
     transform: translateY(-3px);

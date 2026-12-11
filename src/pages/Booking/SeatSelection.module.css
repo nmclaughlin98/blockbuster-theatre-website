@@ -10,6 +10,23 @@
     }
 }
 
+@keyframes seat-drag-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 var(--accent-glow);
+    }
+
+    50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 1px var(--accent-glow);
+    }
+}
+
 .root :global(.seating-plan) {
     margin: 20px auto 30px auto;
     padding: clamp(0.75rem, 3vw, 1.25rem);
@@ -107,21 +124,44 @@
     -webkit-user-select: none;
 }
 
-.root :global(.seat-grid) button[data-seat-id]:not(:disabled) {
-    touch-action: pan-y;
+.root :global(.seat-grid),
+.root :global(.seat-grid) button[data-seat-id] {
+    user-select: none;
+    -webkit-user-select: none;
     -webkit-touch-callout: none;
+}
+
+.root :global(.seat-grid) button:global([data-drag-preview="true"]) {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--accent-red);
+}
+
+.root :global(.seat-grid) button:global([data-drag-origin="true"])::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--accent-red);
+    border-radius: inherit;
+    box-shadow: 0 0 0 1px var(--accent-glow);
+    pointer-events: none;
+    animation: seat-drag-pulse 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .root :global(.seat-grid) button:global([data-drag-origin="true"])::before {
+        animation: none;
+    }
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
 
-    :where(:global(html:not([data-touch-input="true"]))) .root :global(.seat):where(:not(:disabled)):hover:not(:global(.booked-seat)):not(:global(.seat-spacer)),
-    :where(:global(html:not([data-touch-input="true"]))) .root :global(.seat):where(:not(:disabled)):active:not(:global(.booked-seat)):not(:global(.seat-spacer)) {
+    .root :global(.seat):where(:not(:disabled)):hover:not(:global(.booked-seat)):not(:global(.seat-spacer)) {
         background: #3e4668;
     }
 }
 
 .root :global(.seat):where(:not(:disabled)):focus-visible:not(:global(.booked-seat)):not(:global(.seat-spacer)),
-.root :global(.seat):where(:not(:disabled)):global([data-pressed="true"]):not(:global(.booked-seat)):not(:global(.seat-spacer)) {
+.root :global(.seat):where(:not(:disabled)):active:not(:global(.booked-seat)):not(:global(.seat-spacer)) {
     background: #3e4668;
 }
 

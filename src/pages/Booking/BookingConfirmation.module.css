@@ -16,15 +16,14 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :where(:global(html:not([data-touch-input="true"]))) .root :global(.wallet-badge-btn):where(:not(:disabled)):hover,
-    :where(:global(html:not([data-touch-input="true"]))) .root :global(.wallet-badge-btn):where(:not(:disabled)):active {
+    .root :global(.wallet-badge-btn):where(:not(:disabled)):hover {
         opacity: 0.9;
         transform: translateY(-1px);
     }
 }
 
 .root :global(.wallet-badge-btn):where(:not(:disabled)):focus-visible,
-.root :global(.wallet-badge-btn):where(:not(:disabled)):global([data-pressed="true"]) {
+.root :global(.wallet-badge-btn):where(:not(:disabled)):active {
     opacity: 0.9;
     transform: translateY(-1px);
 }

@@ -77,20 +77,18 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-  :where(:global(html:not([data-touch-input="true"]))) .secondary:hover:not(:disabled),
-  :where(:global(html:not([data-touch-input="true"]))) .secondary:active:not(:disabled) {
+  .secondary:hover:not(:disabled) {
     border-color: var(--accent-red);
   }
 }
 
 .secondary:focus-visible:not(:disabled),
-.secondary:global([data-pressed="true"]):not(:disabled) {
+.secondary:active:not(:disabled) {
   border-color: var(--accent-red);
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-  :where(:global(html:not([data-touch-input="true"]))) .primary:hover:not(:disabled),
-  :where(:global(html:not([data-touch-input="true"]))) .primary:active:not(:disabled) {
+  .primary:hover:not(:disabled) {
     color: #fff;
     background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
     transform: translateY(-2px);
@@ -99,7 +97,7 @@
 }
 
 .primary:focus-visible:not(:disabled),
-.primary:global([data-pressed="true"]):not(:disabled) {
+.primary:active:not(:disabled) {
   color: #fff;
   background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
   transform: translateY(-2px);
@@ -115,8 +113,7 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-  :where(:global(html:not([data-touch-input="true"]))) .glass:hover:not(:disabled),
-  :where(:global(html:not([data-touch-input="true"]))) .glass:active:not(:disabled) {
+  .glass:hover:not(:disabled) {
     color: #fff;
     background: rgba(255, 255, 255, 0.16);
     border-color: rgba(255, 255, 255, 0.3);
@@ -126,7 +123,7 @@
 }
 
 .glass:focus-visible:not(:disabled),
-.glass:global([data-pressed="true"]):not(:disabled) {
+.glass:active:not(:disabled) {
   color: #fff;
   background: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.3);
@@ -170,14 +167,13 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-  :where(:global(html:not([data-touch-input="true"]))) .seatControl:not(:disabled):hover:not(:global(.booked-seat)):not(:global(.selected-seat)),
-  :where(:global(html:not([data-touch-input="true"]))) .seatControl:not(:disabled):active:not(:global(.booked-seat)):not(:global(.selected-seat)) {
+  .seatControl:not(:disabled):hover:not(:global(.booked-seat)):not(:global(.selected-seat)) {
     background: #3e4668;
   }
 }
 
 .seatControl:not(:disabled):focus-visible:not(:global(.booked-seat)):not(:global(.selected-seat)),
-.seatControl:not(:disabled):global([data-pressed="true"]):not(:global(.booked-seat)):not(:global(.selected-seat)) {
+.seatControl:not(:disabled):active:not(:global(.booked-seat)):not(:global(.selected-seat)) {
   background: #3e4668;
 }
 
