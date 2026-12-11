@@ -54,6 +54,46 @@
     font-size: clamp(1rem, 1vw, 1.1rem);
 }
 
+.date-picker__calendar :global(.react-datepicker__today-button) {
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: #20222e;
+    pointer-events: none;
+}
+
+.todayButton {
+    width: 100%;
+    padding: 0.6rem;
+    border: 0;
+    background: transparent;
+    color: #f3f4f6;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+    .todayButton:hover {
+        background: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.todayButton:active,
+.todayButton:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.todayButton:focus-visible {
+    outline: 2px solid var(--accent-red);
+    outline-offset: -2px;
+}
+
+.date-picker__calendar :global(.react-datepicker__navigation):disabled {
+    opacity: 0.18;
+    cursor: not-allowed;
+}
+
 .date-picker__calendar :global(.react-datepicker__day),
 .date-picker__calendar :global(.react-datepicker__day-name) {
     width: 2rem;
