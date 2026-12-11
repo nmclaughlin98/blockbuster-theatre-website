@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset, HeroButton } from '../../components';
 import { getBookedSeatDetails, sortSeatIds } from '../../api/booking-api';
-import { BookingLoader, StepActions, StepHeader } from './BookingStepComponents';
+import { BookingLoader, BookingStepHeader, StepActions } from './BookingStepComponents';
 import { SeatSelectionStatus } from './SeatSelectionStatus';
 import styles from './SeatSelection.module.css';
 
@@ -36,7 +36,9 @@ function unlockSeatSelectionScroll() {
   document.documentElement.classList.remove('seat-selection-dragging');
 }
 
-export function SeatSelection({ initialData, onBack, onNext, onToast }) {
+export function SeatSelection({
+  initialData, onBack, onNext, onToast, skipGuestInfo = false,
+}) {
   const [selectedSeats, setSelectedSeats] = useState(() => sortSeatIds(initialData.seats || []));
   const [hoveredSeat, setHoveredSeat] = useState(null);
   const [dragOriginSeatId, setDragOriginSeatId] = useState(null);
@@ -338,11 +340,13 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
 
   return (
     <fieldset className={`active ${styles.root}`} data-step="1">
-      <StepHeader
-        title="Step 2: Choose Your Seats"
+      <BookingStepHeader
+        title="Choose Your Seats"
         description={
           'Reserve the best seats in the house with our interactive seat picker.'
         }
+        currentStep={1}
+        skipGuestInfo={skipGuestInfo}
       />
       <SeatSelectionStatus
         selectedCount={selectedSeats.length}

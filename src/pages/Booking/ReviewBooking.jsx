@@ -7,7 +7,7 @@ import {
   sortSeatIds,
 } from '../../api/booking-api';
 import { HeroButton } from '../../components';
-import { BookingLoader, StepHeader } from './BookingStepComponents';
+import { BookingLoader, BookingStepHeader } from './BookingStepComponents';
 import styles from './ReviewBooking.module.css';
 
 function formatScreeningDate(date) {
@@ -114,9 +114,11 @@ export function ReviewBooking({
 
   return (
     <fieldset className="active" data-step="3">
-      <StepHeader
-        title={`Step ${skipGuestInfo ? 3 : 4}: Review Your Booking`}
+      <BookingStepHeader
+        title="Review Your Booking"
         description="Review the details below to reserve your seats."
+        currentStep={3}
+        skipGuestInfo={skipGuestInfo}
       />
       <div className={styles.reviewSummary}>
         <div className={styles.reviewBookingDetails}>
