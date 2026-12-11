@@ -52,6 +52,7 @@ test('touch hold selection respects seat limits and other input methods', async 
       onToast: (message) => toasts.push(message),
     });
     await act(async () => root.render(renderSeatSelection(3)));
+    assert.equal(container.querySelector('.step-header'), null);
 
     const seat = (id) => container.querySelector(`button[data-seat-id="${id}"]`);
     mockSeatLayout(container);

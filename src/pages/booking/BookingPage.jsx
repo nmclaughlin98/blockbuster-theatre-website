@@ -125,7 +125,6 @@ export function Booking({ authClient = cognitoAuth } = {}) {
           )}
           {step === 3 && (
             isAuthResolved && <ReviewBooking
-              skipGuestInfo={skipGuestInfo}
               initialData={booking}
               onBack={goBack}
               onNext={(confirmation) => navigateToStep(4, { confirmation })}

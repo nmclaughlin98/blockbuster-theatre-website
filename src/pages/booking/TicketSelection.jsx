@@ -16,7 +16,6 @@ import { DatePicker, HeroButton, Select, ShowtimeChip } from '../../components';
 import styles from './TicketSelection.module.css';
 import { AvailabilityIndicator } from './AvailabilityIndicator';
 import { getFirstAvailableDate, getSingleAvailableShowtime } from '../../utils/booking-showtrime-utils';
-import { StepHeader } from './BookingStepComponents';
 import { TicketTypeCard } from './TicketTypeCard/TicketTypeCard';
 
 const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -527,10 +526,6 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
 
   return (
     <fieldset className={`active ${styles.root}`} data-step="0">
-      <StepHeader
-        title="Step 1: Choose Film & Tickets"
-        description="Select your movie, screening time, and quantity of tickets."
-      />
       <div className="form-group">
         <label htmlFor="booking-movie">Select Film or Special Offer</label>
         <Select

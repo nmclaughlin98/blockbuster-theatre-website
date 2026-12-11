@@ -76,6 +76,7 @@ test('keeps ticket selection visible with a subtle button loading state', async 
 
     assert.match(markup, /id="booking-movie"/);
     assert.match(markup, /id="booking-date"/);
+    assert.doesNotMatch(markup, /class="step-header"/);
     assert.match(markup, /value="Sun 25 Oct 2026"/);
     assert.match(markup, /class="showtime-chips"[^>]*aria-busy="true"/);
     assert.match(markup, /class="booking-button-spinner"/);

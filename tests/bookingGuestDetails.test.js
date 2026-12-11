@@ -90,6 +90,7 @@ test('prefills and makes account booking details read-only for signed-in custome
     const surname = page.container.querySelector('#guest-surname');
     const email = page.container.querySelector('#guest-email');
 
+    assert.equal(page.container.querySelector('.step-header'), null);
     assert.equal(firstName.value, 'Jane');
     assert.equal(surname.value, 'Doe');
     assert.equal(email.value, 'jane@example.com');
