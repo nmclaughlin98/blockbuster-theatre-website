@@ -4,6 +4,7 @@
     justify-content: space-between;
     margin-bottom: 32px;
     padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
     flex-wrap: wrap;
     gap: clamp(1rem, 2vw, 1.5rem);
 }

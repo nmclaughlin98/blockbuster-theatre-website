@@ -6,7 +6,7 @@ import { Toast } from '../../components/Toast/Toast';
 import { useToast } from '../../components/Toast/useToast';
 import { BookingConfirmation } from './BookingConfirmation';
 import { GuestDetails } from './GuestDetails';
-import { PaymentStep } from './PaymentStep';
+import { ReviewBooking } from './ReviewBooking';
 import { BookingLoader, ProgressBar } from './BookingStepComponents';
 import { SeatSelection } from './SeatSelection';
 import { TicketSelection } from './TicketSelection';
@@ -125,7 +125,7 @@ export function Booking({ authClient = cognitoAuth } = {}) {
             />
           )}
           {step === 3 && (
-            isAuthResolved && <PaymentStep
+            isAuthResolved && <ReviewBooking
               skipGuestInfo={skipGuestInfo}
               initialData={booking}
               onBack={goBack}

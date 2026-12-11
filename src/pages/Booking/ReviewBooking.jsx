@@ -8,6 +8,7 @@ import {
 } from '../../api/booking-api';
 import { HeroButton } from '../../components';
 import { BookingLoader, StepHeader } from './BookingStepComponents';
+import styles from './BookingPage.module.css';
 
 function formatScreeningDate(date, time) {
   const parsedDate = new Date(`${date}T00:00:00Z`);
@@ -25,7 +26,7 @@ function formatScreeningDate(date, time) {
   return `${formattedDate} - ${time}`;
 }
 
-export function PaymentStep({
+export function ReviewBooking({
   initialData, onBack, onNext, onSeatConflict, onTicketIssue, onToast, skipGuestInfo = false,
 }) {
   const { config } = useConfig();
@@ -115,22 +116,30 @@ export function PaymentStep({
     <fieldset className="active" data-step="3">
       <StepHeader
         title={`Step ${skipGuestInfo ? 3 : 4}: Review Your Booking`}
-        description="Review the details below to reserve your seats. No card details are collected or submitted."
+        description="Review the details below to reserve your seats."
       />
-      <div className="review-details-grid">
-        <div className="ticket-detail-item"><span>Film</span><strong>{initialData.selection?.title || 'Selected film'}</strong></div>
-        <div className="ticket-detail-item"><span>Showtime</span><strong>{formatScreeningDate(showtime?.date || initialData.date, showtime?.time || '')}</strong></div>
-        <div className="ticket-detail-item"><span>Screen</span><strong>Screen {showtime?.screen || ''}</strong></div>
-        <div className="ticket-detail-item"><span>Guest Name</span><strong>{customer.firstName} {customer.surname}</strong></div>
-        <div className="ticket-detail-item"><span>Email</span><strong>{customer.email}</strong></div>
-        <div className="ticket-detail-item"><span>Seat{seats.length === 1 ? '' : 's'}</span><strong>{seats.join(', ')}</strong></div>
-        <div className="ticket-detail-item"><span>Ticket Breakdown</span><strong>{seats.length} Ticket{seats.length === 1 ? '' : 's'}</strong></div>
-        <div className="ticket-detail-item"><span>Total</span><strong>{new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(initialData.quote?.total || 0)}</strong></div>
-        <br />
+      <div className={styles.reviewSummary}>
+        <div className={styles.reviewBookingDetails}>
+          <h3 className={styles.reviewSectionHeading}>Booking Details</h3>
+          <div className={styles.reviewBookingGrid}>
+            <div className={styles.reviewDetailItem}><span>Film</span><strong>{initialData.selection?.title || 'Selected film'}</strong></div>
+            <div className={styles.reviewDetailItem}><span>Showtime</span><strong>{formatScreeningDate(showtime?.date || initialData.date, showtime?.time || '')}</strong></div>
+            <div className={styles.reviewDetailItem}><span>Screen</span><strong>Screen {showtime?.screen || ''}</strong></div>
+            <div className={styles.reviewDetailItem}><span>Seat{seats.length === 1 ? '' : 's'}</span><strong>{seats.join(', ')}</strong></div>
+            <div className={styles.reviewDetailItem}><span>Tickets</span><strong>{seats.length} Ticket{seats.length === 1 ? '' : 's'}</strong></div>
+          </div>
+        </div>
+        <div>
+          <h3 className={styles.reviewSectionHeading}>Guest Details</h3>
+          <div className={styles.reviewGuestDetails}>
+            <div className={styles.reviewDetailItem}><span>Guest Name</span><strong>{customer.firstName} {customer.surname}</strong></div>
+            <div className={styles.reviewDetailItem}><span>Email</span><strong>{customer.email}</strong></div>
+          </div>
+        </div>
+        <div className={`${styles.reviewDetailItem} ${styles.reviewTotal}`}>
+          <span>Total</span><strong>{new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(initialData.quote?.total || 0)}</strong>
+        </div>
       </div>
-      <p className="form-notice" role="status">
-        This flow records a booking reservation only. The displayed total is retained for your reference; payment is not taken.
-      </p>
       {isSubmitting && <BookingLoader>{submissionStatus}</BookingLoader>}
       <div className="form-actions">
         <HeroButton variant={['primary', 'bookingAction']} direction="previous" onClick={onBack} disabled={isSubmitting}>

@@ -10,7 +10,7 @@
 .mobileAvatar {
     width: 2.625rem;
     height: 2.625rem;
-    font-size: 1rem;
+    font-size: 1.2rem;
 }
 
 .navIcon {
@@ -59,7 +59,7 @@
 .dropdown {
     --dropdown-link-padding: 13px 18px;
     position: absolute;
-    top: calc(100% + 0.6rem);
+    top: calc(100% + 1rem);
     right: 0;
     z-index: 1002;
     width: 22rem;
@@ -126,7 +126,7 @@
     }
 }
 
-.header {
+.dropdown-header {
     display: grid;
     gap: 0.25rem;
     min-width: 0;
@@ -135,21 +135,21 @@
     margin-bottom: 0.5rem;
 }
 
-.header strong,
-.header span {
+.dropdown-header strong,
+.dropdown-header span {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.header strong {
+.dropdown-header strong {
     color: var(--text-primary);
     font-family: var(--font-heading);
     font-size: 1.5rem;
     font-weight: 700;
 }
 
-.header span {
+.dropdown-header span {
     color: var(--text-secondary);
     font-size: 0.8rem;
     text-transform: lowercase;

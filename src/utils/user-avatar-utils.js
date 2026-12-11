@@ -35,8 +35,6 @@ export function getInitialsHex(initials) {
   const normalized = initials.trim().toUpperCase();
   if (!normalized)
     return FALLBACK_COLOR;
-  if (normalized === 'NM')
-    return '#ff334b';
 
   let hash = FNV_OFFSET_BASIS;
   for (const character of normalized) {

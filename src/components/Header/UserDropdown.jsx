@@ -142,7 +142,7 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
                 >
                     {account.isAuthenticated ? (
                         <>
-                            <div className={styles.header}>
+                            <div className={styles['dropdown-header']}>
                                 <strong>{account.displayName || 'Name unavailable'}</strong>
                                 <span>{account.email ? account.email.toLowerCase() : 'Email unavailable'}</span>
                             </div>
