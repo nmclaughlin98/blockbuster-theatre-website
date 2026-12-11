@@ -18,6 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Update PR Description
-        uses: nmclaughlin98/shared-gh-actions-workflows/actions/update-pr-description@update-pr-description/v1 # or @v1.1.3 / path to action.yml
+        uses: nmclaughlin98/shared-gh-actions-workflows/actions/update-pr-description@update-pr-description/v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
