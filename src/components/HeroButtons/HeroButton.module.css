@@ -1,0 +1,263 @@
+.button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.bookingCardAction {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: clamp(0.2rem, 2vw, 0.5rem) clamp(0.2rem, 2vw, 0.5rem);
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+  white-space: nowrap;
+}
+
+.bookingCardAction .icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px 20px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  border-radius: var(--radius-md);
+  user-select: none;
+  transition: all var(--transition);
+}
+
+.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: currentColor;
+}
+
+.icon svg {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 2.5;
+}
+
+.primary {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-dark) 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.secondary {
+  color: var(--text-primary);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-highlight);
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .secondary:hover:not(:disabled) {
+    border-color: var(--accent-red);
+  }
+}
+
+.secondary:focus-visible:not(:disabled),
+.secondary:active:not(:disabled) {
+  border-color: var(--accent-red);
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .primary:hover:not(:disabled) {
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--accent-glow);
+  }
+}
+
+.primary:focus-visible:not(:disabled),
+.primary:active:not(:disabled) {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--accent-glow);
+}
+
+.glass {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .glass:hover:not(:disabled) {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--accent-glow);
+  }
+}
+
+.glass:focus-visible:not(:disabled),
+.glass:active:not(:disabled) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--accent-glow);
+}
+
+.shape-rounded {
+  border-radius: var(--radius-full);
+}
+
+.shape-pill {
+  border-radius: var(--radius-full);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.seatControl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: clamp(25px, 4vw, 40px);
+  height: clamp(25px, 4vw, 40px);
+  padding: 0;
+  border: 0;
+  border-radius: 8px 8px 4px 4px;
+  background: #2a2f45;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.seatControl:disabled {
+  cursor: not-allowed;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .seatControl:not(:disabled):hover:not(:global(.booked-seat)):not(:global(.selected-seat)) {
+    background: #3e4668;
+  }
+}
+
+.seatControl:not(:disabled):focus-visible:not(:global(.booked-seat)):not(:global(.selected-seat)),
+.seatControl:not(:disabled):active:not(:global(.booked-seat)):not(:global(.selected-seat)) {
+  background: #3e4668;
+}
+
+.seatControl:global(.booked-seat) {
+  background: #181922;
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.seatControl:global(.booked-seat)::after {
+  content: '×';
+  color: #64748b;
+  font-size: 1.5rem;
+}
+
+.seatControl:global(.seat-accessible) {
+  background: #1e3a5f;
+}
+
+.seatControl:global(.my-booked-seat) {
+  background: #176b62;
+  opacity: 0.9;
+}
+
+.seatControl:global(.my-booked-seat)::after {
+  content: '✓';
+  color: #c8fff3;
+  font-size: 1.15rem;
+}
+
+.seatControl:global(.selected-seat) {
+  background: var(--accent-red);
+  box-shadow: 0 0 12px rgba(207, 85, 101, 0.3);
+}
+
+@media (max-width: 480px) {
+  .seatControl {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    height: clamp(1.25rem, 7vw, 2rem);
+    aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 650px) {
+  .heroCarouselAction {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    font-size: clamp(0.8rem, 3.4vw, 1rem);
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .heroCarouselAction {
+    display: none;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 570px) {
+  .heroCarouselAction {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 500px) {
+  .heroCarouselAction {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .bookingCardAction {
+    gap: 0.25rem;
+    padding: 0.45rem 0.4rem;
+    font-size: clamp(0.65rem, 3vw, 0.75rem);
+  }
+
+  .bookingCardAction .icon svg {
+    width: 1em;
+    height: 1em;
+  }
+}

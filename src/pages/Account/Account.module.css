@@ -1,5 +1,5 @@
 .page {
-    width: min(100% - 2 * var(--page-gutter-base), 75rem);
+    width: min(calc(100% - var(--page-gutter-left) - var(--page-gutter-right)), var(--content-width));
     margin: 0 auto;
     padding: clamp(2.5rem, 6vw, 4.5rem) 0;
 }
@@ -14,14 +14,6 @@
     justify-content: space-between;
     gap: 1.25rem;
     flex-wrap: wrap;
-}
-
-.heading h1 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    line-height: 1.15;
-    text-transform: uppercase;
 }
 
 .eyebrow {
@@ -75,8 +67,18 @@
     transition: all var(--transition);
 }
 
-.tab:hover,
-.tab[aria-current='page'] {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .tab:where(:not(:disabled)):hover {
+        color: #fff;
+        background: var(--accent-red);
+        border-color: var(--accent-red);
+        box-shadow: 0 4px 15px var(--accent-glow);
+    }
+}
+
+.tab[aria-current='page'],
+.tab:where(:not(:disabled)):focus-visible,
+.tab:where(:not(:disabled)):active {
     color: #fff;
     background: var(--accent-red);
     border-color: var(--accent-red);
@@ -109,14 +111,6 @@
     margin-bottom: 1.25rem;
 }
 
-.profileCard h2,
-.securityCard h2,
-.bookingsCard h2 {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-}
-
 .panelAction {
     flex: 0 0 auto;
     margin-left: auto;
@@ -127,7 +121,15 @@
     text-decoration: none;
 }
 
-.panelAction:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .panelAction:where(:not(:disabled)):hover {
+        color: var(--accent-red-hover);
+        text-decoration: underline;
+    }
+}
+
+.panelAction:where(:not(:disabled)):focus-visible,
+.panelAction:where(:not(:disabled)):active {
     color: var(--accent-red-hover);
     text-decoration: underline;
 }
@@ -224,11 +226,6 @@
     font-size: 0.9rem;
 }
 
-.alertSetting input {
-    position: absolute;
-    opacity: 0;
-}
-
 .switch {
     position: relative;
     flex: 0 0 2.5rem;
@@ -257,30 +254,6 @@
     gap: 0.5rem;
     flex-wrap: wrap;
     margin-bottom: 1rem;
-}
-
-.switcher button {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    padding: 8px 20px;
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-full);
-    cursor: pointer;
-    transition: all var(--transition);
-    touch-action: manipulation;
-}
-
-.switcher button:hover,
-.switcher button[aria-pressed='true'] {
-    color: #fff;
-    background: var(--accent-red);
-    border-color: var(--accent-red);
-    box-shadow: 0 4px 15px var(--accent-glow);
 }
 
 .bookings {
@@ -346,7 +319,7 @@
 .bookingText p {
     margin: 0.2rem 0;
     color: var(--text-secondary);
-    font-size: 0.85rem;
+    font-size: .85rem;
 }
 
 .bookingActions {
@@ -354,22 +327,6 @@
     flex-wrap: wrap;
     gap: 0.6rem;
     margin-top: 1rem;
-}
-
-.ticketActionButton {
-    flex: 1 1 9rem;
-    min-width: min(100%, 9rem);
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 0.75rem;
-    padding: 0.5rem 0.9rem;
-}
-
-.ticketButtonPrimary:not(:disabled) {
-    background: var(--accent-red);
-    border-color: var(--accent-red);
-    color: #fff;
 }
 
 .downloadError {

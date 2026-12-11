@@ -1,7 +1,16 @@
 import styles from './About.module.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Layout, SectionHeader, asset } from '../../components';
+import {
+  Form,
+  HeroButton,
+  Heading,
+  Input,
+  Layout,
+  SectionHeader,
+  TextArea,
+  asset,
+} from '../../components';
 
 const faqs = [
   {
@@ -35,7 +44,7 @@ function CinemaHero() {
         alt="Blockbuster Theatre auditorium"
       />
       <div className="movie-hero-content">
-        <h1>Experience Cinema In Full Glory</h1>
+        <Heading level={1} variant="aboutHeroTitle">Experience Cinema In Full Glory</Heading>
         <div className="movie-meta-bar">
           <span className="rating-badge">8 SCREENS</span>
           <span className="about-section-badge">Dolby Atmos</span>
@@ -53,7 +62,8 @@ function FaqItem({ question, children }) {
 
   return (
     <>
-      <button
+      <HeroButton
+        variant="accordion"
         className={`accordion ${open ? 'active' : ''}`}
         type="button"
         aria-expanded={open}
@@ -64,7 +74,7 @@ function FaqItem({ question, children }) {
         <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9" />
         </svg>
-      </button>
+      </HeroButton>
       <div
         className={`panel ${open ? 'open' : ''}`}
         id={panelId}
@@ -89,36 +99,41 @@ function ContactCard() {
 
   return (
     <div className="contact-card">
-      <h2>Contact Box Office</h2>
+      <Heading level={2} variant="contactCardTitle">Contact Box Office</Heading>
       <p className="muted contact-intro">
         Have questions about group bookings, accessibility, or private screenings? Drop us a note!
       </p>
-      <form id="contact-form" onSubmit={handleSubmit}>
+      <Form id="contact-form" onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="contact-name">Your Name</label>
-          <input type="text" name="name" id="contact-name" placeholder="John Doe" autoComplete="name" required />
+          <Input type="text" name="name" id="contact-name" placeholder="John Doe" autoComplete="name" required />
         </div>
         <div className="form-group">
           <label htmlFor="contact-email">Email Address</label>
-          <input type="email" name="email" id="contact-email" placeholder="john-doe@example.com" autoComplete="email" required />
+          <Input type="email" name="email" id="contact-email" placeholder="john-doe@example.com" autoComplete="email" required />
         </div>
         <div className="form-group">
           <label htmlFor="contact-telephone">Telephone (Optional)</label>
-          <input type="tel" name="telephone" id="contact-telephone" placeholder="07700 900000" autoComplete="tel" />
+          <Input type="tel" name="telephone" id="contact-telephone" placeholder="07700 900000" autoComplete="tel" />
         </div>
         <div className="form-group">
           <label htmlFor="contact-message">Message</label>
-          <textarea name="message" id="contact-message" rows="4" placeholder="How can we help?" required />
+          <TextArea name="message" id="contact-message" rows="4" placeholder="How can we help?" required />
         </div>
-        <button type="submit" className="button contact-submit">
-          Send Message <span className="material-symbols-outlined" aria-hidden="true">send</span>
-        </button>
+        <HeroButton
+          type="submit"
+          variant="primary"
+          className={styles.contactSubmit}
+          rightIcon={<span className="material-symbols-outlined" aria-hidden="true">send</span>}
+        >
+          Send Message
+        </HeroButton>
         {submitted && (
           <p className="form-notice" role="status">
             This contact form is not connected to a message service. Please call the box office on 028 7147 2869.
           </p>
         )}
-      </form>
+      </Form>
     </div>
   );
 }
@@ -150,14 +165,14 @@ export function About() {
       <section className="about-content">
         <div className="about-grid-layout">
           <div>
-            <SectionHeader title="About Blockbuster Theatre" headingLevel={2} className="about-section-heading" />
+            <SectionHeader title="About Blockbuster Theatre" headingLevel={2} />
             <p className="about-description">
               Blockbuster Theatre is a premium, fully accessible modern independent cinema dedicated to delivering
               unforgettable big-screen experiences. Every screen features state-of-the-art Dolby Atmos surround sound,
               pristine 4K laser projection, luxury recliner seating, and dedicated wheelchair viewing boxes with full
               telecoil hearing loops installed.
             </p>
-            <SectionHeader title="Frequently Asked Questions" headingLevel={2} className="about-section-heading" />
+            <SectionHeader title="Frequently Asked Questions" headingLevel={2} />
             {faqs.map(({ question, answer }) => (
               <FaqItem key={question} question={question}>{answer}</FaqItem>
             ))}

@@ -2,31 +2,6 @@
     position: relative;
 }
 
-.avatarTrigger {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 2.875rem;
-    height: 2.875rem;
-    padding: 0;
-    border: 2px solid transparent;
-    border-radius: 50%;
-    background: transparent;
-    box-sizing: border-box;
-    cursor: pointer;
-    transition: background-color 150ms ease-out, border-color 150ms ease-out;
-}
-
-.avatarTrigger:focus-visible {
-    outline: 2px solid var(--text-primary);
-    outline-offset: 3px;
-}
-
-.avatarTrigger.open {
-    background-color: var(--accent-red-transparent);
-    border-color: var(--accent-red);
-}
-
 .mobileTrigger {
     width: 2.875rem;
     height: 2.875rem;
@@ -35,7 +10,7 @@
 .mobileAvatar {
     width: 2.625rem;
     height: 2.625rem;
-    font-size: 1rem;
+    font-size: 1.2rem;
 }
 
 .navIcon {
@@ -70,7 +45,7 @@
     transition: transform 180ms ease-out;
 }
 
-.avatarTrigger.open .chevron {
+.chevron.rotated {
     transform: rotate(180deg);
 }
 
@@ -84,7 +59,7 @@
 .dropdown {
     --dropdown-link-padding: 13px 18px;
     position: absolute;
-    top: calc(100% + 0.6rem);
+    top: calc(100% + 1rem);
     right: 0;
     z-index: 1002;
     width: 22rem;
@@ -151,7 +126,7 @@
     }
 }
 
-.header {
+.dropdown-header {
     display: grid;
     gap: 0.25rem;
     min-width: 0;
@@ -160,21 +135,21 @@
     margin-bottom: 0.5rem;
 }
 
-.header strong,
-.header span {
+.dropdown-header strong,
+.dropdown-header span {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.header strong {
+.dropdown-header strong {
     color: var(--text-primary);
     font-family: var(--font-heading);
     font-size: 1.5rem;
     font-weight: 700;
 }
 
-.header span {
+.dropdown-header span {
     color: var(--text-secondary);
     font-size: 0.8rem;
     text-transform: lowercase;
@@ -197,7 +172,17 @@
     box-sizing: border-box;
 }
 
-.dropdownLink:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+
+    .dropdownLink:where(:not(:disabled)):hover {
+        background: var(--accent-hover-grey);
+        color: var(--text-primary);
+        transform: translateY(-2px);
+    }
+}
+
+.dropdownLink:where(:not(:disabled)):focus-visible,
+.dropdownLink:where(:not(:disabled)):active {
     background: var(--accent-hover-grey);
     color: var(--text-primary);
     transform: translateY(-2px);
@@ -207,35 +192,6 @@
     margin: 0.4rem 0.65rem;
     color: var(--accent-red);
     font-size: 0.8rem;
-}
-
-.signOut {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    width: auto;
-    padding: 0.55rem 0.65rem;
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--accent-red);
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-align: left;
-    text-transform: none;
-    cursor: pointer;
-}
-
-.signOut:hover:not(:disabled) {
-    background: transparent;
-    color: var(--accent-red-hover);
-    text-decoration: underline;
-}
-
-.signOut:disabled {
-    cursor: wait;
-    opacity: 0.7;
 }
 
 .signInLink,
@@ -255,8 +211,20 @@
     box-sizing: border-box;
 }
 
-.signInLink:hover,
-.signUpLink:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+
+    .signInLink:where(:not(:disabled)):hover,
+    .signUpLink:where(:not(:disabled)):hover {
+        background: var(--accent-hover-grey);
+        color: var(--text-primary);
+        transform: translateY(-2px);
+    }
+}
+
+.signInLink:where(:not(:disabled)):focus-visible,
+.signUpLink:where(:not(:disabled)):focus-visible,
+.signInLink:where(:not(:disabled)):active,
+.signUpLink:where(:not(:disabled)):active {
     background: var(--accent-hover-grey);
     color: var(--text-primary);
     transform: translateY(-2px);

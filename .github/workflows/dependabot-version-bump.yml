@@ -1,0 +1,59 @@
+name: Auto-Bump Version for Dependabot
+
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump-patch-version:
+    # Only run on Dependabot PRs, and ignore commits made by our own auto-bump bot
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      !contains(github.event.pull_request.head.sha, '') &&
+      github.event.sender.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out Dependabot PR branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          # Use a PAT or GitHub App token if you want this push to re-trigger
+          # your other PR checks (e.g. PR Check for Version Bump).
+          # Falls back to GITHUB_TOKEN if unset.
+          token: ${{ secrets.WORKFLOW_PAT || secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Check if version was already bumped vs base
+        id: check_version
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          BASE_VERSION=$(git show "$BASE_SHA:package.json" | node -pe "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
+          CURRENT_VERSION=$(node -pe "JSON.parse(require('fs').readFileSync('package.json', 'utf8')).version")
+
+          echo "Base version: $BASE_VERSION"
+          echo "Current PR version: $CURRENT_VERSION"
+
+          if [ "$BASE_VERSION" != "$CURRENT_VERSION" ]; then
+            echo "already_bumped=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "already_bumped=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Bump patch version
+        if: steps.check_version.outputs.already_bumped == 'false'
+        run: |
+          npm version patch --no-git-tag-version
+
+      - name: Commit and push version bump
+        if: steps.check_version.outputs.already_bumped == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "chore(release): bump patch version for dependabot"
+          git push

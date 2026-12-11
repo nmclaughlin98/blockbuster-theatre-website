@@ -31,7 +31,17 @@
     animation: book-now-fab-pulse 2.4s ease-in-out infinite;
 }
 
-.book-now-fab:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .book-now-fab:where(:not(:disabled)):hover {
+        background: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%);
+        color: #000;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 18px rgba(245, 158, 11, 0.6), 0 8px 32px 4px rgba(251, 191, 36, 0.34);
+    }
+}
+
+.book-now-fab:where(:not(:disabled)):focus-visible,
+.book-now-fab:where(:not(:disabled)):active {
     background: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%);
     color: #000;
     transform: translateY(-3px);

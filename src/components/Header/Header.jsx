@@ -7,6 +7,7 @@ import {
 } from '../../auth/cognitoAuth';
 import { useConfig } from '../../context/ConfigContext';
 import { asset } from '../asset/asset';
+import { HeroButton } from '../HeroButtons/HeroButton';
 import { UserDropdown } from './UserDropdown';
 import styles from './Header.module.css';
 
@@ -72,7 +73,8 @@ function Navigation({ current, open, onNavigate, account, authClient, loginEnabl
 
 function MenuButton({ open, onClick }) {
     return (
-        <button
+        <HeroButton
+            variant="headerHamburger"
             className={styles.hamburger}
             type="button"
             aria-label={open ? 'Close navigation' : 'Open navigation'}
@@ -82,7 +84,7 @@ function MenuButton({ open, onClick }) {
             <span className={`${styles.line} ${open ? styles.transition : ''}`} />
             <span className={`${styles.line} ${open ? styles.transition : ''}`} />
             <span className={`${styles.line} ${open ? styles.transition : ''}`} />
-        </button>
+        </HeroButton>
     );
 }
 

@@ -2,7 +2,13 @@ import styles from './NowShowing.module.css';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { MovieGrid } from '../../components/MoviePoster';
-import { DirectionalButton, Layout, SectionHeader } from '../../components';
+import {
+    HeroButton,
+    Input,
+    Layout,
+    SectionHeader,
+    Select,
+} from '../../components';
 import { CollectionsView } from '../Collections/Collections';
 import { NowShowingSkeleton } from './NowShowingSkeleton';
 import { NowShowingSwitch } from './NowShowingSwitch';
@@ -26,9 +32,9 @@ function MovieFilters({ genres, search, sort, genre, onSearch, onSort, onGenre }
                         <path d="m16 16 4 4" />
                     </svg>
                     <label htmlFor="movie-search-input">Search by movie title:</label>
-                    <input
+                    <Input
+                        variant="searchInput"
                         id="movie-search-input"
-                        className="search-input"
                         value={search}
                         onChange={(event) => onSearch(event.target.value)}
                         placeholder="Enter a movie title..."
@@ -36,9 +42,9 @@ function MovieFilters({ genres, search, sort, genre, onSearch, onSort, onGenre }
                 </div>
                 <div className="sort-wrapper">
                     <label htmlFor="movie-sort-select">Sort movies:</label>
-                    <select
+                    <Select
+                        variant="nowShowingSort"
                         id="movie-sort-select"
-                        className="sort-select"
                         value={sort}
                         onChange={(event) => onSort(event.target.value)}
                     >
@@ -46,18 +52,21 @@ function MovieFilters({ genres, search, sort, genre, onSearch, onSort, onGenre }
                         <option value="title-desc">Alphabetical (Z–A)</option>
                         <option value="score-desc">Popularity / score (highest first)</option>
                         <option value="score-asc">Popularity / score (lowest first)</option>
-                    </select>
+                    </Select>
                 </div>
             </div>
             <div className="genre-tabs">
                 {genres.map((item) => (
-                    <button
-                        className={`genre-chip ${genre === item ? 'active' : ''}`}
+                    <HeroButton
+                        variant="genreChip"
+                        className="genre-chip"
                         key={item}
+                        type="button"
+                        aria-pressed={genre === item}
                         onClick={() => onGenre(item)}
                     >
                         {item === 'all' ? 'All Genres' : item === 'Science Fiction' ? 'Sci-Fi' : item[0].toUpperCase() + item.slice(1)}
-                    </button>
+                    </HeroButton>
                 ))}
             </div>
         </div>
@@ -134,9 +143,9 @@ export function NowShowing({ initialView }) {
                         : 'Discover connected stories and films gathered together.'}
                 >
                     {view === 'movies' && (
-                        <DirectionalButton as={Link} to="/timetable" className="button btn-glass" direction="next" variant="glass">
+                        <HeroButton as={Link} to="/timetable" variant="glass" direction="next">
                             View Timetable
-                        </DirectionalButton>
+                        </HeroButton>
                     )}
                 </SectionHeader>
                 <NowShowingSwitch current={view} onChange={changeView} />

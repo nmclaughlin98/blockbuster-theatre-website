@@ -121,12 +121,8 @@ The following components have been updated to use the new Button component:
 - **Log out button** → `<Button variant="secondary" shape="pill">Log out</Button>`
 - **Save changes** → `<Button variant="secondary" shape="pill" disabled>Save changes</Button>`
 - **Change password** → `<Button variant="secondary" shape="pill" disabled>Change password</Button>`
-- **View Ticket** → `<Button variant="primary" shape="pill" leftIcon={<EyeIcon />}>View ticket</Button>`
-- **Download Ticket** → `<Button variant="secondary" shape="pill" leftIcon={<DownloadIcon />}>Download ticket</Button>`
-
-### TicketDownloadButton (`src/components/TicketDownloadButton/TicketDownloadButton.jsx`)
-- Refactored to use `<Button>` with download icon
-- Maintains all existing functionality and error handling
+- **View Ticket** → `<HeroButton variant="primary" shape="rounded" leftIcon={<EyeIcon />}>View ticket</HeroButton>`
+- **Download Ticket** → `<HeroButton variant="glass" shape="rounded" leftIcon={<DownloadIcon />}>Download ticket</HeroButton>`
 
 ### MovieSection (`src/pages/home/MovieSection.jsx`)
 - **View All Movies** → `<ButtonLink variant="glass" rightIcon={<ChevronRightIcon />}>View All Movies</ButtonLink>`

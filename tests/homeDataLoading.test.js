@@ -28,6 +28,7 @@ const vite = await createServer({
   logLevel: 'silent',
 });
 const { Home } = await vite.ssrLoadModule('/src/pages/home/Home.jsx');
+const { ConfigProvider } = await vite.ssrLoadModule('/src/context/ConfigContext.jsx');
 after(() => vite.close());
 
 test('shares the Home movie request with Offers and starts collections in parallel', async () => {
@@ -43,6 +44,18 @@ test('shares the Home movie request with Offers and starts collections in parall
     if (requestedUrl.pathname.endsWith('/film-selections')) {
       return Promise.resolve(new Response(JSON.stringify({ selections: [] })));
     }
+    if (requestedUrl.pathname === '/collections') {
+      return Promise.resolve(new Response(JSON.stringify({
+        collections: ['8706566', '8706524'].map((collectionId) => ({
+          collectionId,
+          collectionName: `Collection ${collectionId}`,
+          description: '',
+          posterUrl: '',
+          heroImageUrl: '',
+          movieCount: 0,
+        })),
+      })));
+    }
     const collectionId = requestedUrl.pathname.split('/').at(-1);
     return new Promise((resolve) => pendingCollectionRequests.set(collectionId, resolve));
   };
@@ -55,7 +68,7 @@ test('shares the Home movie request with Offers and starts collections in parall
       root.render(createElement(
         MemoryRouter,
         null,
-        createElement(Home),
+        createElement(ConfigProvider, null, createElement(Home)),
       ));
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
@@ -72,10 +85,10 @@ test('shares the Home movie request with Offers and starts collections in parall
       resolve(new Response(JSON.stringify({
         collection: {
           collectionId,
-          name: `Collection ${collectionId}`,
+          collectionName: `Collection ${collectionId}`,
           description: '',
           posterUrl: '',
-          backdropUrl: '',
+          heroImageUrl: '',
           movieIds: [],
         },
         movies: [],

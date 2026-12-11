@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { HeroButton } from '../HeroButtons/HeroButton';
 
 export function ShowtimeChip({
   time,
@@ -10,9 +11,7 @@ export function ShowtimeChip({
   title,
   children,
 }) {
-  const chipClassName = ['showtime-chip', className, active && 'active']
-    .filter(Boolean)
-    .join(' ');
+  const variant = active ? ['showtimeChip', 'showtimeChipActive'] : 'showtimeChip';
   const content = (
     <>
       <span className="time-chip-time">{time}</span>
@@ -22,16 +21,17 @@ export function ShowtimeChip({
 
   if (href) {
     return (
-      <Link className={chipClassName} to={href} title={title}>
+      <HeroButton as={Link} variant={variant} className={className} to={href} title={title}>
         {content}
         {children}
-      </Link>
+      </HeroButton>
     );
   }
 
   return (
-    <button
-      className={chipClassName}
+    <HeroButton
+      variant={variant}
+      className={className}
       type="button"
       aria-pressed={active}
       onClick={onClick}
@@ -39,6 +39,6 @@ export function ShowtimeChip({
     >
       {content}
       {children}
-    </button>
+    </HeroButton>
   );
 }

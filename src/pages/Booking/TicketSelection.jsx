@@ -12,11 +12,11 @@ import {
   validateCheckout,
 } from '../../api/booking-api';
 import { movieSlug } from '../../components/MoviePoster';
-import { DatePicker, DirectionalButton, ShowtimeChip } from '../../components';
-import styles from './BookingPage.module.css';
+import { DatePicker, HeroButton, Select, ShowtimeChip } from '../../components';
+import styles from './TicketSelection.module.css';
 import { AvailabilityIndicator } from './AvailabilityIndicator';
 import { getFirstAvailableDate, getSingleAvailableShowtime } from '../../utils/booking-showtrime-utils';
-import { StepHeader } from './BookingStepComponents';
+import { BookingStepHeader } from './BookingStepComponents';
 import { TicketTypeCard } from './TicketTypeCard/TicketTypeCard';
 
 const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -117,7 +117,9 @@ function getInitialScreening(initialData, params) {
   return isShowtimeIdForDate(showtimeId, date) ? { date, showtimeId } : null;
 }
 
-export function TicketSelection({ initialData = {}, onNext, onToast }) {
+export function TicketSelection({
+  initialData = {}, onNext, onToast, skipGuestInfo = false,
+}) {
   const { config } = useConfig();
   const maxTickets = Number.isInteger(config?.maxTickets) && config.maxTickets > 0
     ? config.maxTickets
@@ -526,16 +528,18 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
     : dates.map(({ isoDate }) => toCalendarDate(isoDate));
 
   return (
-    <fieldset className="active" data-step="0">
-      <StepHeader
-        title="Step 1: Choose Film & Tickets"
+    <fieldset className={`active ${styles.root}`} data-step="0">
+      <BookingStepHeader
+        title="Choose Film & Tickets"
         description="Select your movie, screening time, and quantity of tickets."
+        currentStep={0}
+        skipGuestInfo={skipGuestInfo}
       />
       <div className="form-group">
         <label htmlFor="booking-movie">Select Film or Special Offer</label>
-        <select
+        <Select
+          variant="bookingControl"
           id="booking-movie"
-          className="form-control sort-select"
           aria-busy={selectionLoading}
           disabled={selectionLoading}
           value={selectedSelection ? selectionKey(selectedSelection) : ''}
@@ -555,7 +559,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
               <option value={selectionKey(item)} key={selectionKey(item)}>{selectionDisplayLabel(item)}</option>
             ))}
           </optgroup>
-        </select>
+        </Select>
         {selectionError && <p className="form-notice" role="alert">{selectionError}</p>}
         {!selectionLoading && !selectionError && !selections.length
           && <p className="form-notice" role="status">No films or special offers are currently available.</p>}
@@ -566,7 +570,6 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
           <DatePicker
             variant="booking"
             id="booking-date"
-            className="form-control"
             selected={toCalendarDate(date)}
             minDate={toCalendarDate(dates[0]?.isoDate)}
             maxDate={toCalendarDate(dates.at(-1)?.isoDate)}
@@ -610,7 +613,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
           {calendarAvailabilityError && (
             <p className="form-notice" role="alert">
               Could not load date availability: {calendarAvailabilityError}{' '}
-              <button
+              <HeroButton
                 className="booking-calendar-retry"
                 type="button"
                 onClick={() => {
@@ -621,7 +624,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
                 }}
               >
                 Retry
-              </button>
+              </HeroButton>
             </p>
           )}
           {!dates.length && (
@@ -724,8 +727,9 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
           </div>
         </div>
       </div>
-      <DirectionalButton
-        className={`form-button booking-continue-button${bookingStepLoading ? ' is-loading' : ''}`}
+      <HeroButton
+        variant={['primary', 'bookingAction', 'bookingContinue']}
+        className={bookingStepLoading ? 'is-loading' : ''}
         direction="next"
         onClick={continueToSeats}
         disabled={bookingStepLoading}
@@ -734,7 +738,7 @@ export function TicketSelection({ initialData = {}, onNext, onToast }) {
       >
         {bookingStepLoading && <span className="booking-button-spinner" aria-hidden="true" />}
         Select Seats
-      </DirectionalButton>
+      </HeroButton>
     </fieldset>
   );
 }
