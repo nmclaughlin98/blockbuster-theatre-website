@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Input } from '../../components';
-import { BookingStepHeader, StepActions } from './BookingStepComponents';
+import { StepActions, StepHeader } from './BookingStepComponents';
 import styles from './GuestDetails.module.css';
 
 const emptyCustomer = { firstName: '', surname: '', email: '' };
@@ -36,11 +36,7 @@ export function GuestDetails({ initialData, onBack, onNext, onToast }) {
 
   return (
     <fieldset className={`active guest-details-form ${styles.root}`} data-step="2">
-      <BookingStepHeader
-        title="Guest Details"
-        description="Enter the name and email address for your booking confirmation."
-        currentStep={2}
-      />
+      <StepHeader title="Step 3: Guest Details" description="Enter the name and email address for your booking confirmation." />
       <div className="guest-name-grid">
         <div className="form-group">
           <label htmlFor="guest-first-name">First Name</label>

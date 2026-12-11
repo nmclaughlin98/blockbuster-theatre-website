@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset, HeroButton } from '../../components';
 import { getBookedSeatDetails, sortSeatIds } from '../../api/booking-api';
-import { BookingLoader, BookingStepHeader, StepActions } from './BookingStepComponents';
+import { BookingLoader, StepActions, StepHeader } from './BookingStepComponents';
 import { SeatSelectionStatus } from './SeatSelectionStatus';
 import styles from './SeatSelection.module.css';
 
@@ -338,12 +338,11 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
 
   return (
     <fieldset className={`active ${styles.root}`} data-step="1">
-      <BookingStepHeader
-        title="Choose Your Seats"
+      <StepHeader
+        title="Step 2: Choose Your Seats"
         description={
           'Reserve the best seats in the house with our interactive seat picker.'
         }
-        currentStep={1}
       />
       <SeatSelectionStatus
         selectedCount={selectedSeats.length}

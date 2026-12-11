@@ -1,13 +1,13 @@
 import styles from './BookingPage.module.css';
 import { useEffect, useState } from 'react';
 import { cognitoAuth, getCognitoCustomer } from '../../auth/cognitoAuth';
-import { Form, Layout } from '../../components';
+import { CenteredHeadingBlock, Form, Layout } from '../../components';
 import { Toast } from '../../components/Toast/Toast';
 import { useToast } from '../../components/Toast/useToast';
 import { BookingConfirmation } from './BookingConfirmation';
 import { GuestDetails } from './GuestDetails';
 import { ReviewBooking } from './ReviewBooking';
-import { BookingLoader } from './BookingStepComponents';
+import { BookingLoader, ProgressBar } from './BookingStepComponents';
 import { SeatSelection } from './SeatSelection';
 import { TicketSelection } from './TicketSelection';
 
@@ -94,6 +94,10 @@ export function Booking({ authClient = cognitoAuth } = {}) {
   return (
     <Layout className={styles.root} current="booking">
       <section className="booking-section">
+        <CenteredHeadingBlock
+          title="Book Your Tickets"
+        />
+        {isAuthResolved ? <ProgressBar currentStep={step} skipGuestInfo={skipGuestInfo} /> : null}
         <Form variant="bookingForm" onSubmit={(event) => event.preventDefault()}>
           {!isAuthResolved && <BookingLoader>Checking your account...</BookingLoader>}
           {step === 0 && (
@@ -137,7 +141,6 @@ export function Booking({ authClient = cognitoAuth } = {}) {
               screen={booking.showtime?.screen}
               bookingDetails={booking.confirmation}
               customer={booking.customer}
-              skipGuestInfo={skipGuestInfo}
               onToast={setToastMessage}
             />
           )}

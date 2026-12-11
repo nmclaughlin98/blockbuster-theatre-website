@@ -12,7 +12,7 @@ import {
   getApiErrorMessage,
   sortSeatIds,
 } from '../../api/booking-api';
-import { BookingStepHeader, StepHeader } from './BookingStepComponents';
+import { StepHeader } from './BookingStepComponents';
 import styles from './BookingConfirmation.module.css';
 
 const walletPassesEnabled = import.meta.env.VITE_ENABLE_WALLET_PASSES === 'true';
@@ -20,7 +20,7 @@ const walletPassApiUrl = import.meta.env.VITE_WALLET_PASS_API_URL?.trim()
   || 'https://blockbuster-wallet-proxy.niallmclaughlin1998.workers.dev/';
 
 export function BookingConfirmation({
-  movie, time, screen, customer, bookingDetails, onToast, skipGuestInfo = false,
+  movie, time, screen, customer, bookingDetails, onToast,
 }) {
   const [walletLoading, setWalletLoading] = useState(false);
   const [password, setPassword] = useState('');
@@ -170,13 +170,11 @@ export function BookingConfirmation({
 
   return (
     <fieldset className={`active ${styles.root}`} data-step="4">
-      <BookingStepHeader
+      <StepHeader
         title="Booking Confirmed!"
         description={bookingDetails.confirmationEmailSent
           ? 'Your seats have been reserved. No payment was taken.'
           : 'Your reservation succeeded, but we could not send the confirmation email. No payment was taken.'}
-        currentStep={4}
-        skipGuestInfo={skipGuestInfo}
       />
       <TicketPass
         className="ticket-pass"

@@ -5,38 +5,98 @@
     touch-action: manipulation;
 }
 
-.root :global(.booking-progress) {
-    margin: 0 auto 1.5rem;
-    padding: 0 0 1.25rem;
+.root :global(#progressbar) {
+    --progress-step-size: clamp(2.75rem, 5vw, 3rem);
+    --progress-line-offset: clamp(1.5rem, 2.5vw, 1.5rem);
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 0 auto 30px auto;
+    padding: 0;
     max-width: 800px;
-    border-bottom: 1px solid var(--border-subtle);
     scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
-.root :global(.booking-progress-segments) {
-    display: flex;
-    gap: clamp(0.5rem, 1vw, 0.75rem);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.root :global(#progressbar)::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--progress-line-offset) - 1.5px);
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: var(--bg-surface-elevated);
+    z-index: 1;
 }
 
-.root :global(.booking-progress-segments) li {
-    flex: 1 1 0;
-    min-width: 0;
-    height: 0.625rem;
-    background: var(--bg-surface-elevated);
-    border-radius: var(--radius-full);
+.root :global(#progressbar) li {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    flex: 1;
+    font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     transition: all var(--transition);
 }
 
-.root :global(.booking-progress-segments) li:global(.active) {
+.root :global(#progressbar) li::before {
+    content: '';
+    width: var(--progress-step-size);
+    height: var(--progress-step-size);
+    line-height: calc(var(--progress-step-size) - 2px);
+    display: block;
+    font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--bg-surface);
+    border: 2px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    margin: 0 auto 10px auto;
+    transition: all var(--transition);
+}
+
+.root :global(#progressbar) {
+    counter-reset: none;
+}
+
+.root :global(#progressbar) li:nth-child(1)::before {
+    content: '1';
+}
+
+.root :global(#progressbar) li:nth-child(2)::before {
+    content: '2';
+}
+
+.root :global(#progressbar) li:nth-child(3)::before {
+    content: '3';
+}
+
+.root :global(#progressbar) li:nth-child(4)::before {
+    content: '4';
+}
+
+.root :global(#progressbar) li:nth-child(5)::before {
+    content: '5';
+}
+
+.root :global(#progressbar) li:global(.active) {
+    color: #fff;
+}
+
+.root :global(#progressbar) li:global(.active)::before {
     background: var(--accent-red);
+    border-color: var(--accent-red);
+    color: #fff;
     box-shadow: 0 0 20px var(--accent-glow);
 }
 
-.root :global(.booking-progress-segments) li:global(.completed) {
+.root :global(#progressbar) li:global(.completed)::before {
+    content: '✓';
     background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #053523;
     box-shadow: 0 0 10px var(--accent-green);
 }
 
@@ -61,6 +121,25 @@
     --size: 0.4px;
 }
 
+.root :global(#progressbar) li {
+    min-width: 0;
+    font-size: clamp(0.4rem, 2.8vw, 0.8rem);
+    overflow-wrap: anywhere;
+}
+
+.root :global(#progressbar) li::before {
+    width: clamp(1.875rem, 5vw, 2.5rem);
+    height: clamp(1.875rem, 5vw, 2.5rem);
+    line-height: clamp(1.75rem, 4.75vw, 2.375rem);
+}
+
+.root :global(#progressbar)::before {
+    top: clamp(0.9375rem, 2.5vw, 1.25rem);
+    left: 10%;
+    right: 10%;
+}
+
+
 .root :global(.form-actions) {
     display: flex;
     justify-content: space-between;
@@ -71,6 +150,16 @@
 }
 
 @media (max-width: 1024px) {
+
+    .root :global(#progressbar) li {
+        font-size: 0.75rem;
+    }
+
+    .root :global(#progressbar) li::before {
+        width: 34px;
+        height: 34px;
+        line-height: 32px;
+    }
 
 }
 
