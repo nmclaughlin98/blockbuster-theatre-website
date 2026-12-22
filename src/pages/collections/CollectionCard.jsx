@@ -22,6 +22,7 @@ export function CollectionCard({ collection }) {
           collection={collection}
           className="collection-card-image"
           alt={`${collection.collectionName} collection artwork`}
+          loading="lazy"
         />
       </div>
       <div className="collection-card-content">

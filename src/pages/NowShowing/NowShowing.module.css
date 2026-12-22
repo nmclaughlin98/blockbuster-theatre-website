@@ -1,28 +1,4 @@
 /* Now Showing page styles, scoped to this page. */
-@keyframes now-showing-enter-left {
-    from {
-        opacity: 0;
-        transform: translateX(-0.75rem);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes now-showing-enter-right {
-    from {
-        opacity: 0;
-        transform: translateX(0.75rem);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
 .root :global(.genre-filter-container) {
     margin: 24px 0 36px 0;
     display: flex;
@@ -68,19 +44,39 @@
     display: none;
 }
 
-.root :global(.now-showing-view)[data-view='movies'] {
-    animation: now-showing-enter-left 0.28s ease-out both;
+.root :global(.now-showing-panels) {
+    position: relative;
+    overflow-x: hidden;
 }
 
-.root :global(.now-showing-view)[data-view='collections'] {
-    animation: now-showing-enter-right 0.28s ease-out both;
+.root :global(.now-showing-view) {
+    position: absolute;
+    inset: 0 0 auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-2.5rem);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 280ms;
+}
+
+.root :global(.now-showing-view)[data-panel='collections'] {
+    transform: translateX(2.5rem);
+}
+
+.root :global(.now-showing-view)[data-active='true'] {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    transition-delay: 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
 
     .root :global(.now-showing-view) {
-        animation: none;
         transition: none;
+        transform: none;
     }
 
 }

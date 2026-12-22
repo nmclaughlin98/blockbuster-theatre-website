@@ -356,7 +356,7 @@
   outline-offset: -3px;
 }
 
-.nowShowingSwitch[aria-pressed='true'] {
+.nowShowingSwitch[aria-selected='true'] {
   color: #fff;
 }
 

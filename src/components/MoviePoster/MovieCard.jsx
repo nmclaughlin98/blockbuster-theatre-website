@@ -7,7 +7,7 @@ import { Countdown } from '../CountdownClock/Countdown';
 import { movieSlug } from '../../utils/movie-id-utils';
 import styles from './MovieCard.module.css';
 
-export function MovieCard({ movie, comingSoon = false }) {
+export function MovieCard({ movie, comingSoon = false, loading }) {
     const fallbackPoster = asset('assets/images/logo/png/logo-full.png');
     const [imageFailed, setImageFailed] = useState(false);
     const isSlowConnection = useNetworkSpeed();
@@ -28,6 +28,7 @@ export function MovieCard({ movie, comingSoon = false }) {
                     srcSet={hasValidPoster ? getPosterSrcSet(movie.poster, isSlowConnection) : undefined}
                     sizes="(max-width: 480px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     alt={movie.title}
+                    loading={loading}
                     onError={() => setImageFailed(true)}
                 />
                 <div className={styles.overlay}>
