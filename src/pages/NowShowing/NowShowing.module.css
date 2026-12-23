@@ -46,7 +46,7 @@
 .root :global(.now-showing-panels) {
     padding-top: 20px;
     position: relative;
-    overflow: clip;
+    overflow-y: clip;
 }
 
 .root :global(.now-showing-view) {
