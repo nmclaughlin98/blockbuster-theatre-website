@@ -6,7 +6,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: min(100%, 28rem);
     gap: 0.25rem;
-    margin: 0 0 1.5rem;
     padding: 0.25rem;
     overflow: hidden;
     background: var(--bg-surface);
@@ -31,6 +30,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .switch button,
     .indicator {
         transition: none;
