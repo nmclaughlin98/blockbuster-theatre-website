@@ -43,10 +43,15 @@
     display: none;
 }
 
+.root :global(.now-showing-tab-shell) {
+    --tab-overflow-clearance: var(--layout-gap);
+    margin-inline: calc(var(--tab-overflow-clearance) * -1);
+    padding-inline: var(--tab-overflow-clearance);
+    overflow: clip;
+}
+
 .root :global(.now-showing-panels) {
-    padding-top: 20px;
     position: relative;
-    overflow-y: clip;
 }
 
 .root :global(.now-showing-view) {

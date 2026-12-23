@@ -141,51 +141,53 @@ export function NowShowing() {
                         </HeroButton>
                     )}
                 </SectionHeader>
-                <NowShowingSwitch current={view} onChange={changeView} onPrefetch={load} />
-                <div className="now-showing-panels">
-                    <div
-                        className="now-showing-view"
-                        data-panel="movies"
-                        data-active={view === 'movies'}
-                        id="now-showing-panel-movies"
-                        role="tabpanel"
-                        aria-labelledby="now-showing-tab-movies"
-                        aria-hidden={view !== 'movies'}
-                        inert={view !== 'movies'}
-                    >
-                        {(visited.movies || view === 'movies') && (data.movies.status === 'idle' || data.movies.status === 'loading'
-                            ? <div role="status" aria-label="Loading now showing movies" aria-busy="true"><MovieGridSkeleton count={24} /></div>
-                            : data.movies.error
-                            ? <p className="collection-message" role="alert">Movie listings are temporarily unavailable.</p>
-                            : <>
-                                <MovieFilters
-                                    genres={genres}
-                                    search={search}
-                                    sort={sort}
-                                    genre={genre}
-                                    onSearch={setSearch}
-                                    onSort={setSort}
-                                    onGenre={setGenre}
-                                />
-                                <MovieGrid movies={filtered} loading="lazy" />
-                            </>)}
-                    </div>
-                    <div
-                        className="now-showing-view"
-                        data-panel="collections"
-                        data-active={view === 'collections'}
-                        id="now-showing-panel-collections"
-                        role="tabpanel"
-                        aria-labelledby="now-showing-tab-collections"
-                        aria-hidden={view !== 'collections'}
-                        inert={view !== 'collections'}
-                    >
-                        {(visited.collections || view === 'collections') && <CollectionsView
-                            collections={data.collections.items}
-                            loading={data.collections.status === 'idle' || data.collections.status === 'loading'}
-                            error={data.collections.error}
-                            onRetry={() => load('collections', true)}
-                        />}
+                <div className="now-showing-tab-shell">
+                    <NowShowingSwitch current={view} onChange={changeView} onPrefetch={load} />
+                    <div className="now-showing-panels">
+                        <div
+                            className="now-showing-view"
+                            data-panel="movies"
+                            data-active={view === 'movies'}
+                            id="now-showing-panel-movies"
+                            role="tabpanel"
+                            aria-labelledby="now-showing-tab-movies"
+                            aria-hidden={view !== 'movies'}
+                            inert={view !== 'movies'}
+                        >
+                            {(visited.movies || view === 'movies') && (data.movies.status === 'idle' || data.movies.status === 'loading'
+                                ? <div role="status" aria-label="Loading now showing movies" aria-busy="true"><MovieGridSkeleton count={24} /></div>
+                                : data.movies.error
+                                    ? <p className="collection-message" role="alert">Movie listings are temporarily unavailable.</p>
+                                    : <>
+                                        <MovieFilters
+                                            genres={genres}
+                                            search={search}
+                                            sort={sort}
+                                            genre={genre}
+                                            onSearch={setSearch}
+                                            onSort={setSort}
+                                            onGenre={setGenre}
+                                        />
+                                        <MovieGrid movies={filtered} loading="lazy" />
+                                    </>)}
+                        </div>
+                        <div
+                            className="now-showing-view"
+                            data-panel="collections"
+                            data-active={view === 'collections'}
+                            id="now-showing-panel-collections"
+                            role="tabpanel"
+                            aria-labelledby="now-showing-tab-collections"
+                            aria-hidden={view !== 'collections'}
+                            inert={view !== 'collections'}
+                        >
+                            {(visited.collections || view === 'collections') && <CollectionsView
+                                collections={data.collections.items}
+                                loading={data.collections.status === 'idle' || data.collections.status === 'loading'}
+                                error={data.collections.error}
+                                onRetry={() => load('collections', true)}
+                            />}
+                        </div>
                     </div>
                 </div>
             </section>
