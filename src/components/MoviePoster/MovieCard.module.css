@@ -6,6 +6,14 @@
     container-type: inline-size;
 }
 
+.cardContainer {
+    min-width: 0;
+}
+
+.card {
+    aspect-ratio: 2 / 3;
+}
+
 .posterColumn {
     position: relative;
     background: var(--bg-card);
@@ -45,7 +53,8 @@
 
 .poster {
     width: 100%;
-    aspect-ratio: 2 / 3;
+    height: 100%;
+    min-height: 0;
     object-fit: cover;
     transition: transform var(--transition-smooth), filter var(--transition-smooth);
     touch-action: manipulation;

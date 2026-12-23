@@ -1,4 +1,4 @@
-.movieGrid {
+.grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(8.125rem, 38vw, 12.5rem)), 1fr));
     gap: clamp(0.8rem, 1.5vw, 1.3rem);
@@ -9,13 +9,13 @@
 }
 
 @media (min-width: 1920px) {
-    .movieGrid {
+    .grid {
         grid-template-columns: repeat(7, minmax(0, 1fr));
     }
 }
 
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) {
-    .movieGrid {
+    .grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }

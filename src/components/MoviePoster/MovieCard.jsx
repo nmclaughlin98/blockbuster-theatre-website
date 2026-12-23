@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { asset } from '../../components';
 import { getPosterSrc, getPosterSrcSet } from '../../utils/post-image-utils';
 import { useNetworkSpeed } from '../../utils/network-speed-utils';
-import { Countdown } from '../CountdownClock/Countdown';
 import { movieSlug } from '../../utils/movie-id-utils';
+import { PosterCard } from './PosterCard';
 import styles from './MovieCard.module.css';
 
 export function MovieCard({ movie, comingSoon = false, loading }) {
@@ -16,12 +15,11 @@ export function MovieCard({ movie, comingSoon = false, loading }) {
     const posterSrc = getPosterSrc(movie.poster, isSlowConnection) || fallbackPoster;
 
     return (
-        <div className={styles.posterCardContainer}>
-            <Link
-                className={styles.posterColumn}
-                to={`${comingSoon ? '/coming-soon' : '/movie'}/${encodeURIComponent(movieSlug(movie))}`}
-                aria-label={`View details for ${movie.title}`}
-            >
+        <PosterCard
+            variant="movie"
+            to={`${comingSoon ? '/coming-soon' : '/movie'}/${encodeURIComponent(movieSlug(movie))}`}
+            label={`View details for ${movie.title}`}
+        >
                 <img
                     className={styles.poster}
                     src={imageFailed ? fallbackPoster : posterSrc}
@@ -35,7 +33,6 @@ export function MovieCard({ movie, comingSoon = false, loading }) {
                     <div className={styles.overlayText}>{movie.title}</div>
                     <div className={styles.runtime}>{movie.runtime || 0} mins</div>
                 </div>
-            </Link>
-        </div>
+        </PosterCard>
     );
 }

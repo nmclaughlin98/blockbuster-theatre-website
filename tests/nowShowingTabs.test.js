@@ -96,6 +96,11 @@ test('prefetches after the initial load and preserves both panels, filters, and 
     const collectionsTab = app.container.querySelector('#now-showing-tab-collections');
     const moviesPanel = app.container.querySelector('#now-showing-panel-movies');
     const collectionsPanel = app.container.querySelector('#now-showing-panel-collections');
+    const tabShell = app.container.querySelector('.now-showing-tab-shell');
+    const panels = app.container.querySelector('.now-showing-panels');
+    assert.ok(tabShell.contains(app.container.querySelector('[role="tablist"]')));
+    assert.ok(panels.contains(moviesPanel));
+    assert.ok(panels.contains(collectionsPanel));
     assert.equal(collectionsPanel.hasAttribute('inert'), true);
     await app.resolve(0, movieResponse);
     assert.deepEqual(app.calls.map((call) => call.path), ['/movies', '/collections']);
