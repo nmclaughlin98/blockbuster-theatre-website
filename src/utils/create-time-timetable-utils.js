@@ -49,7 +49,7 @@ function addPageHeader(pdf, weekCommencing, layout) {
   pdf.setFont('helvetica', 'normal');
   pdf.setFontSize(9);
   pdf.setTextColor(...COLORS.muted);
-  pdf.text(`Week commencing ${weekCommencing}`, pageWidth - margin, 42, { align: 'right' });
+  pdf.text(`Schedule from ${weekCommencing}`, pageWidth - margin, 42, { align: 'right' });
 
   pdf.setDrawColor(...COLORS.gold);
   pdf.setLineWidth(2);

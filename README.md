@@ -78,9 +78,9 @@ The site is a single-page app using React Router. Movie detail pages use `/movie
 
 Collections are a section of Now Showing, available through a page-level switch. The browse view loads `GET /collections`; each card opens `/collection/{id}`, which calls `GET /collections/{id}` and displays movie summaries in API order.
 
-The booking flow loads typed movie and offer entries from `GET /film-selections?date=YYYY-MM-DD`, date-specific showtimes from `GET /movies/{id}?date=YYYY-MM-DD`, and server-owned ticket tiers from `GET /ticket-pricing`. The timetable combines date-specific movie lists for the next occurrence of each weekday, while the movie detail page loads schedules across the next seven days. Selecting a showtime carries its backend-generated `showtimeId`, date, and time into booking. Showtime records use `{ date, screen, time, showtimeId }`; offer overrides are requested for the selected date.
+The booking flow loads typed movie and offer entries from `GET /film-selections?date=YYYY-MM-DD`, date-specific showtimes from `GET /movies/{id}?date=YYYY-MM-DD`, and server-owned ticket tiers from `GET /ticket-pricing` with the selected date. The timetable and movie detail page use the dated registry screenings in movie responses for the next seven days; `/movies` itself does not accept a date filter. Selecting a showtime carries its backend-generated `showtimeId`, date, and time into booking. Showtime records use `{ date, screen, time, showtimeId }`; offer overrides are requested for the selected date.
 
-If film selections fail, the frontend falls back to available `GET /movies` records and reports that offer data is unavailable. Home-page offers come from `/film-selections`. Checkout sends the typed selection, date-derived weekday/time, and ticket quantities to `POST /checkout/validate`; the returned total is authoritative.
+If film selections fail, the frontend falls back to available `GET /movies` records and reports that offer data is unavailable. Home-page offers come from `/film-selections`. Checkout sends the typed selection, date, date-derived weekday, screening time and screen, and ticket quantities to `POST /checkout/validate`; the returned total is authoritative.
 
 ### Guest Booking and Account Conversion
 

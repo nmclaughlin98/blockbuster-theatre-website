@@ -17,7 +17,7 @@ test('confirms the backend booking reference and total when confirmation email f
 
   try {
     const { BookingConfirmation } = await vite.ssrLoadModule(
-      '/src/pages/booking/BookingConfirmation.jsx',
+      '/src/pages/Booking/BookingConfirmation.jsx',
     );
     const markup = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(BookingConfirmation, {
       movie: { title: 'Inception' },

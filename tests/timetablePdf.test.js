@@ -13,7 +13,7 @@ test('requires a preview tab instead of falling back to a download', async () =>
 
   try {
     const { openTimetablePdf } = await vite.ssrLoadModule(
-      '/src/pages/timetable/timetablePdf.js',
+      '/src/utils/create-time-timetable-utils.js',
     );
 
     assert.throws(
@@ -49,7 +49,7 @@ test('opens the generated PDF in the supplied preview tab', async () => {
 
   try {
     const { openTimetablePdf } = await vite.ssrLoadModule(
-      '/src/pages/timetable/timetablePdf.js',
+      '/src/utils/create-time-timetable-utils.js',
     );
     URL.createObjectURL = (blob) => {
       createdBlob = blob;

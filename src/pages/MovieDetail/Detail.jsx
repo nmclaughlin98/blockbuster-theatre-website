@@ -4,7 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Countdown, movieSlug } from '../../components/MoviePoster/index.js';
 import { asset, Layout, ShowtimeChip, TrailerModal } from '../../components';
 import { createBookingHref } from '../shared/showtimeNavigation';
-import { getUpcomingScreeningDates } from '../../api/booking-api.js';
+import { getUpcomingScreeningDates, isShowtimeIdForDate } from '../../api/booking-api.js';
 import { useMovieDetail } from './useMovieDetail';
 import { DetailSkeleton } from './DetailSkeleton';
 import { useConfig } from '../../context/ConfigContext';
@@ -78,23 +78,21 @@ function MovieHero({ movie }) {
     );
 }
 
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
-// Orders showtime entries starting from today's weekday and wrapping through the rest of the week.
-function sortShowtimesFromToday(showtimes) {
-    const todayIndex = new Date().getDay();
-    return Object.entries(showtimes || {}).sort(([dayA], [dayB]) => {
-        const offsetA = (WEEKDAYS.indexOf(dayA) - todayIndex + 7) % 7;
-        const offsetB = (WEEKDAYS.indexOf(dayB) - todayIndex + 7) % 7;
-        return offsetA - offsetB;
-    });
+function groupShowtimesByDate(showtimes) {
+    const groups = {};
+    for (const slots of Object.values(showtimes || {})) {
+        if (!Array.isArray(slots)) continue;
+        for (const slot of slots) {
+            if (!isShowtimeIdForDate(slot?.showtimeId, slot?.date)) continue;
+            (groups[slot.date] ||= []).push(slot);
+        }
+    }
+    return Object.entries(groups).sort(([first], [second]) => first.localeCompare(second));
 }
 
-function ShowtimeSchedule({ movie, selectedDay, selectedTime, onSelectTime, bookingHref }) {
+function ShowtimeSchedule({ showtimes, selectedShowtime, onSelectTime, bookingHref }) {
     const { config } = useConfig();
     const { bookingEnabled } = config.features;
-    const showtimes = sortShowtimesFromToday(movie.showtimes)
-        .filter(([, slots]) => Array.isArray(slots) && slots.length > 0);
 
     function handleDisabledBookingClick(event) {
         event.preventDefault();
@@ -106,18 +104,20 @@ function ShowtimeSchedule({ movie, selectedDay, selectedTime, onSelectTime, book
     return (
         <aside className="col col-1-3 showtimes-schedule">
             <h1>Show Times:</h1>
-            {showtimes.length > 0 ? showtimes.map(([day, times]) => (
-                <div className="showtime-day" key={day}>
-                    <h2 className="day-of-week">{day}</h2>
+            {showtimes.length > 0 ? showtimes.map(([date, times]) => (
+                <div className="showtime-day" key={date}>
+                    <h2 className="day-of-week">{new Intl.DateTimeFormat('en-GB', {
+                        weekday: 'long', timeZone: 'UTC',
+                    }).format(new Date(`${date}T00:00:00Z`))}</h2>
                     <div className="show-time-list">
-                        {(Array.isArray(times) ? times : []).map((slot) => (
+                        {times.map((slot) => (
                             <ShowtimeChip
                                 className="detail-showtime-chip"
-                                active={bookingEnabled && selectedDay === day && selectedTime === slot.time}
-                                key={`${slot.time}-${slot.screen}`}
+                                active={bookingEnabled && selectedShowtime?.showtimeId === slot.showtimeId}
+                                key={slot.showtimeId}
                                 onClick={() => (
                                     bookingEnabled
-                                        ? onSelectTime(day, slot.time, slot)
+                                        ? onSelectTime(slot)
                                         : window.dispatchEvent(new CustomEvent('blockbuster:toast', {
                                             detail: { message: 'Booking is currently disabled.', type: 'error' },
                                         }))
@@ -147,29 +147,14 @@ function MovieContent({ movie, comingSoon }) {
     const [selectedDate, setSelectedDate] = useState(() => query.get('date') || '');
     const [selectedShowtimeId, setSelectedShowtimeId] = useState(() => query.get('showtimeId') || '');
     const [trailerUrl, setTrailerUrl] = useState('');
-    const [selectedTime, setSelectedTime] = useState(
-        () => query.get('time') || '',
-    );
-    const [selectedDay, setSelectedDay] = useState(() => {
-        const requestedDay = query.get('day');
-        if (WEEKDAYS.includes(requestedDay)) return requestedDay;
-
-        const requestedTime = query.get('time');
-        if (!requestedTime) return '';
-        return Object.entries(movie.showtimes || {}).find(([, times]) => (
-            Array.isArray(times) && times.some((slot) => slot.time === requestedTime)
-        ))?.[0] || '';
-    });
+    const [selectedTime, setSelectedTime] = useState(() => query.get('time') || '');
     const movieIdentifier = movieSlug(movie);
     const movieBookingUrl = `/book-now?movie=${encodeURIComponent(movieIdentifier)}`;
-    const selectedShowtime = Object.entries(movie.showtimes || {}).flatMap(([day, slots]) => (
-        (Array.isArray(slots) ? slots : []).map((slot) => ({ ...slot, day }))
-    )).find((slot) => (
+    const showtimes = groupShowtimesByDate(movie.showtimes);
+    const selectedShowtime = showtimes.flatMap(([, slots]) => slots).find((slot) => (
         selectedShowtimeId
-            ? slot.showtimeId === selectedShowtimeId
-            : slot.time === selectedTime
-            && slot.day === selectedDay
-            && (!selectedDate || slot.date === selectedDate)
+            ? slot.showtimeId === selectedShowtimeId && (!selectedDate || slot.date === selectedDate)
+            : selectedDate && slot.date === selectedDate && slot.time === selectedTime
     ));
     const bookingHref = selectedShowtime
         ? createBookingHref(
@@ -185,9 +170,8 @@ function MovieContent({ movie, comingSoon }) {
         document.title = `Blockbuster Theatre - ${movie.title}`;
     }, [movie.title]);
 
-    function selectTime(day, time, showtime) {
-        setSelectedDay(day);
-        setSelectedTime(time);
+    function selectTime(showtime) {
+        setSelectedTime(showtime.time);
         setSelectedDate(showtime.date);
         setSelectedShowtimeId(showtime.showtimeId);
     }
@@ -242,9 +226,8 @@ function MovieContent({ movie, comingSoon }) {
                     </aside>
                 ) : (
                     <ShowtimeSchedule
-                        movie={movie}
-                        selectedDay={selectedDay}
-                        selectedTime={selectedTime}
+                        showtimes={showtimes}
+                        selectedShowtime={selectedShowtime}
                         onSelectTime={selectTime}
                         bookingHref={bookingHref}
                     />
