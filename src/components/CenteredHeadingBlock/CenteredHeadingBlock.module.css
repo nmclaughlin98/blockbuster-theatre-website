@@ -18,28 +18,6 @@
     pointer-events: none;
 }
 
-.banner>.title {
-    all: unset;
-    box-sizing: border-box;
-    display: block;
-    position: relative;
-    width: 100%;
-    margin: 0 0 8px;
-    color: #fff;
-    text-align: center;
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 5vw, 4rem);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-    background: linear-gradient(135deg, #fff 30%, #ffb0ba 55%, #ffd7d7 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
 .description {
     position: relative;
     margin: 0;
@@ -52,7 +30,4 @@
 }
 
 @media (max-width: 480px) {
-    .banner>.title {
-        font-size: clamp(1.65rem, 8vw, 2.5rem);
-    }
 }

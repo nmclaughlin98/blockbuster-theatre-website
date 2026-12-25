@@ -1,4 +1,4 @@
-/* Collection Detail page styles, scoped to this page. */
+/* Collection MovieDetail page styles, scoped to this page. */
 .root :global(.collection-movies),
 .root :global(.collection-empty-state) {
     padding: var(--section-space) var(--page-gutter-base);
@@ -7,6 +7,10 @@
 .root :global(.collection-content) {
     width: 100%;
     margin: 0 auto;
+}
+
+.backToCollectionsButton {
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .root :global(.collection-detail-image) {
@@ -43,24 +47,12 @@
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
 }
 
-.root :global(.collection-back-button) {
-    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-}
-
 .root :global(.collection-eyebrow) {
     margin-bottom: 0.5rem;
     color: #ff9aa7;
     font-family: var(--font-heading);
     font-size: 0.9rem;
     letter-spacing: 0.18em;
-    text-transform: uppercase;
-}
-
-.root :global(.collection-hero-content) h1 {
-    margin-bottom: 0.75rem;
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    line-height: 1.05;
     text-transform: uppercase;
 }
 
@@ -74,12 +66,6 @@
     min-height: 55vh;
     display: grid;
     align-items: center;
-}
-
-.root :global(.collection-empty-state) h1 {
-    margin-bottom: 0.75rem;
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3rem);
 }
 
 .root :global(.collection-empty-state) p {

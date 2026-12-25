@@ -1,34 +1,54 @@
 import { useEffect, useRef, useState } from 'react';
-import { asset } from '../../components';
+import { asset, HeroButton } from '../../components';
 import { getBookedSeatDetails, sortSeatIds } from '../../api/booking-api';
-import { BookingLoader, StepActions, StepHeader } from './BookingStepComponents';
+import { BookingLoader, BookingStepHeader, StepActions } from './BookingStepComponents';
+import { SeatSelectionStatus } from './SeatSelectionStatus';
+import styles from './SeatSelection.module.css';
 
 const accessibleSeats = new Set(['A1', 'A5', 'A6', 'A10']);
+const touchHoldDelay = 250;
+const clickSuppressionDelay = 700;
+const minimumDragDistance = 3;
 
 function preventSeatSelectionScroll(event) {
-  if (event.type !== 'wheel' || event.deltaY !== 0) {
+  if (event.deltaY !== 0) {
     event.preventDefault();
   }
 }
 
-function lockSeatSelectionScroll() {
-  window.addEventListener('wheel', preventSeatSelectionScroll, { passive: false });
-  window.addEventListener('touchmove', preventSeatSelectionScroll, { passive: false });
-  document.documentElement.classList.add('seat-selection-dragging');
+function preventTouchDragScroll(event) {
+  if (event.touches.length === 1 && event.cancelable) event.preventDefault();
+}
+
+function lockSeatSelectionScroll(pointerType) {
+  if (pointerType === 'touch') {
+    // touch-action is fixed at pointer-down, so an active hold must cancel touchmove instead.
+    window.addEventListener('touchmove', preventTouchDragScroll, { passive: false });
+  } else {
+    window.addEventListener('wheel', preventSeatSelectionScroll, { passive: false });
+    document.documentElement.classList.add('seat-selection-dragging');
+  }
 }
 
 function unlockSeatSelectionScroll() {
   window.removeEventListener('wheel', preventSeatSelectionScroll);
-  window.removeEventListener('touchmove', preventSeatSelectionScroll);
+  window.removeEventListener('touchmove', preventTouchDragScroll);
   document.documentElement.classList.remove('seat-selection-dragging');
 }
 
-export function SeatSelection({ initialData, onBack, onNext, onToast }) {
+export function SeatSelection({
+  initialData, onBack, onNext, onToast, skipGuestInfo = false,
+}) {
   const [selectedSeats, setSelectedSeats] = useState(() => sortSeatIds(initialData.seats || []));
   const [hoveredSeat, setHoveredSeat] = useState(null);
+  const [dragOriginSeatId, setDragOriginSeatId] = useState(null);
+  const [dragPreviewSeats, setDragPreviewSeats] = useState([]);
+  const isMultiRowDragActive = dragOriginSeatId !== null;
   const selectedSeatsRef = useRef(selectedSeats);
   const seatGridRef = useRef(null);
   const seatDragRef = useRef(null);
+  const suppressSeatClickRef = useRef(false);
+  const clickSuppressionTimerRef = useRef(null);
   const [refresh, setRefresh] = useState(0);
   const [bookedSeatState, setBookedSeatState] = useState({
     requestKey: '', bookedSeats: [], myBookedSeats: [], loading: false, error: null,
@@ -54,20 +74,28 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
     : null;
   const maxSeats = Object.values(initialData.tickets || {})
     .reduce((total, count) => total + count, 0);
-  const seatsRemaining = Math.max(maxSeats - selectedSeats.length, 0);
-  const seatsComplete = maxSeats > 0 && selectedSeats.length === maxSeats;
-  const seatsOverLimit = selectedSeats.length > maxSeats;
-  const selectionStatus = maxSeats === 0
-    ? 'Choose ticket quantities before selecting seats.'
-    : seatsOverLimit
-      ? `Remove ${selectedSeats.length - maxSeats} seat${selectedSeats.length - maxSeats === 1 ? '' : 's'} to continue.`
-      : seatsComplete
-        ? `✓ ${selectedSeats.length} of ${maxSeats} seat${maxSeats === 1 ? '' : 's'} selected`
-        : `Please select ${seatsRemaining} more seat${seatsRemaining === 1 ? '' : 's'}`;
+  const maxSeatsRef = useRef(maxSeats);
+  useEffect(() => {
+    maxSeatsRef.current = maxSeats;
+  }, [maxSeats]);
 
-  useEffect(() => () => {
-    seatDragRef.current = null;
-    unlockSeatSelectionScroll();
+  useEffect(() => {
+    function cancelPendingHoldOnScroll() {
+      const drag = seatDragRef.current;
+      if (drag?.pointerType !== 'touch' || drag.active) return;
+      clearTimeout(drag.timer);
+      seatDragRef.current = null;
+      suppressSeatClickRef.current = true;
+    }
+
+    window.addEventListener('scroll', cancelPendingHoldOnScroll, true);
+    return () => {
+      window.removeEventListener('scroll', cancelPendingHoldOnScroll, true);
+      if (seatDragRef.current?.timer) clearTimeout(seatDragRef.current.timer);
+      clearTimeout(clickSuppressionTimerRef.current);
+      seatDragRef.current = null;
+      unlockSeatSelectionScroll();
+    };
   }, []);
 
   useEffect(() => {
@@ -127,7 +155,7 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
     const currentSeats = selectedSeatsRef.current;
     const isSelected = currentSeats.includes(seatId);
     if (isSelected === shouldSelect) return true;
-    if (shouldSelect && currentSeats.length >= maxSeats) return false;
+    if (shouldSelect && currentSeats.length >= maxSeatsRef.current) return false;
 
     const nextSeats = shouldSelect
       ? sortSeatIds([...currentSeats, seatId])
@@ -140,29 +168,86 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
   function toggleSeat(seatId) {
     const shouldSelect = !selectedSeatsRef.current.includes(seatId);
     if (!setSeatSelected(seatId, shouldSelect) && shouldSelect
-      && selectedSeatsRef.current.length >= maxSeats) {
+      && selectedSeatsRef.current.length >= maxSeatsRef.current) {
       onToast('Maximum number of seats selected.');
-      seatDragRef.current.limitNotified = true;
     }
   }
 
-  function startSeatDrag(seatId, event) {
-    if (!event.isPrimary || event.button !== 0) return;
+  function updateSeatDuringDrag(drag, seatId) {
+    const wasSelected = selectedSeatsRef.current.includes(seatId);
+    const updated = setSeatSelected(seatId, drag.shouldSelect);
+    if (updated && drag.shouldSelect && !wasSelected) {
+      setDragPreviewSeats((seats) => [...seats, seatId]);
+    }
+    return updated;
+  }
 
-    const shouldSelect = !selectedSeatsRef.current.includes(seatId);
-    seatDragRef.current = {
+  function seatAtPoint(x, y) {
+    const seat = document.elementFromPoint(x, y)?.closest('button[data-seat-id]');
+    if (!seat || !seatGridRef.current?.contains(seat)) return null;
+    const bounds = seat.getBoundingClientRect();
+    return x > bounds.left && x < bounds.right && y > bounds.top && y < bounds.bottom
+      ? seat
+      : null;
+  }
+
+  function activateSeatDrag(drag) {
+    if (seatDragRef.current !== drag) return false;
+    if (drag.timer) clearTimeout(drag.timer);
+    drag.timer = null;
+    const shouldSelect = !selectedSeatsRef.current.includes(drag.seatId);
+    if (drag.pointerType === 'touch' && shouldSelect && selectedSeatsRef.current.length >= maxSeatsRef.current) {
+      return false;
+    }
+    drag.active = true;
+    drag.shouldSelect = shouldSelect;
+    suppressSeatClickRef.current = true;
+    setHoveredSeat(null);
+    lockSeatSelectionScroll(drag.pointerType);
+
+    if (!updateSeatDuringDrag(drag, drag.seatId) && drag.shouldSelect
+      && selectedSeatsRef.current.length >= maxSeatsRef.current) {
+      onToast('Maximum number of seats selected.');
+      drag.limitNotified = true;
+    }
+    return true;
+  }
+
+  function startSeatDrag(event) {
+    if (!event.isPrimary || event.button !== 0 || !['mouse', 'pen', 'touch'].includes(event.pointerType)) return;
+    if (seatDragRef.current) return;
+    const seat = seatAtPoint(event.clientX, event.clientY);
+    if (!seat || seat.disabled) return;
+    const seatId = seat.dataset.seatId;
+
+    const drag = {
       pointerId: event.pointerId,
-      shouldSelect,
+      pointerType: event.pointerType,
+      seatId,
+      seat,
+      startX: event.clientX,
+      startY: event.clientY,
+      lastX: event.clientX,
+      lastY: event.clientY,
+      active: false,
+      hasDragIntent: false,
+      timer: null,
+      shouldSelect: false,
       visitedSeats: new Set([seatId]),
       limitNotified: false,
     };
-    setHoveredSeat(null);
-    event.currentTarget.setPointerCapture(event.pointerId);
-    lockSeatSelectionScroll();
-
-    if (!setSeatSelected(seatId, shouldSelect) && shouldSelect
-      && selectedSeatsRef.current.length >= maxSeats) {
-      onToast('Maximum number of seats selected.');
+    seatDragRef.current = drag;
+    if (event.pointerType === 'touch') {
+      if (selectedSeatsRef.current.length < maxSeatsRef.current || selectedSeatsRef.current.includes(seatId)) {
+        drag.timer = setTimeout(() => {
+          if (seatAtPoint(drag.lastX, drag.lastY) === drag.seat && activateSeatDrag(drag)) {
+            setDragOriginSeatId(drag.seatId);
+          }
+        }, touchHoldDelay);
+      }
+    } else {
+      seat.setPointerCapture(event.pointerId);
+      activateSeatDrag(drag);
     }
   }
 
@@ -170,28 +255,74 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
     const drag = seatDragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
 
-    const element = document.elementFromPoint(event.clientX, event.clientY);
-    const seatButton = element?.closest('button[data-seat-id]');
-    if (!seatButton || !seatGridRef.current?.contains(seatButton)) return;
-
-    const seatId = seatButton.dataset.seatId;
-    if (!seatId || drag.visitedSeats.has(seatId)) return;
-    drag.visitedSeats.add(seatId);
-    if (seatButton.disabled) return;
-
-    if (!setSeatSelected(seatId, drag.shouldSelect)
-      && drag.shouldSelect
-      && selectedSeatsRef.current.length >= maxSeats
-      && !drag.limitNotified) {
-      onToast('Maximum number of seats selected.');
-      drag.limitNotified = true;
+    if (!drag.active) {
+      drag.lastX = event.clientX;
+      drag.lastY = event.clientY;
+      return;
     }
+
+    let startingDrag = false;
+    if (!drag.hasDragIntent) {
+      const seat = seatAtPoint(event.clientX, event.clientY);
+      const originBounds = drag.seat.getBoundingClientRect();
+      const horizontalTravel = Math.abs(event.clientX - drag.startX);
+      const verticalTravel = Math.abs(event.clientY - drag.startY);
+      if (!seat || seat === drag.seat
+        || seat.closest('.seat-row') !== drag.seat.closest('.seat-row')
+        || horizontalTravel <= minimumDragDistance || horizontalTravel <= verticalTravel
+        || (event.clientX >= originBounds.left && event.clientX <= originBounds.right)) {
+        drag.lastX = event.clientX;
+        drag.lastY = event.clientY;
+        return;
+      }
+      drag.hasDragIntent = true;
+      startingDrag = true;
+    }
+
+    const dx = event.clientX - drag.lastX;
+    const dy = event.clientY - drag.lastY;
+    // Sample active touch paths so fast drags do not skip seats.
+    const steps = drag.pointerType === 'touch' ? Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 8)) : 1;
+    for (let step = 1; step <= steps; step += 1) {
+      const seatButton = seatAtPoint(drag.lastX + dx * step / steps, drag.lastY + dy * step / steps);
+      if (!seatButton) continue;
+      if (startingDrag && seatButton.closest('.seat-row') !== drag.seat.closest('.seat-row')) continue;
+
+      const seatId = seatButton.dataset.seatId;
+      if (!seatId || drag.visitedSeats.has(seatId)) continue;
+      drag.visitedSeats.add(seatId);
+      if (seatButton.disabled) continue;
+
+      if (!updateSeatDuringDrag(drag, seatId)
+        && drag.shouldSelect
+        && selectedSeatsRef.current.length >= maxSeatsRef.current
+        && !drag.limitNotified) {
+        onToast('Maximum number of seats selected.');
+        drag.limitNotified = true;
+      }
+    }
+    drag.lastX = event.clientX;
+    drag.lastY = event.clientY;
   }
 
   function finishSeatDrag(event) {
-    if (seatDragRef.current?.pointerId === event.pointerId) {
+    const drag = seatDragRef.current;
+    if (drag?.pointerId === event.pointerId) {
+      if (drag.timer) clearTimeout(drag.timer);
       seatDragRef.current = null;
+      if (event.type === 'pointerup' && drag.pointerType === 'touch' && !drag.active
+        && seatAtPoint(event.clientX, event.clientY) === drag.seat) {
+        toggleSeat(drag.seatId);
+      }
+      if (drag.active && drag.shouldSelect) setDragPreviewSeats([]);
+      if (drag.pointerType === 'touch') setDragOriginSeatId(null);
       unlockSeatSelectionScroll();
+    }
+    if (event.type !== 'lostpointercapture' && suppressSeatClickRef.current) {
+      clearTimeout(clickSuppressionTimerRef.current);
+      clickSuppressionTimerRef.current = setTimeout(() => {
+        suppressSeatClickRef.current = false;
+      }, clickSuppressionDelay);
     }
   }
 
@@ -208,30 +339,31 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
   }
 
   return (
-    <fieldset className="active" data-step="1">
-      <StepHeader
-        title="Step 2: Choose Your Seats"
-        description={(
-          <span
-            className={`seat-selection-status${seatsComplete ? ' seat-selection-status--complete' : ''}${seatsOverLimit ? ' seat-selection-status--warning' : ''}`}
-            role="status"
-            aria-live="polite"
-          >
-            {selectionStatus}
-          </span>
-        )}
+    <fieldset className={`active ${styles.root}`} data-step="1">
+      <BookingStepHeader
+        title="Choose Your Seats"
+        description={
+          'Reserve the best seats in the house with our interactive seat picker.'
+        }
+        currentStep={1}
+        skipGuestInfo={skipGuestInfo}
+      />
+      <SeatSelectionStatus
+        selectedCount={selectedSeats.length}
+        maxSeats={maxSeats}
+        isMultiRowDragActive={isMultiRowDragActive}
       />
       {bookedSeatsLoading && <BookingLoader>Checking seat availability...</BookingLoader>}
       {bookedSeatsError && (
         <div className="form-notice" role="alert">
           <p>Could not load seat availability: {bookedSeatsError}</p>
-          <button
-            className="form-button previous"
+          <HeroButton
+            variant={['primary', 'previous']}
             type="button"
             onClick={() => setRefresh((current) => current + 1)}
           >
             Retry
-          </button>
+          </HeroButton>
         </div>
       )}
       <div className="seating-plan">
@@ -259,10 +391,19 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
           className="seat-grid"
           aria-label="Cinema seating plan"
           ref={seatGridRef}
+          onPointerDownCapture={(event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            clearTimeout(clickSuppressionTimerRef.current);
+            suppressSeatClickRef.current = true;
+          }}
+          onPointerDown={startSeatDrag}
           onPointerMove={continueSeatDrag}
           onPointerUp={finishSeatDrag}
           onPointerCancel={finishSeatDrag}
           onLostPointerCapture={finishSeatDrag}
+          onContextMenu={(event) => {
+            if (seatDragRef.current?.pointerType === 'touch' && seatDragRef.current.active) event.preventDefault();
+          }}
         >
           {Array.from({ length: 7 }, (_, rowIndex) => {
             const row = String.fromCharCode(65 + rowIndex);
@@ -284,16 +425,24 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
                       onPointerLeave={() => setHoveredSeat(null)}
                     >
                       {row !== 'G' && seatIndex === 5 && <span className="seat seat-spacer" aria-hidden="true" />}
-                      <button
-                        className={`seat ${isAccessible ? 'seat-accessible' : ''} ${isBooked ? 'booked-seat' : ''} ${isMyBookedSeat ? 'my-booked-seat' : ''} ${isSelected ? 'selected-seat' : ''}`}
+                      <HeroButton
+                        variant="seatControl"
+                        className={`${isAccessible ? 'seat-accessible' : ''} ${isBooked ? 'booked-seat' : ''} ${isMyBookedSeat ? 'my-booked-seat' : ''} ${isSelected ? 'selected-seat' : ''}`}
                         type="button"
                         data-seat-id={seatId}
+                        data-drag-origin={dragOriginSeatId === seatId ? 'true' : undefined}
+                        data-drag-preview={isSelected && dragPreviewSeats.includes(seatId) ? 'true' : undefined}
                         disabled={isBooked || bookedSeatsLoading || Boolean(bookedSeatsError)}
                         aria-label={`Seat ${seatId}${isAccessible ? ', accessible' : ''}${isMyBookedSeat ? ', in your booking' : isBooked ? ', booked' : ''}${isSelected ? ', selected' : ''}`}
                         aria-pressed={isSelected}
-                        onPointerDown={(event) => startSeatDrag(seatId, event)}
-                        onClick={(event) => {
-                          if (event.detail === 0) toggleSeat(seatId);
+                        onClick={() => {
+                          const suppressClick = suppressSeatClickRef.current;
+                          suppressSeatClickRef.current = false;
+                          clearTimeout(clickSuppressionTimerRef.current);
+                          if (!suppressClick) toggleSeat(seatId);
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' || event.key === ' ') suppressSeatClickRef.current = false;
                         }}
                         onFocus={(event) => {
                           const bounds = event.currentTarget.getBoundingClientRect();
@@ -302,7 +451,7 @@ export function SeatSelection({ initialData, onBack, onNext, onToast }) {
                         onBlur={() => setHoveredSeat(null)}
                       >
                         {isAccessible && <img src={asset('assets/images/icons/accessible.png')} alt="" className="seat-accessible-icon" />}
-                      </button>
+                      </HeroButton>
                     </span>
                   );
                 })}

@@ -1,51 +1,11 @@
-.root :global(.btn-secondary) {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    color: #fff;
-    border: 1px solid var(--border-subtle);
-}
-
-.root :global(.btn-secondary):hover {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
-}
-
 .root :global(.movie-section-header) {
     align-items: flex-start;
     flex-wrap: nowrap;
 }
 
-.root :global(.movie-section-header)>h1 {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin: 0;
-    align-self: stretch;
-}
-
 .root :global(.movie-section-header)>a {
     flex: 0 0 auto;
     white-space: nowrap;
-}
-
-.root :global(.offers)>h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 3.5vw, 2.7rem);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.root :global(.offers)>h1::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 0.85em;
-    background: var(--accent-red);
-    border-radius: var(--radius-full);
 }
 
 .root :global(.offers-grid),
@@ -76,10 +36,5 @@
 }
 
 @media (max-width: 530px) {
-
-    .root :global(.offers)>h1 {
-        line-height: 1.0;
-        font-size: clamp(1.2rem, 6.7vw, 2rem);
-    }
 
 }

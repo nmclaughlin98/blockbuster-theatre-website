@@ -13,10 +13,10 @@ function mockFetch(handler) {
 const collectionResponse = {
   collection: {
     collectionId: '8706524',
-    name: 'Example Collection',
+    collectionName: 'Example Collection',
     description: 'A group of films.',
     posterUrl: '',
-    backdropUrl: '',
+    heroImageUrl: '',
     movieIds: ['22', '11'],
   },
   movies: [
@@ -29,19 +29,19 @@ test('loads collection cards from the collection index in API order', async () =
   const collections = [
     {
       collectionId: '12',
-      name: 'First Collection',
+      collectionName: 'First Collection',
       description: 'First description.',
       posterUrl: '',
-      backdropUrl: '',
+      heroImageUrl: '',
       movieCount: 3,
       lastUpdated: '2026-10-17T00:00:00.000Z',
     },
     {
       collectionId: '34',
-      name: 'Second Collection',
+      collectionName: 'Second Collection',
       description: 'Second description.',
       posterUrl: 'https://example.test/poster.jpg',
-      backdropUrl: 'https://example.test/backdrop.jpg',
+      heroImageUrl: 'https://example.test/hero.jpg',
       movieCount: 0,
     },
   ];
@@ -65,10 +65,10 @@ test('rejects malformed collection index data and surfaces list API errors', asy
     new Response(JSON.stringify({
       collections: [{
         collectionId: '12',
-        name: 'Missing count',
+        collectionName: 'Missing count',
         description: '',
         posterUrl: '',
-        backdropUrl: '',
+        heroImageUrl: '',
       }],
     })),
     new Response(JSON.stringify({ message: 'Unable to retrieve collections.' }), { status: 500 }),
@@ -143,6 +143,26 @@ test('rejects non-numeric IDs without making a request', async () => {
     assert.equal(requestCount, 0);
   } finally {
     restoreFetch();
+  }
+});
+
+test('logs thrown errors without logging potentially sensitive API messages', async () => {
+  const originalConsoleError = console.error;
+  const loggedMessages = [];
+  console.error = (message) => loggedMessages.push(message);
+  const restoreFetch = mockFetch(async () => new Response(
+    JSON.stringify({ message: 'Sensitive backend detail' }),
+    { status: 500 },
+  ));
+
+  try {
+    await assert.rejects(getCollections(), /Sensitive backend detail/);
+    assert.deepEqual(loggedMessages, ['Collections request failed (500).']);
+    await assert.rejects(getCollection('not-an-id'), /numeric collection ID/);
+    assert.equal(loggedMessages[1], 'A numeric collection ID is required.');
+  } finally {
+    restoreFetch();
+    console.error = originalConsoleError;
   }
 });
 

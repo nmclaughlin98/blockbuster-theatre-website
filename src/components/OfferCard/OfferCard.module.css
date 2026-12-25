@@ -26,16 +26,31 @@
     transition: opacity var(--transition);
 }
 
-.card:hover,
-.card:focus-visible {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .card:where(:not(:disabled)):hover {
+        transform: translateY(-2px);
+        background: var(--bg-card-hover);
+        border-color: var(--border-highlight);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+.card:where(:not(:disabled)):focus-visible,
+.card:where(:not(:disabled)):active {
     transform: translateY(-2px);
     background: var(--bg-card-hover);
     border-color: var(--border-highlight);
     box-shadow: var(--shadow-md);
 }
 
-.card:hover::before,
-.card:focus-visible::before {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .card:where(:not(:disabled)):hover::before {
+        opacity: 1;
+    }
+}
+
+.card:where(:not(:disabled)):focus-visible::before,
+.card:where(:not(:disabled)):active::before {
     opacity: 1;
 }
 
@@ -48,8 +63,17 @@
     transition: color var(--transition), transform var(--transition);
 }
 
-.card:hover .chevron,
-.card:focus-visible .chevron {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .card:where(:not(:disabled)):hover .chevron {
+        background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transform: scale(2);
+    }
+}
+
+.card:where(:not(:disabled)):focus-visible .chevron,
+.card:where(:not(:disabled)):active .chevron {
     background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -83,16 +107,6 @@
     flex: 1 1 auto;
     min-width: 0;
     text-align: left;
-}
-
-.title {
-    font-family: var(--font-heading);
-    font-size: clamp(1.2rem, 1.8vw, 2rem);
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.2;
-    margin: 0 0 clamp(8px, 1vw, 12px);
-    margin-bottom: clamp(0.8rem, 2vw, 3rem);
 }
 
 .description {

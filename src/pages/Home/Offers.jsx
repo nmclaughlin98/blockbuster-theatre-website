@@ -39,7 +39,7 @@ export function Offers({ movies = [] }) {
 
   return (
     <section className="offers">
-      <SectionHeader title="Special Offers" />
+      <SectionHeader title="Special Offers" headingVariant="homeOfferTitle" />
       <div className="offers-grid">
         {visibleOffers.map(({ offer, featuredMovie }) => {
           return (

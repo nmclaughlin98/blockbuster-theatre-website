@@ -1,8 +1,8 @@
-export function CollectionArtwork({ collection, className, alt }) {
-  const imageUrl = collection.backdropUrl || collection.posterUrl;
+export function CollectionArtwork({ collection, className, alt, loading }) {
+  const imageUrl = collection.heroImageUrl || collection.posterUrl;
   if (!imageUrl) return null;
 
-  const fallbackUrl = collection.backdropUrl && collection.posterUrl
+  const fallbackUrl = collection.heroImageUrl && collection.posterUrl
     ? collection.posterUrl
     : '';
 
@@ -15,5 +15,5 @@ export function CollectionArtwork({ collection, className, alt }) {
     }
   }
 
-  return <img className={className} src={imageUrl} alt={alt} onError={handleError} />;
+  return <img className={className} src={imageUrl} alt={alt} loading={loading} onError={handleError} />;
 }

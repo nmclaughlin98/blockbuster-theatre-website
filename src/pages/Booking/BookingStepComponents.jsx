@@ -1,28 +1,52 @@
-import { DirectionalButton } from '../../components';
+import { HeroButton, Heading } from '../../components';
+import styles from './BookingPage.module.css';
 
-const steps = ['Tickets', 'Select Seats', 'Guest Info', 'Review', 'Confirmed'];
+const steps = ['Tickets', 'Seats', 'Guest Info', 'Review', 'Confirmed'];
 
-export function ProgressBar({ currentStep: rawStep, skipGuestInfo = false }) {
+export function ProgressBar({ rawStep, skipGuestInfo = false }) {
   const visibleSteps = skipGuestInfo ? steps.filter((label) => label !== 'Guest Info') : steps;
   const currentStep = skipGuestInfo && rawStep > 2 ? rawStep - 1 : rawStep;
 
+
   return (
-    <ol id="progressbar" aria-label="Booking progress">
-      {visibleSteps.map((label, index) => (
-        <li
-          className={`${index <= currentStep ? 'active' : ''} ${index < currentStep || (index === currentStep && currentStep === visibleSteps.length - 1) ? 'completed' : ''
-            }`}
-          key={label}
-        >
-          {label}
-        </li>
-      ))}
-    </ol>
+    <div id="progressbar" className={styles.progress}>
+      <ol className={styles.progressSegments} aria-label="Booking progress">
+        {visibleSteps.map((label, index) => (
+          <li
+            aria-label={`${index + 1}. ${label}${skipGuestInfo && index === 2 ? ' (provided by your account)' : ''}`}
+            aria-current={index === currentStep ? 'step' : undefined}
+            className={[
+              styles.progressStep,
+              index === currentStep && styles.progressActive,
+              index < currentStep && styles.progressCompleted,
+            ].filter(Boolean).join(' ')}
+            key={label}
+          >
+            <span className={styles.progressBar} aria-hidden="true" />
+            <span className={styles.progressLabel}>{index + 1}. {label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
 export function StepHeader({ title, description }) {
-  return <div className="step-header"><h2>{title}</h2><p>{description}</p></div>;
+  return <div className="step-header"><Heading level={2} variant="bookingStepTitle">{title}</Heading>
+    <p>{description}</p></div>
+
+    ;
+}
+
+export function BookingStepHeader({
+  title, description, currentStep, skipGuestInfo = false,
+}) {
+  return (
+    <>
+      <StepHeader title={title} description={description} />
+      <ProgressBar rawStep={currentStep} skipGuestInfo={skipGuestInfo} />
+    </>
+  );
 }
 
 export function BookingLoader({ children, className = 'booking-loading' }) {
@@ -37,8 +61,8 @@ export function BookingLoader({ children, className = 'booking-loading' }) {
 export function StepActions({ onBack, onContinue, continueLabel, continueDisabled = false }) {
   return (
     <div className="form-actions">
-      <DirectionalButton className="form-button previous" direction="previous" onClick={onBack}>Back</DirectionalButton>
-      <DirectionalButton className="form-button" direction="next" onClick={onContinue} disabled={continueDisabled}>{continueLabel}</DirectionalButton>
+      <HeroButton variant={['primary', 'bookingAction']} direction="previous" onClick={onBack}>Back</HeroButton>
+      <HeroButton variant={['primary', 'bookingAction']} direction="next" onClick={onContinue} disabled={continueDisabled}>{continueLabel}</HeroButton>
     </div>
   );
 }

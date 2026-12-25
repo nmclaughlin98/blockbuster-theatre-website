@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { HeroButton } from '../HeroButtons/HeroButton';
+import { Heading } from '../headings';
 import './StatusScreen.css';
 
 const STATUS_CONTENT = {
@@ -47,18 +49,21 @@ export function StatusScreen({ mode = 'maintenance', message, onRetry }) {
                     </span>
                 )}
 
-                <h1 className="status-screen__title">{content.title}</h1>
+                <Heading level={1} variant="statusScreenTitle">
+                    {content.title}
+                </Heading>
                 <p className="status-screen__message">{message || content.defaultMessage}</p>
 
                 {content.showRetry && onRetry && (
-                    <button
+                    <HeroButton
+                        variant="statusRetry"
                         type="button"
                         className="status-screen__retry-btn"
                         onClick={handleRetry}
                         disabled={isRetrying}
                     >
                         {isRetrying ? 'Checking...' : 'Try Again'}
-                    </button>
+                    </HeroButton>
                 )}
             </div>
         </main>

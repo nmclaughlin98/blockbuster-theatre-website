@@ -5,18 +5,3 @@
         width: 100%;
     }
 }
-
-@media (max-width: 650px) {
-
-    .btn,
-    .button,
-    .form-button {
-        font-size: clamp(0.8rem, 3.7vw, 1rem);
-    }
-}
-
-@media (max-width: 480px) {
-    select {
-        font-size: 1rem;
-    }
-}

@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { StepActions, StepHeader } from './BookingStepComponents';
+import { Input } from '../../components';
+import { BookingStepHeader, StepActions } from './BookingStepComponents';
+import styles from './GuestDetails.module.css';
 
 const emptyCustomer = { firstName: '', surname: '', email: '' };
 
@@ -33,12 +35,17 @@ export function GuestDetails({ initialData, onBack, onNext, onToast }) {
   }
 
   return (
-    <fieldset className="active guest-details-form" data-step="2">
-      <StepHeader title="Step 3: Guest Details" description="Enter the name and email address for your booking confirmation." />
+    <fieldset className={`active guest-details-form ${styles.root}`} data-step="2">
+      <BookingStepHeader
+        title="Guest Details"
+        description="Enter the name and email address for your booking confirmation."
+        currentStep={2}
+      />
       <div className="guest-name-grid">
         <div className="form-group">
           <label htmlFor="guest-first-name">First Name</label>
-          <input
+          <Input
+            variant={['bookingControl', showErrors && !firstNameValid && 'bookingInvalid']}
             type="text"
             id="guest-first-name"
             value={customer.firstName}
@@ -53,7 +60,8 @@ export function GuestDetails({ initialData, onBack, onNext, onToast }) {
         </div>
         <div className="form-group">
           <label htmlFor="guest-surname">Surname</label>
-          <input
+          <Input
+            variant={['bookingControl', showErrors && !surnameValid && 'bookingInvalid']}
             type="text"
             id="guest-surname"
             value={customer.surname}
@@ -69,7 +77,8 @@ export function GuestDetails({ initialData, onBack, onNext, onToast }) {
       </div>
       <div className="form-group">
         <label htmlFor="guest-email">Email Address</label>
-        <input
+        <Input
+          variant={['bookingControl', showErrors && !emailValid && 'bookingInvalid']}
           id="guest-email"
           type="email"
           value={customer.email}

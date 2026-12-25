@@ -1,13 +1,14 @@
 import { SkeletonBlock } from '../../components/SkeletonBlock/SkeletonBlock';
+import { Heading } from '../../components/headings';
 import styles from '../shared/PageSkeletons.module.css';
 
-export function DetailSkeleton({ comingSoon }) {
+export function MovieDetailSkeleton({ comingSoon }) {
   return (
     <div role="status" aria-label="Loading movie details" aria-busy="true">
       <section className="movie-still" aria-hidden="true">
         <SkeletonBlock className={`still ${styles.detailHeroArtwork}`} />
         <div className="movie-detail-caption">
-          <h1><SkeletonBlock className={styles.detailTitle} /></h1>
+          <Heading level={1}><SkeletonBlock className={styles.detailTitle} /></Heading>
           <div className={`rating-container ${styles.ratingPlaceholder}`}>
             <SkeletonBlock className={styles.ratingBadge} />
             <SkeletonBlock className={styles.runtimePlaceholder} />
@@ -21,7 +22,7 @@ export function DetailSkeleton({ comingSoon }) {
       </section>
       <section className="movie-page" aria-hidden="true">
         <div className="col-no-border col-2-3">
-          <h2><SkeletonBlock className={styles.detailSubheading} /></h2>
+          <Heading level={2}><SkeletonBlock className={styles.detailSubheading} /></Heading>
           <div id="movie-synopsis" className={styles.synopsisLines}>
             <SkeletonBlock className={styles.synopsisLine} />
             <SkeletonBlock className={`${styles.synopsisLine} ${styles.synopsisLineShort}`} />
@@ -32,7 +33,7 @@ export function DetailSkeleton({ comingSoon }) {
         </div>
         {comingSoon ? (
           <aside className="col col-1-3">
-            <h1><SkeletonBlock className={styles.asideHeading} /></h1>
+            <Heading level={1}><SkeletonBlock className={styles.asideHeading} /></Heading>
             <div className="countdown-timer detail-countdown">
               {Array.from({ length: 4 }, (_, index) => (
                 <span className="countdown-unit" key={index}>
@@ -44,10 +45,10 @@ export function DetailSkeleton({ comingSoon }) {
           </aside>
         ) : (
           <aside className="col col-1-3 showtimes-schedule">
-            <h1><SkeletonBlock className={styles.asideHeading} /></h1>
+            <Heading level={1}><SkeletonBlock className={styles.asideHeading} /></Heading>
             {Array.from({ length: 3 }, (_, dayIndex) => (
               <div className="showtime-day" key={dayIndex}>
-                <h2 className="day-of-week"><SkeletonBlock className={styles.dayLabel} /></h2>
+                <Heading level={2} variant="movieDetailScheduleDay"><SkeletonBlock className={styles.dayLabel} /></Heading>
                 <div className="show-time-list">
                   {Array.from({ length: 4 }, (_, timeIndex) => (
                     <SkeletonBlock

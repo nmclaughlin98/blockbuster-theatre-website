@@ -1,12 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { asset, DirectionalButton, TicketPass } from '../../components';
+import {
+  asset,
+  HeroButton,
+  Heading,
+  Input,
+  TicketPass,
+} from '../../components';
 import {
   convertGuestAccount,
   getApiErrorMessage,
   sortSeatIds,
 } from '../../api/booking-api';
 import { StepHeader } from './BookingStepComponents';
+import styles from './BookingConfirmation.module.css';
 
 const walletPassesEnabled = import.meta.env.VITE_ENABLE_WALLET_PASSES === 'true';
 const walletPassApiUrl = import.meta.env.VITE_WALLET_PASS_API_URL?.trim()
@@ -162,7 +169,7 @@ export function BookingConfirmation({
   }
 
   return (
-    <fieldset className="active" data-step="4">
+    <fieldset className={`active ${styles.root}`} data-step="4">
       <StepHeader
         title="Booking Confirmed!"
         description={bookingDetails.confirmationEmailSent
@@ -182,30 +189,30 @@ export function BookingConfirmation({
         total={totalAmount}
       />
       <div className="wallet-pass-actions">
-        <button
-          className="wallet-badge-btn"
+        <HeroButton
+          variant={['walletBadge', 'walletBadgeGroup']}
           type="button"
           aria-label="Add booking to Apple Wallet"
           disabled={walletLoading}
           onClick={() => createWalletPass('apple')}
         >
           <img src={asset('assets/images/icons/add-to-apple-wallet.svg')} alt="Add to Apple Wallet" />
-        </button>
-        <button
-          className="wallet-badge-btn"
+        </HeroButton>
+        <HeroButton
+          variant={['walletBadge', 'walletBadgeGroup']}
           type="button"
           aria-label="Add booking to Google Wallet"
           disabled={walletLoading}
           onClick={() => createWalletPass('google')}
         >
           <img src={asset('assets/images/icons/add-to-google-wallet.svg')} alt="Add to Google Wallet" />
-        </button>
+        </HeroButton>
       </div>
       {conversionTokenAvailable && !conversionState.dismissed && (
         <section className="guest-conversion-card" aria-labelledby="guest-conversion-title">
           {conversionState.complete ? (
             <div role="status">
-              <h2 id="guest-conversion-title">Account created</h2>
+              <Heading level={2} id="guest-conversion-title">Account created</Heading>
               <p>Your booking is now connected to the account for {convertedAccount.email}.</p>
             </div>
           ) : (
@@ -216,9 +223,9 @@ export function BookingConfirmation({
               />
               <div className="form-group">
                 <label htmlFor="guest-account-password">Password</label>
-                <input
+                <Input
+                  variant="bookingControl"
                   id="guest-account-password"
-                  className="form-control"
                   type="password"
                   autoComplete="new-password"
                   minLength={8}
@@ -229,9 +236,9 @@ export function BookingConfirmation({
               </div>
               <div className="form-group">
                 <label htmlFor="guest-account-confirm-password">Confirm Password</label>
-                <input
+                <Input
+                  variant="bookingControl"
                   id="guest-account-confirm-password"
-                  className="form-control"
                   type="password"
                   autoComplete="new-password"
                   minLength={8}
@@ -245,30 +252,30 @@ export function BookingConfirmation({
               )}
               {conversionState.error && <p className="form-notice" role="alert">{conversionState.error}</p>}
               <div className="form-actions">
-                <DirectionalButton
-                  className="form-button previous"
+                <HeroButton
+                  variant={['primary', 'bookingAction']}
                   direction="previous"
                   onClick={() => setConversionState((current) => ({ ...current, dismissed: true }))}
                   disabled={conversionState.loading}
                 >
                   Maybe later
-                </DirectionalButton>
-                <DirectionalButton
-                  className="form-button"
+                </HeroButton>
+                <HeroButton
+                  variant={['primary', 'bookingAction']}
                   direction="next"
                   onClick={createAccount}
                   disabled={conversionState.loading || password.length < 8 || password !== confirmPassword}
                 >
                   {conversionState.loading ? 'Creating account...' : 'Create Account'}
-                </DirectionalButton>
+                </HeroButton>
               </div>
             </>
           )}
         </section>
       )}
-      <DirectionalButton as={Link} className="form-button previous home" to="/" direction="previous">
+      <HeroButton as={Link} variant={['primary', 'bookingAction']} to="/" direction="previous">
         Back to Home
-      </DirectionalButton>
+      </HeroButton>
     </fieldset>
   );
 }

@@ -25,7 +25,6 @@ const vite = await createServer({
 });
 const { Account } = await vite.ssrLoadModule('/src/pages/account/Account.jsx');
 const { ConfigProvider } = await vite.ssrLoadModule('/src/context/ConfigContext.jsx');
-const { TicketDownloadButton } = await vite.ssrLoadModule('/src/components/TicketDownloadButton/TicketDownloadButton.jsx');
 const { Header } = await vite.ssrLoadModule('/src/components/Header/Header.jsx');
 const { UserAvatar } = await vite.ssrLoadModule('/src/components/UserAvatar/UserAvatar.jsx');
 const { getAccountBookings } = await vite.ssrLoadModule('/src/pages/shared/bookingApi.js');
@@ -442,20 +441,23 @@ test('shows download actions only for upcoming bookings', async () => {
   await page.unmount();
 });
 
-test('reusable download button passes its booking and reports failures', async () => {
+test('download HeroButton passes its booking and reports failures', async () => {
   const booking = makeBooking('selected', '2099-01-01', '10:00');
   let rejectDownload;
   let attempts = 0;
-  const page = await render(TicketDownloadButton, {
-    booking,
-    download: (selected) => {
+  const page = await render(Account, {
+    authClient: { fetchAuthSession: async () => session },
+    loadBookings: async () => [booking],
+    downloadTicketFile: (selected) => {
       assert.equal(selected, booking);
       attempts += 1;
       if (attempts === 2) return Promise.resolve();
       return new Promise((_resolve, reject) => { rejectDownload = reject; });
     },
   });
-  const button = page.container.querySelector('button');
+  const button = [...page.container.querySelectorAll('button')]
+    .find((candidate) => candidate.textContent === 'Download ticket');
+  assert.ok(button);
   await act(async () => button.click());
   assert.equal(button.disabled, true);
   assert.match(button.textContent, /Downloading/);

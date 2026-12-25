@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { asset } from '../../components';
+import { Heading } from '../headings';
 import { getPosterSrc, getPosterSrcSet } from '../../utils/post-image-utils';
 import styles from './OfferCard.module.css';
 
@@ -29,7 +30,7 @@ export function OfferCard({ offer, featuredMovie, isSlowConnection }) {
         />
       )}
       <div className={styles.details}>
-        <h2 className={styles.title}>{displayLabel}</h2>
+        <Heading level={2} variant="offerTitle">{displayLabel}</Heading>
         {featuredMovie && (
           <p className={`${styles.description} ${styles.featuredMovie}`}>
             Featuring: {featuredMovie.title}

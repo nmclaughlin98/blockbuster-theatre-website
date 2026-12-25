@@ -30,7 +30,14 @@
     transition: color var(--transition);
 }
 
-.secondaryNav ul li a:hover {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .secondaryNav ul li a:where(:not(:disabled)):hover {
+        color: var(--accent-red);
+    }
+}
+
+.secondaryNav ul li a:where(:not(:disabled)):focus-visible,
+.secondaryNav ul li a:where(:not(:disabled)):active {
     color: var(--accent-red);
 }
 

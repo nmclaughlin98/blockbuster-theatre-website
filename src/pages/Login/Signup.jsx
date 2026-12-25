@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cognitoAuth } from '../../auth/cognitoAuth';
-import { Layout } from '../../components';
+import { AuthCard, HeroButton, Form, Input, Layout } from '../../components';
 import { Toast } from '../../components/Toast/Toast';
 import { useToast } from '../../components/Toast/useToast';
 import styles from './Signup.module.css';
@@ -45,8 +45,8 @@ function PasswordField({
     <div className={styles.field}>
       <label htmlFor={id}>{label}</label>
       <div className={styles.passwordInput}>
-        <input
-          className={styles.input}
+        <Input
+          variant={['authInput', 'authPasswordInput']}
           id={id}
           type={isVisible ? 'text' : 'password'}
           name={name}
@@ -55,8 +55,8 @@ function PasswordField({
           required
           disabled={disabled}
         />
-        <button
-          className={styles.passwordToggle}
+        <HeroButton
+          variant="passwordToggle"
           type="button"
           aria-label={isVisible ? 'Hide password' : 'Show password'}
           aria-pressed={isVisible}
@@ -68,7 +68,7 @@ function PasswordField({
             <circle cx="12" cy="12" r="2.75" />
             {isVisible && <path d="m3 3 18 18" />}
           </svg>
-        </button>
+        </HeroButton>
       </div>
     </div>
   );
@@ -174,22 +174,21 @@ export function Signup({ authClient = cognitoAuth } = {}) {
   const togglePasswordVisibility = () => setIsPasswordVisible((visible) => !visible);
 
   return (
-    <Layout className={styles.root} current="login">
-      <section className={styles.page} aria-labelledby="signup-heading">
-        <div className={styles.card}>
-          <h1 className={styles.title} id="signup-heading">Create your account</h1>
-          <p className={styles.description}>
-            {statusMessage || 'Sign up for your Blockbuster Theatre account.'}
-          </p>
+    <Layout current="login">
+      <AuthCard
+        headingId="signup-heading"
+        title="Create your account"
+        description={statusMessage || 'Sign up for your Blockbuster Theatre account.'}
+      >
 
           {isComplete ? (
-            <Link className={styles.submit} to="/login">Go to Log In</Link>
+            <HeroButton as={Link} variant="authSubmit" to="/login">Go to Log In</HeroButton>
           ) : isConfirmationRequired ? (
-            <form className={styles.form} onSubmit={handleConfirmation} aria-busy={isLoading}>
+            <Form variant="authForm" onSubmit={handleConfirmation} aria-busy={isLoading}>
               <div className={styles.field}>
                 <label htmlFor="signup-confirmation-code">Confirmation code</label>
-                <input
-                  className={styles.input}
+                <Input
+                  variant="authInput"
                   id="signup-confirmation-code"
                   type="text"
                   name="confirmationCode"
@@ -200,17 +199,17 @@ export function Signup({ authClient = cognitoAuth } = {}) {
                   disabled={isLoading}
                 />
               </div>
-              <button className={styles.submit} type="submit" disabled={isLoading}>
+              <HeroButton variant="authSubmit" type="submit" disabled={isLoading}>
                 {isLoading ? 'Confirming...' : 'Confirm email'}
-              </button>
-            </form>
+              </HeroButton>
+            </Form>
           ) : (
-            <form className={styles.form} autoComplete="on" onSubmit={handleSignup} aria-busy={isLoading}>
+            <Form variant="authForm" autoComplete="on" onSubmit={handleSignup} aria-busy={isLoading}>
               <div className={styles.nameFields}>
                 <div className={styles.field}>
                   <label htmlFor="signup-first-name">First name</label>
-                  <input
-                    className={styles.input}
+                  <Input
+                    variant="authInput"
                     id="signup-first-name"
                     type="text"
                     name="firstName"
@@ -222,8 +221,8 @@ export function Signup({ authClient = cognitoAuth } = {}) {
                 </div>
                 <div className={styles.field}>
                   <label htmlFor="signup-last-name">Last name</label>
-                  <input
-                    className={styles.input}
+                  <Input
+                    variant="authInput"
                     id="signup-last-name"
                     type="text"
                     name="lastName"
@@ -236,8 +235,8 @@ export function Signup({ authClient = cognitoAuth } = {}) {
               </div>
               <div className={styles.field}>
                 <label htmlFor="signup-email">Email address</label>
-                <input
-                  className={styles.input}
+                <Input
+                  variant="authInput"
                   id="signup-email"
                   type="email"
                   name="email"
@@ -256,10 +255,10 @@ export function Signup({ authClient = cognitoAuth } = {}) {
                 onToggleVisibility={togglePasswordVisibility}
                 disabled={isLoading}
               />
-              <button className={styles.submit} type="submit" disabled={isLoading}>
+              <HeroButton variant="authSubmit" type="submit" disabled={isLoading}>
                 {isLoading ? 'Creating account...' : 'Create account'}
-              </button>
-            </form>
+              </HeroButton>
+            </Form>
           )}
 
           {!isComplete && (
@@ -268,13 +267,12 @@ export function Signup({ authClient = cognitoAuth } = {}) {
               <Link className={styles.loginLink} to="/login">Log in</Link>
             </p>
           )}
-        </div>
-        <Toast
-          message={toast.message}
-          type={toast.type}
-          onDismiss={() => setToastMessage('')}
-        />
-      </section>
+      </AuthCard>
+      <Toast
+        message={toast.message}
+        type={toast.type}
+        onDismiss={() => setToastMessage('')}
+      />
     </Layout>
   );
 }

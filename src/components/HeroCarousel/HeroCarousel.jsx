@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { movieId, movieSlug } from '../MoviePoster';
-import { DirectionalButton, TrailerModal } from '../../components';
+import { HeroButton, Heading, TrailerModal } from '../../components';
 import styles from './HeroCarousel.module.css';
 
 const canHover = () =>
@@ -89,13 +89,20 @@ export function HeroCarousel({ movies }) {
                                     isActive && styles.activeIndicator,
                                     isActive && paused && styles.pausedIndicator,
                                 ].filter(Boolean).join(' ')}
-                                onClick={(e) => handleBlurClick(e, () => changeSlide(itemIndex, itemIndex > index ? 'right' : 'left'))}
                                 onAnimationEnd={() => {
                                     if (isActive) {
                                         changeSlide((index + 1) % movies.length, 'right');
                                     }
                                 }}
-                            />
+                            >
+                                <button
+                                    className={styles.indicatorButton}
+                                    type="button"
+                                    aria-label={`Go to slide ${itemIndex + 1}: ${item.title}`}
+                                    aria-current={isActive ? 'true' : undefined}
+                                    onClick={() => changeSlide(itemIndex, itemIndex > index ? 'right' : 'left')}
+                                />
+                            </li>
                         );
                     })}
                 </ol>
@@ -130,44 +137,46 @@ export function HeroCarousel({ movies }) {
                     <div className={styles.overlay} aria-hidden="true" />
                     {activeMovie && (
                         <div key={movieId(activeMovie)} className={styles.caption}>
-                            <h2>{activeMovie.title}</h2>
+                            <Heading level={2} variant="heroCarouselTitle">{activeMovie.title}</Heading>
                             <p>{activeMovie.tagline}</p>
                             <div className={styles.actions}>
-                                <Link
-                                    className="button"
+                                <HeroButton
+                                    as={Link}
+                                    variant={['primary', 'heroCarouselAction']}
                                     to={`/book-now?movie=${encodeURIComponent(movieSlug(activeMovie))}`}
                                     onClick={(e) => e.currentTarget.blur()}
                                 >
                                     Book Tickets
-                                </Link>
+                                </HeroButton>
                                 {activeMovie.trailer && (
-                                    <button
+                                    <HeroButton
+                                        variant={['primary', 'glass', 'heroCarouselAction']}
                                         type="button"
-                                        className={`button ${styles.btnSecondary}`}
                                         onClick={(e) => handleBlurClick(e, () => setTrailerUrl(activeMovie.trailer))}
                                     >
                                         Watch Trailer
-                                    </button>
+                                    </HeroButton>
                                 )}
-                                <Link
-                                    className="button btn-glass"
+                                <HeroButton
+                                    as={Link}
+                                    variant={['primary', 'glass', 'heroCarouselAction']}
                                     to={`/movie/${encodeURIComponent(movieSlug(activeMovie))}`}
                                     onClick={(e) => e.currentTarget.blur()}
                                 >
                                     More Info
-                                </Link>
+                                </HeroButton>
                             </div>
                         </div>
                     )}
                 </div>
-                <DirectionalButton
+                <HeroButton
                     className={`${styles.control} ${styles.controlLeft}`}
                     direction="previous"
                     iconOnly
                     aria-label="Previous slide"
                     onClick={(e) => handleBlurClick(e, () => changeSlide((index - 1 + movies.length) % movies.length, 'left'))}
                 />
-                <DirectionalButton
+                <HeroButton
                     className={`${styles.control} ${styles.controlRight}`}
                     direction="next"
                     iconOnly

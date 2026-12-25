@@ -1,32 +1,26 @@
-import { Link } from 'react-router-dom';
 import { CollectionArtwork } from './CollectionArtwork';
-
-function formatLastUpdated(value) {
-  if (!value) return null;
-
-  return new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(new Date(value));
-}
+import { Heading } from '../../components';
+import { PosterCard } from '../../components/MoviePoster/PosterCard';
 
 export function CollectionCard({ collection }) {
-  const lastUpdated = formatLastUpdated(collection.lastUpdated);
-
   return (
-    <Link
-      className="collection-card"
+    <PosterCard
+      variant="collection"
       to={`/collection/${encodeURIComponent(collection.collectionId)}`}
-      aria-label={`View ${collection.collectionName} collection`}
+      label={`View ${collection.collectionName} collection`}
     >
       <div className="collection-card-artwork">
         <CollectionArtwork
           collection={collection}
           className="collection-card-image"
           alt={`${collection.collectionName} collection artwork`}
+          loading="lazy"
         />
       </div>
       <div className="collection-card-content">
-        <h2>{collection.collectionName}</h2>
+        <Heading level={2} variant="collectionCardTitle">{collection.collectionName}</Heading>
         <p>{collection.description || 'Description unavailable.'}</p>
       </div>
-    </Link>
+    </PosterCard>
   );
 }

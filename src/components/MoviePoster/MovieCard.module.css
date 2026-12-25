@@ -6,6 +6,14 @@
     container-type: inline-size;
 }
 
+.cardContainer {
+    min-width: 0;
+}
+
+.card {
+    aspect-ratio: 2 / 3;
+}
+
 .posterColumn {
     position: relative;
     background: var(--bg-card);
@@ -17,33 +25,36 @@
     flex-direction: column;
 }
 
-:global(html[data-pointer="fine"]) .posterCardContainer:hover .posterColumn,
-:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .posterColumn {
-    transform: translateY(-8px);
+@media (any-hover: hover) and (any-pointer: fine) {
+    .posterCardContainer:hover .posterColumn {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
+        border-color: var(--border-accent);
+        filter: brightness(0.9);
+    }
+}
+
+.posterColumn:focus-visible,
+.posterColumn:active {
+    transform: translateY(-4px) scale(1.02);
     box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
     border-color: var(--border-accent);
-    border-width: 1px;
-    color: inherit;
-    transform: scale(1.05);
     filter: brightness(0.9);
 }
 
-:global(html[data-pointer="fine"]) .posterCardContainer:active .posterColumn,
-:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .posterColumn {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-lg), 0 0 30px rgba(255, 51, 75, 0.2);
-    border-color: var(--border-accent);
-    border-width: 1px;
-    color: inherit;
-    transform: scale(1.05);
-    filter: brightness(0.9);
-    transition-duration: 0.2s;
+.posterColumn:focus-visible {
+    outline: 2px solid var(--accent-red);
+    outline-offset: 3px;
+}
 
+.posterColumn:active {
+    transition-duration: 0.2s;
 }
 
 .poster {
     width: 100%;
-    aspect-ratio: 2 / 3;
+    height: 100%;
+    min-height: 0;
     object-fit: cover;
     transition: transform var(--transition-smooth), filter var(--transition-smooth);
     touch-action: manipulation;
@@ -92,25 +103,28 @@
     z-index: 1;
 }
 
-:global(html[data-pointer="fine"]) .posterCardContainer:hover .overlay::before,
-:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .overlay::before {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .posterCardContainer:hover .overlay::before {
+        opacity: 0;
+    }
+
+    .posterCardContainer:hover .overlay::after {
+        opacity: 1;
+    }
+}
+
+.posterColumn:focus-visible .overlay::before,
+.posterColumn:active .overlay::before {
     opacity: 0;
 }
 
-:global(html[data-pointer="fine"]) .posterCardContainer:hover .overlay::after,
-:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .overlay::after {
+.posterColumn:focus-visible .overlay::after,
+.posterColumn:active .overlay::after {
     opacity: 1;
 }
 
-:global(html[data-pointer="fine"]) .posterCardContainer:active .overlay::before,
-:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .overlay::before {
-    opacity: 0;
-    transition-duration: 0.2s;
-}
-
-:global(html[data-pointer="fine"]) .posterCardContainer:active .overlay::after,
-:global(html[data-pointer="fine"]) .posterCardContainer:focus-within .overlay::after {
-    opacity: 1;
+.posterColumn:active .overlay::before,
+.posterColumn:active .overlay::after {
     transition-duration: 0.2s;
 }
 
@@ -120,7 +134,7 @@
     font-weight: 700;
     color: #fff;
     line-height: 1.2;
-    margin-bottom: 5px;
+    padding: 5px 0;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -151,8 +165,16 @@
     margin: 12px 0;
 }
 
-.posterCardContainer:hover .rating,
-.posterCardContainer:focus-within .rating {
+@media (any-hover: hover) and (any-pointer: fine) {
+    .posterCardContainer:where(:not(:disabled)):hover .rating {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+.posterCardContainer:where(:not(:disabled)):focus-within .rating,
+.posterCardContainer:where(:not(:disabled)):active .rating {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);

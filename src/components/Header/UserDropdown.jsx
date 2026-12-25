@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { COGNITO_AUTH_STATE_CHANGE_EVENT } from '../../auth/cognitoAuth';
+import { HeroButton } from '../HeroButtons/HeroButton';
 import { UserAvatar } from '../UserAvatar/UserAvatar';
 import { NavAccountIcon } from '../UserAvatar/NavAccountIcon';
 import styles from './UserDropdown.module.css';
@@ -101,9 +102,10 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
 
     return (
         <div className={`${styles.userMenu} ${mobile ? styles.mobile : ''}`} ref={menuRef}>
-            <button
+            <HeroButton
+                variant="userMenuTrigger"
                 type="button"
-                className={`${styles.avatarTrigger} ${mobile ? styles.mobileTrigger : ''} ${menuOpen ? styles.open : ''}`}
+                className={[mobile ? styles.mobileTrigger : '', menuOpen ? 'menu-open' : ''].filter(Boolean).join(' ')}
                 ref={triggerRef}
                 aria-label={`Open account menu for ${account.displayName || 'signed-in user'}`}
                 aria-haspopup="menu"
@@ -118,19 +120,19 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
                             size="nav"
                             className={styles.mobileAvatar}
                         />
-                        <svg className={styles.chevron} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                        <svg className={`${styles.chevron} ${menuOpen ? styles.rotated : ''}`} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
                             <path d="m5 7.5 5 5 5-5" />
                         </svg>
                     </>
                 ) : (
                     <>
                         <NavAccountIcon className={styles.navIcon} />
-                        <svg className={styles.chevron} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                        <svg className={`${styles.chevron} ${menuOpen ? styles.rotated : ''}`} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
                             <path d="m5 7.5 5 5 5-5" />
                         </svg>
                     </>
                 )}
-            </button>
+            </HeroButton>
             {menuMounted && (
                 <div
                     className={`${styles.dropdown} ${menuClosing ? styles.closing : ''}`}
@@ -140,7 +142,7 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
                 >
                     {account.isAuthenticated ? (
                         <>
-                            <div className={styles.header}>
+                            <div className={styles['dropdown-header']}>
                                 <strong>{account.displayName || 'Name unavailable'}</strong>
                                 <span>{account.email ? account.email.toLowerCase() : 'Email unavailable'}</span>
                             </div>
@@ -148,16 +150,16 @@ export function UserDropdown({ account, authClient, mobile = false, onMenuOpenCh
                             <Link className={`${styles.dropdownLink} ${isBookingsCurrent ? styles.currentPage : ''}`} to="/account?tab=bookings" role="menuitem" aria-current={isBookingsCurrent ? 'page' : undefined} onClick={closeMenu}>My Bookings</Link>
                             <Link className={`${styles.dropdownLink} ${isSettingsCurrent ? styles.currentPage : ''}`} to="/account?tab=settings" role="menuitem" aria-current={isSettingsCurrent ? 'page' : undefined} onClick={closeMenu}>Account Settings</Link>
                             {signOutError && <p className={styles.signOutError} role="alert">{signOutError}</p>}
-                            <button
+                            <HeroButton
+                                variant="userMenuSignOut"
                                 type="button"
                                 role="menuitem"
-                                className={styles.signOut}
                                 onClick={handleSignOut}
                                 disabled={signingOut}
                             >
                                 <span>{signingOut ? 'Signing Out...' : 'Sign Out'}</span>
                                 <span className={styles.signOutIcon} aria-hidden="true">logout</span>
-                            </button>
+                            </HeroButton>
                         </>
                     ) : (
                         <>

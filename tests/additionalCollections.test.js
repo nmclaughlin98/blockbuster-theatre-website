@@ -6,10 +6,10 @@ function collectionResponse(collectionId, isActive) {
   return {
     collection: {
       collectionId,
-      name: `Collection ${collectionId}`,
+      collectionName: `Collection ${collectionId}`,
       description: '',
       posterUrl: '',
-      backdropUrl: '',
+      heroImageUrl: '',
       ...(isActive === undefined ? {} : { isActive }),
       movieIds: [],
     },
@@ -17,11 +17,27 @@ function collectionResponse(collectionId, isActive) {
   };
 }
 
+function collectionIndexResponse(collectionIds) {
+  return new Response(JSON.stringify({
+    collections: collectionIds.map((collectionId) => ({
+      collectionId,
+      collectionName: `Collection ${collectionId}`,
+      description: '',
+      posterUrl: '',
+      heroImageUrl: '',
+      movieCount: 0,
+    })),
+  }));
+}
+
 test('loads at most three active additional collections in configured order', async () => {
   const originalFetch = globalThis.fetch;
   const requestedIds = [];
   globalThis.fetch = async (url) => {
-    const collectionId = new URL(url).pathname.split('/').at(-1);
+    const { pathname } = new URL(url);
+    if (pathname === '/collections') return collectionIndexResponse(['1', '2', '3', '4', '5', '6']);
+
+    const collectionId = pathname.split('/').at(-1);
     requestedIds.push(collectionId);
     const activeStates = {
       1: false,
@@ -56,7 +72,13 @@ test('starts all additional collection requests before any response resolves', a
   const requestedIds = [];
   const resolveRequests = new Map();
   globalThis.fetch = (url) => new Promise((resolve) => {
-    const collectionId = new URL(url).pathname.split('/').at(-1);
+    const { pathname } = new URL(url);
+    if (pathname === '/collections') {
+      resolve(collectionIndexResponse(['8706566', '8706524']));
+      return;
+    }
+
+    const collectionId = pathname.split('/').at(-1);
     requestedIds.push(collectionId);
     resolveRequests.set(collectionId, resolve);
   });
@@ -66,6 +88,7 @@ test('starts all additional collection requests before any response resolves', a
       ['8706566', '8706524'],
       new AbortController().signal,
     );
+    await new Promise((resolve) => setTimeout(resolve, 0));
     assert.deepEqual(requestedIds, ['8706566', '8706524']);
 
     resolveRequests.get('8706524')(new Response(JSON.stringify(collectionResponse('8706524'))));

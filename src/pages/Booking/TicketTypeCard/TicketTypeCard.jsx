@@ -1,4 +1,5 @@
 import styles from './TicketTypeCard.module.css';
+import { HeroButton } from '../../../components';
 
 export function TicketTypeCard({
   id,
@@ -34,25 +35,25 @@ export function TicketTypeCard({
         </p>
       </div>
       <div className={styles.stepper} role="group" aria-label={`${title} ticket quantity`}>
-        <button
-          className={styles.stepperButton}
+        <HeroButton
+          variant="ticketStepper"
           type="button"
           aria-label={`Decrease ${title} tickets`}
           disabled={quantity <= min}
           onClick={() => onDecrement(id)}
         >
           −
-        </button>
+        </HeroButton>
         <span className={styles.quantity} aria-live="polite">{quantity}</span>
-        <button
-          className={styles.stepperButton}
+        <HeroButton
+          variant="ticketStepper"
           type="button"
           aria-label={`Increase ${title} tickets`}
           disabled={max != null && quantity >= max}
           onClick={() => onIncrement(id)}
         >
           +
-        </button>
+        </HeroButton>
       </div>
     </article>
   );

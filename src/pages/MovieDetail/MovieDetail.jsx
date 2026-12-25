@@ -1,12 +1,20 @@
-import styles from './Detail.module.css';
+import styles from './MovieDetail.module.css';
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Countdown, movieSlug } from '../../components/MoviePoster/index.js';
-import { asset, Layout, ShowtimeChip, TrailerModal } from '../../components';
+import {
+    asset,
+    HeroButton,
+    Heading,
+    Layout,
+    SectionHeader,
+    ShowtimeChip,
+    TrailerModal,
+} from '../../components';
 import { createBookingHref } from '../shared/showtimeNavigation';
 import { getUpcomingScreeningDates, isShowtimeIdForDate } from '../../api/booking-api.js';
 import { useMovieDetail } from './useMovieDetail';
-import { DetailSkeleton } from './DetailSkeleton';
+import { MovieDetailSkeleton } from './MovieDetailSkeleton.jsx';
 import { useConfig } from '../../context/ConfigContext';
 
 function formatPeople(people) {
@@ -57,7 +65,7 @@ function MovieHero({ movie }) {
                 alt={movie.title ? `${movie.title} Hero Still` : ''}
             />
             <div className="movie-detail-caption">
-                <h1>{movie.title}</h1>
+                <Heading level={1} variant="movieDetailTitle">{movie.title}</Heading>
                 <div className="rating-container">
                     {rating && (
                         <img className="rating-movies" src={asset(`assets/images/ratings/${rating}.svg`)}
@@ -130,14 +138,15 @@ function ShowtimeSchedule({ showtimes, selectedShowtime, onSelectTime, bookingHr
                 </div>
             )) : <p>No showtimes available.</p>}
             <br />
-            <Link
-                className="form-button book-now-button"
+            <HeroButton
+                as={Link}
+                variant={['primary', 'movieDetailBookNow']}
                 to={bookingHref}
                 aria-disabled={!bookingEnabled}
                 onClick={!bookingEnabled ? handleDisabledBookingClick : undefined}
             >
                 Book Now
-            </Link>
+            </HeroButton>
         </aside>
     );
 }
@@ -181,7 +190,7 @@ function MovieContent({ movie, comingSoon }) {
             <MovieHero movie={movie} />
             <section className="movie-page">
                 <div className="col-no-border col-2-3">
-                    <h2>Synopsis</h2>
+                    <SectionHeader title="Synopsis" headingLevel={2} />
                     <div id="movie-synopsis">
                         {synopsis.length > 0
                             ? synopsis.map((paragraph, index) => <p
@@ -202,13 +211,13 @@ function MovieContent({ movie, comingSoon }) {
                                     allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                                     allowFullScreen
                                 />
-                                <button
-                                    className={styles.trailerLaunchButton}
+                                <HeroButton
+                                    variant="movieTrailerLaunch"
                                     type="button"
                                     aria-label={`Watch ${movie.title} trailer`}
                                     onClick={() => setTrailerUrl(movie.trailer)}
                                 >
-                                </button>
+                                </HeroButton>
                             </div>
                         ) : (
                             <img
@@ -221,7 +230,7 @@ function MovieContent({ movie, comingSoon }) {
                 </div>
                 {comingSoon ? (
                     <aside className="col col-1-3">
-                        <h1>Coming Soon:</h1>
+                        <Heading level={1} variant="movieDetailScheduleTitle">Coming Soon:</Heading>
                         <Countdown movie={movie} className="detail-countdown" />
                     </aside>
                 ) : (
@@ -242,7 +251,7 @@ function MovieContent({ movie, comingSoon }) {
     );
 }
 
-export function Detail({ comingSoon = false }) {
+export function MovieDetail({ comingSoon = false }) {
     const { slug = '' } = useParams();
     const [screeningDates] = useState(() => getUpcomingScreeningDates());
     const { movie, loading, error } = useMovieDetail(slug, screeningDates);
@@ -250,7 +259,7 @@ export function Detail({ comingSoon = false }) {
     if (loading) {
         return (
             <Layout className={styles.root} loading>
-                <DetailSkeleton comingSoon={comingSoon} />
+                <MovieDetailSkeleton comingSoon={comingSoon} />
             </Layout>
         );
     }
