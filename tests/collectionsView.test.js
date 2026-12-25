@@ -43,6 +43,8 @@ test('shows collections unless they are explicitly inactive', async (t) => {
           posterUrl: 'https://example.com/collection.jpg', heroImageUrl: '',
         } }),
         createElement(MovieCard, { movie: { title: 'Future Film' }, comingSoon: true }),
+        createElement(MovieCard, { movie: { title: 'Zero Runtime', runtime: 0 } }),
+        createElement(MovieCard, { movie: { title: 'Null Runtime', runtime: null } }),
       ));
       const dom = new JSDOM(markup);
       const document = dom.window.document;
@@ -53,6 +55,9 @@ test('shows collections unless they are explicitly inactive', async (t) => {
       assert.equal(collection.getAttribute('href'), '/collection/123');
       assert.equal(document.querySelector('[aria-label="View details for Future Film"]').getAttribute('href'), '/coming-soon/future-film');
       assert.match(movie.textContent, /120 mins/);
+      for (const title of ['Future Film', 'Zero Runtime', 'Null Runtime']) {
+        assert.doesNotMatch(document.querySelector(`[aria-label="View details for ${title}"]`).textContent, /mins/);
+      }
       assert.match(collection.textContent, /A description/);
       assert.equal(movie.querySelector('img').getAttribute('loading'), 'lazy');
       assert.equal(collection.querySelector('img').getAttribute('loading'), 'lazy');

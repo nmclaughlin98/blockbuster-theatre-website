@@ -107,6 +107,7 @@
     .posterCardContainer:hover .overlay::before {
         opacity: 0;
     }
+
     .posterCardContainer:hover .overlay::after {
         opacity: 1;
     }
@@ -133,7 +134,7 @@
     font-weight: 700;
     color: #fff;
     line-height: 1.2;
-    margin-bottom: 5px;
+    padding: 5px 0;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;

@@ -20,19 +20,19 @@ export function MovieCard({ movie, comingSoon = false, loading }) {
             to={`${comingSoon ? '/coming-soon' : '/movie'}/${encodeURIComponent(movieSlug(movie))}`}
             label={`View details for ${movie.title}`}
         >
-                <img
-                    className={styles.poster}
-                    src={imageFailed ? fallbackPoster : posterSrc}
-                    srcSet={hasValidPoster ? getPosterSrcSet(movie.poster, isSlowConnection) : undefined}
-                    sizes="(max-width: 480px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    alt={movie.title}
-                    loading={loading}
-                    onError={() => setImageFailed(true)}
-                />
-                <div className={styles.overlay}>
-                    <div className={styles.overlayText}>{movie.title}</div>
-                    <div className={styles.runtime}>{movie.runtime || 0} mins</div>
-                </div>
+            <img
+                className={styles.poster}
+                src={imageFailed ? fallbackPoster : posterSrc}
+                srcSet={hasValidPoster ? getPosterSrcSet(movie.poster, isSlowConnection) : undefined}
+                sizes="(max-width: 480px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                alt={movie.title}
+                loading={loading}
+                onError={() => setImageFailed(true)}
+            />
+            <div className={styles.overlay}>
+                <div className={styles.overlayText}>{movie.title}</div>
+                {movie.runtime ? <div className={styles.runtime}>{movie.runtime} mins</div> : <br />}
+            </div>
         </PosterCard>
     );
 }
