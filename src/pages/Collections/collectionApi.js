@@ -7,10 +7,12 @@ export async function getCollections(signal) {
   try {
     data = await response.json();
   } catch {
+    console.error('Failed to parse JSON response from collections service.');
     throw new Error('The collections service returned an invalid response.');
   }
 
   if (!response.ok) {
+    console.error(data?.message || `Collections request failed (${response.status}).`);
     throw new Error(data?.message || `Collections request failed (${response.status}).`);
   }
 
@@ -25,7 +27,7 @@ export async function getCollections(signal) {
       && typeof collection.name === 'string'
       && typeof collection.description === 'string'
       && typeof collection.posterUrl === 'string'
-      && typeof collection.backdropUrl === 'string'
+      && typeof collection.heroImageUrl === 'string'
       && Number.isInteger(collection.movieCount)
       && collection.movieCount >= 0
       && (
@@ -37,6 +39,7 @@ export async function getCollections(signal) {
       )
     ))
   ) {
+    console.error('Invalid collection list received from collections service.');
     throw new Error('The collections service returned an invalid collection list.');
   }
 
@@ -57,10 +60,12 @@ export async function getCollection(collectionId, signal) {
   try {
     data = await response.json();
   } catch {
+    console.error('Failed to parse JSON response from collections service.');
     throw new Error('The collections service returned an invalid response.');
   }
 
   if (!response.ok) {
+    console.error(data?.message || `Collection request failed (${response.status}).`);
     throw new Error(data?.message || `Collection request failed (${response.status}).`);
   }
 
@@ -73,7 +78,7 @@ export async function getCollection(collectionId, signal) {
     || typeof collection.name !== 'string'
     || typeof collection.description !== 'string'
     || typeof collection.posterUrl !== 'string'
-    || typeof collection.backdropUrl !== 'string'
+    || typeof collection.heroImageUrl !== 'string'
     || (collection.isActive !== undefined && typeof collection.isActive !== 'boolean')
     || !Array.isArray(collection.movieIds)
     || !collection.movieIds.every((id) => typeof id === 'string' && /^\d+$/.test(id))
@@ -86,6 +91,7 @@ export async function getCollection(collectionId, signal) {
       && typeof movie.title === 'string'
     ))
   ) {
+    console.error('Invalid collection data received from collections service.');
     throw new Error('The collections service returned invalid collection data.');
   }
 
