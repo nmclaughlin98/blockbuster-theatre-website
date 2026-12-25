@@ -409,7 +409,7 @@ export async function getFilmSelections(signal, date) {
   ));
 }
 
-export async function getMovies(signal, date) {
+export async function getMovies(signal) {
   const movies = [];
   const seenTokens = new Set();
   let nextToken = null;
@@ -417,7 +417,6 @@ export async function getMovies(signal, date) {
   do {
     const query = new URLSearchParams();
     if (nextToken) query.set('nextToken', nextToken);
-    if (date) query.set('date', date);
     const suffix = query.size ? `?${query.toString()}` : '';
     const data = await requestJson(`/movies${suffix}`, { signal });
     if (!Array.isArray(data.movies)) {
@@ -440,84 +439,30 @@ export async function getMovies(signal, date) {
 }
 
 export async function getMoviesForDate(date, signal) {
-  const weekday = getWeekdayForDate(date);
-  const movies = await getMovies(signal);
-  const candidates = movies.filter((movie) => (
-    movie?.visible !== false
-    && movie?.isComingSoon !== true
-    && movie?.movieId != null
-    && (
-      (Array.isArray(movie.showtimes?.[weekday]) && movie.showtimes[weekday].length > 0)
-      || getShowtimesForDate(movie.showtimes, date).length > 0
-    )
-  ));
-
-  const scheduledMovies = new Array(candidates.length);
-  let nextCandidateIndex = 0;
-  const loadNextCandidate = async () => {
-    while (nextCandidateIndex < candidates.length) {
-      const index = nextCandidateIndex;
-      nextCandidateIndex += 1;
-      const movie = candidates[index];
-      const details = await getMovieDetail(movie.movieId, signal, date);
-      scheduledMovies[index] = {
-        ...movie,
-        showtimes: { [date]: getShowtimesForDate(details.showtimes, date) },
-      };
-    }
-  };
-  const workerCount = Math.min(4, candidates.length);
-  await Promise.all(Array.from({ length: workerCount }, () => loadNextCandidate()));
-
-  return scheduledMovies;
+  return getMoviesForDates([date], signal);
 }
 
 export async function getMoviesForDates(dates, signal) {
   if (!Array.isArray(dates)) {
     throw new Error('Choose valid screening dates.');
   }
-  const screeningDates = [...new Set(dates)].map((date) => ({
-    date,
-    weekday: getWeekdayForDate(date),
-  }));
+  const screeningDates = [...new Set(dates)];
+  screeningDates.forEach(getWeekdayForDate);
   if (!screeningDates.length) return [];
 
   const movies = await getMovies(signal);
-  const requests = screeningDates.flatMap(({ date, weekday }) => movies
-    .filter((movie) => (
-      movie?.visible !== false
-      && movie?.isComingSoon !== true
-      && movie?.movieId != null
-      && (
-        (Array.isArray(movie.showtimes?.[weekday]) && movie.showtimes[weekday].length > 0)
-        || getShowtimesForDate(movie.showtimes, date).length > 0
-      )
-    ))
-    .map((movie) => ({ movie, date })));
-
-  const scheduledMovies = new Map();
-  let nextRequestIndex = 0;
-  const loadNextRequest = async () => {
-    while (nextRequestIndex < requests.length) {
-      const { movie, date } = requests[nextRequestIndex];
-      nextRequestIndex += 1;
-      const details = await getMovieDetail(movie.movieId, signal, date);
-      const showtimes = getShowtimesForDate(details.showtimes, date);
-      if (!showtimes.length) continue;
-
-      const key = String(movie.movieId);
-      const scheduledMovie = scheduledMovies.get(key);
-      if (scheduledMovie) {
-        scheduledMovie.showtimes[date] = showtimes;
-      } else {
-        scheduledMovies.set(key, { ...movie, showtimes: { [date]: showtimes } });
+  return movies.flatMap((movie) => {
+    if (movie?.visible === false || movie?.isComingSoon === true || movie?.movieId == null) return [];
+    const showtimes = {};
+    for (const date of screeningDates) {
+      const slots = getShowtimesForDate(movie.showtimes, date);
+      if (slots.length) {
+        const day = getWeekdayForDate(date);
+        showtimes[day] = [...(showtimes[day] || []), ...slots];
       }
     }
-  };
-  const workerCount = Math.min(4, requests.length);
-  await Promise.all(Array.from({ length: workerCount }, () => loadNextRequest()));
-
-  return [...scheduledMovies.values()];
+    return Object.keys(showtimes).length ? [{ ...movie, showtimes }] : [];
+  });
 }
 
 export async function getBookingSelections(signal, date) {
@@ -527,7 +472,7 @@ export async function getBookingSelections(signal, date) {
     if (signal?.aborted) throw selectionError;
 
     try {
-      const movies = await getMovies(signal, date);
+      const movies = await getMovies(signal);
       const selections = movies
         .filter((movie) => movie.visible !== false && movie.isComingSoon !== true && movie.movieId != null)
         .map((movie) => ({
@@ -566,6 +511,13 @@ export async function getSelectionDateAvailability(
   onShowtimesReady,
   onShowtimeAvailabilityReady,
 ) {
+  let offerHasOverrides = false;
+  if (selection.type === 'offer') {
+    const selections = await getFilmSelections(signal);
+    const offer = selections.find((item) => selectionKey(item) === selectionKey(selection));
+    if (!offer) throw new Error('The selected offer is no longer available.');
+    offerHasOverrides = hasOfferShowtimeOverrides(offer);
+  }
   const schedules = new Array(dates.length);
   let nextDateIndex = 0;
   const loadDateSchedule = async () => {
@@ -581,6 +533,10 @@ export async function getSelectionDateAvailability(
           schedules[index] = [];
           continue;
         }
+      }
+      if (offerHasOverrides) {
+        schedules[index] = getShowtimesForDate(dateSelection.overrideShowtimes, date);
+        continue;
       }
       const movieId = getMovieDetailIdForSelection(dateSelection);
       const movieDetail = movieId == null ? null : await getMovieDetail(movieId, signal, date);
@@ -636,10 +592,11 @@ export async function getSelectionDateAvailability(
   return availability;
 }
 
-export async function getTicketPricing(selection, day, time, signal) {
+export async function getTicketPricing(selection, date, time, signal) {
   const query = new URLSearchParams();
   query.set(selection.type === 'offer' ? 'offerId' : 'movieId', selectionApiId(selection));
-  query.set('day', day);
+  query.set('date', date);
+  query.set('day', getWeekdayForDate(date));
   query.set('time', time);
 
   const data = await requestJson(`/ticket-pricing?${query.toString()}`, { signal });
@@ -651,14 +608,15 @@ export async function getTicketPricing(selection, day, time, signal) {
   return { ...data, ticketTiers };
 }
 
-export function createCheckoutPayload(selection, day, time, tickets) {
+export function createCheckoutPayload(selection, date, showtime, tickets) {
   const selectedTickets = Object.entries(tickets)
     .filter(([, quantity]) => quantity > 0)
     .map(([tierId, quantity]) => ({ tierId, quantity }));
 
   return {
     [selection.type === 'offer' ? 'offerId' : 'movieId']: selectionApiId(selection),
-    showtime: { day, time },
+    date,
+    showtime: { day: getWeekdayForDate(date), time: showtime.time, screen: showtime.screen },
     tickets: selectedTickets,
   };
 }

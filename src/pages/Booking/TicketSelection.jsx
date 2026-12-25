@@ -202,6 +202,7 @@ export function TicketSelection({
     ? showtimes?.find((slot) => slot.showtimeId === selectedScreening.showtimeId) || null
     : null;
   const time = selectedShowtime?.time || '';
+  const screen = selectedShowtime?.screen || '';
   const totalTickets = Object.values(tickets).reduce((total, count) => total + count, 0);
   const pricingRequestKey = selectedSelection && time
     ? `${selectionKey(selectedSelection)}|${date}|${day}|${time}`
@@ -212,7 +213,7 @@ export function TicketSelection({
   ));
   const pricingError = pricingState.requestKey === pricingRequestKey ? pricingState.error : null;
   const checkoutRequestKey = pricing && selectedSelection && totalTickets > 0
-    ? JSON.stringify([selectionKey(selectedSelection), day, time, tickets])
+    ? JSON.stringify([selectionKey(selectedSelection), date, time, screen, tickets])
     : '';
   const validation = validationState.requestKey === checkoutRequestKey && checkoutRequestKey
     ? validationState
@@ -375,7 +376,7 @@ export function TicketSelection({
 
     const controller = new AbortController();
     const requestKey = pricingRequestKey;
-    getTicketPricing(selection, day, time, controller.signal)
+    getTicketPricing(selection, date, time, controller.signal)
       .then((nextPricing) => {
         if (controller.signal.aborted) return;
         setPricingState({ requestKey, pricing: nextPricing, loading: false, error: null });
@@ -392,7 +393,7 @@ export function TicketSelection({
         }
       });
     return () => controller.abort();
-  }, [pricingRequestKey, day, time]);
+  }, [pricingRequestKey, date, time]);
 
   useEffect(() => {
     const selection = selectedSelectionRef.current;
@@ -400,7 +401,7 @@ export function TicketSelection({
 
     const controller = new AbortController();
     const requestKey = checkoutRequestKey;
-    const payload = createCheckoutPayload(selection, day, time, tickets);
+    const payload = createCheckoutPayload(selection, date, { time, screen }, tickets);
     validateCheckout(payload, controller.signal)
       .then((quote) => {
         if (!controller.signal.aborted) {
@@ -413,7 +414,7 @@ export function TicketSelection({
         }
       });
     return () => controller.abort();
-  }, [checkoutRequestKey, pricing, day, time, tickets]);
+  }, [checkoutRequestKey, pricing, date, time, screen, tickets]);
 
   function changeSelection(value) {
     const cachedAvailability = calendarAvailabilityCacheRef.current.get(value);

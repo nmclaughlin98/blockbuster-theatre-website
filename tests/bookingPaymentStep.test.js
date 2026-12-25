@@ -14,8 +14,8 @@ test('formats the screening date and sorts selected seats on review', async () =
   });
 
   try {
-    const { ReviewBooking } = await vite.ssrLoadModule(
-      '/src/pages/booking/ReviewBooking.jsx',
+    const { PaymentStep } = await vite.ssrLoadModule(
+      '/src/pages/Booking/PaymentStep.jsx',
     );
     const { ConfigProvider } = await vite.ssrLoadModule('/src/context/ConfigContext.jsx');
     const markup = renderToStaticMarkup(createElement(

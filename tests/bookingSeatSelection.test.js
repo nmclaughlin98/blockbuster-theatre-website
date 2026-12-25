@@ -550,7 +550,7 @@ test('preserves selected seats while loading and reports the selection count', a
   });
 
   try {
-    const { SeatSelection } = await vite.ssrLoadModule('/src/pages/booking/SeatSelection.jsx');
+    const { SeatSelection } = await vite.ssrLoadModule('/src/pages/Booking/SeatSelection.jsx');
     const renderSeatSelection = (initialData) => renderToStaticMarkup(createElement(SeatSelection, {
       initialData,
       onBack: () => { },

@@ -13,7 +13,7 @@ import {
     getMoviesForDates,
     getUpcomingScreeningDates,
     getWeekdayForDate,
-    isShowtimeIdForDate,
+    getShowtimesForDate,
 } from '../../api/booking-api';
 import { createBookingHref } from '../shared/showtimeNavigation';
 import { retrieveMovies } from '../../utils/retrieve-movies';
@@ -33,24 +33,10 @@ function getMovieGenre(movie) {
     return movie.genre || 'General';
 }
 
-function getShowtimes(movie, day) {
-    const schedule = movie.showtimes;
-    if (!schedule || typeof schedule !== 'object') return [];
-    const slots = Array.isArray(schedule)
-        ? schedule
-        : Object.values(schedule).filter(Array.isArray).flat();
-
-    return slots.filter((slot) => (
-        isShowtimeIdForDate(slot?.showtimeId, slot?.date)
-        && getWeekdayForDate(slot.date) === day
-    ));
-}
-
-function getWeekCommencing() {
-    const monday = new Date();
-    monday.setHours(0, 0, 0, 0);
-    monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
-    return monday.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+function formatScheduleStart(date) {
+    return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
+        day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC',
+    });
 }
 
 function TimetableControls({ days, day, search, onDayChange, onSearch, onDownload, downloadMessage, downloadError, disabled, downloading }) {
@@ -111,10 +97,10 @@ function TimetableControls({ days, day, search, onDayChange, onSearch, onDownloa
     );
 }
 
-function TimetableMovie({ movie, day }) {
+function TimetableMovie({ movie, date }) {
     const { config } = useConfig();
     const { bookingEnabled } = config.features;
-    const times = getShowtimes(movie, day).slice(0, maxShowtimeButtons);
+    const times = getShowtimesForDate(movie.showtimes, date).slice(0, maxShowtimeButtons);
     if (!times.length) return null;
 
     function handleDisabledBooking() {
@@ -165,7 +151,7 @@ export function Timetable() {
     }, []);
 
     const screeningDates = useMemo(() => getUpcomingScreeningDates(), []);
-    const days = screeningDates.slice(0, -1).map(getWeekdayForDate);
+    const days = screeningDates.map(getWeekdayForDate);
     const [day, setDay] = useState(days[0]);
     const screeningDate = screeningDates.find((date) => getWeekdayForDate(date) === day);
     const { movies, loading, error } = retrieveMovies(screeningDate);
@@ -178,10 +164,10 @@ export function Timetable() {
             movie.visible !== false
             && movie.isComingSoon !== true
             && getMovieTitle(movie).toLowerCase().includes(search.trim().toLowerCase())
-            && getShowtimes(movie, day).length > 0
+            && getShowtimesForDate(movie.showtimes, screeningDate).length > 0
         ))
         .sort((a, b) => getMovieTitle(a).localeCompare(getMovieTitle(b), undefined, { sensitivity: 'base' }));
-    const weekCommencing = getWeekCommencing();
+    const weekCommencing = formatScheduleStart(screeningDates[0]);
 
     if (loading) {
         return (
@@ -226,7 +212,7 @@ export function Timetable() {
                 <CenteredHeadingBlock
                     className="timetable-banner"
                     title="Weekly Movie Timetable"
-                    description={`Schedule for Week Commencing ${weekCommencing}`}
+                    description={`Schedule from ${weekCommencing}`}
                     descriptionId="weekCommencingLabel"
                 />
                 <TimetableControls
@@ -251,7 +237,7 @@ export function Timetable() {
                     {error
                         ? <p>Movie timetable is temporarily unavailable.</p>
                         : filteredMovies.length
-                            ? filteredMovies.map((movie) => <TimetableMovie movie={movie} day={day}
+                            ? filteredMovies.map((movie) => <TimetableMovie movie={movie} date={screeningDate}
                                 key={movieId(movie)} />)
                             : <p>No movies available for this search and day.</p>}
                 </div>
