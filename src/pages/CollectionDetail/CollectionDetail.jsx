@@ -45,11 +45,11 @@ export function CollectionDetail() {
             <CollectionArtwork
               collection={collection}
               className="collection-detail-image"
-              alt={`${collection.name} collection artwork`}
+              alt={`${collection.collectionName} collection artwork`}
             />
             <div className="collection-hero-content">
               <p className="collection-eyebrow">Film Collection</p>
-              <h1 id="collection-title">{collection.name}</h1>
+              <h1 id="collection-title">{collection.collectionName}</h1>
               {collection.description && <p>{collection.description}</p>}
             </div>
           </section>

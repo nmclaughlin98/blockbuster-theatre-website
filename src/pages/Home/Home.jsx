@@ -8,7 +8,7 @@ import { MovieSection } from './MovieSection';
 import { Offers } from './Offers';
 import { useAdditionalCollections } from '../Collections/useAdditionalCollections';
 
-const ADDITIONAL_COLLECTION_IDS = ['8706566', '8706524'];
+const ADDITIONAL_COLLECTION_IDS = ['8706567'];
 
 export function Home() {
   useEffect(() => {
@@ -49,7 +49,7 @@ export function Home() {
           collection.isActive !== false && movies.length > 0 && (
             <MovieSection
               key={collectionId}
-              title={collection.name}
+              title={collection.collectionName}
               movies={movies}
               viewAllHref={`/collection/${encodeURIComponent(collectionId)}`}
               viewAllLabel="View Collection"
