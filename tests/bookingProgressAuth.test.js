@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
-test('keeps four progress segments on early booking steps for signed-in customers', async () => {
+test('keeps four progress segments on early booking steps for all customers', async () => {
   const vite = await createServer({
     configFile: fileURLToPath(new URL('../vite.config.js', import.meta.url)),
     server: { middlewareMode: true },
@@ -40,9 +40,9 @@ test('keeps four progress segments on early booking steps for signed-in customer
       onToast: () => {},
     }));
 
-    assert.equal(countSegments(ticketMarkup(false)), 5);
+    assert.equal(countSegments(ticketMarkup(false)), 4);
     assert.equal(countSegments(ticketMarkup(true)), 4);
-    assert.equal(countSegments(seatMarkup(false)), 5);
+    assert.equal(countSegments(seatMarkup(false)), 4);
     assert.equal(countSegments(seatMarkup(true)), 4);
   } finally {
     await vite.close();
