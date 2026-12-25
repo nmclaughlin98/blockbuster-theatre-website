@@ -1,10 +1,5 @@
 import { MOVIES_API_URL } from '../../config.js';
 
-function throwLoggedError(message, logMessage = message) {
-  console.error(logMessage);
-  throw new Error(message);
-}
-
 export async function getCollections(signal) {
   const response = await fetch(`${MOVIES_API_URL}/collections`, { signal });
   let data;
@@ -12,14 +7,13 @@ export async function getCollections(signal) {
   try {
     data = await response.json();
   } catch {
-    throwLoggedError('The collections service returned an invalid response.');
+    console.error('Failed to parse JSON response from collections service.');
+    throw new Error('The collections service returned an invalid response.');
   }
 
   if (!response.ok) {
-    throwLoggedError(
-      data?.message || `Collections request failed (${response.status}).`,
-      `Collections request failed (${response.status}).`,
-    );
+    console.error(data?.message || `Collections request failed (${response.status}).`);
+    throw new Error(data?.message || `Collections request failed (${response.status}).`);
   }
 
   if (
@@ -45,7 +39,8 @@ export async function getCollections(signal) {
       )
     ))
   ) {
-    throwLoggedError('The collections service returned an invalid collection list.');
+    console.error('Invalid collection list received from collections service.');
+    throw new Error('The collections service returned an invalid collection list.');
   }
 
   return data.collections;
@@ -53,7 +48,7 @@ export async function getCollections(signal) {
 
 export async function getCollection(collectionId, signal) {
   if (!/^\d+$/.test(collectionId)) {
-    throwLoggedError('A numeric collection ID is required.');
+    throw new Error('A numeric collection ID is required.');
   }
 
   const response = await fetch(
@@ -65,14 +60,13 @@ export async function getCollection(collectionId, signal) {
   try {
     data = await response.json();
   } catch {
-    throwLoggedError('The collections service returned an invalid response.');
+    console.error('Failed to parse JSON response from collections service.');
+    throw new Error('The collections service returned an invalid response.');
   }
 
   if (!response.ok) {
-    throwLoggedError(
-      data?.message || `Collection request failed (${response.status}).`,
-      `Collection request failed (${response.status}).`,
-    );
+    console.error(data?.message || `Collection request failed (${response.status}).`);
+    throw new Error(data?.message || `Collection request failed (${response.status}).`);
   }
 
   const collection = data?.collection;
@@ -97,7 +91,8 @@ export async function getCollection(collectionId, signal) {
       && typeof movie.title === 'string'
     ))
   ) {
-    throwLoggedError('The collections service returned invalid collection data.');
+    console.error('Invalid collection data received from collections service.');
+    throw new Error('The collections service returned invalid collection data.');
   }
 
   return { collection, movies: data.movies };
