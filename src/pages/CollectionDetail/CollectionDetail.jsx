@@ -55,8 +55,8 @@ export function CollectionDetail() {
                 {collection.collectionName}
               </Heading>
               {collection.description && <p>{collection.description}</p>}
-            </div>
-          </section>
+            </div >
+          </section >
           <section className="collection-movies">
             <div className="collection-content">
               <HeroButton
@@ -83,7 +83,8 @@ export function CollectionDetail() {
             </div>
           </section>
         </>
-      )}
-    </Layout>
+      )
+      }
+    </Layout >
   );
 }

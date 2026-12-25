@@ -8,7 +8,7 @@ import { MovieSection } from './MovieSection';
 import { Offers } from './Offers';
 import { useAdditionalCollections } from '../Collections/useAdditionalCollections';
 
-const ADDITIONAL_COLLECTION_IDS = ['8706566', '8706524'];
+const ADDITIONAL_COLLECTION_IDS = ['8706567'];
 
 export function Home() {
   useEffect(() => {
