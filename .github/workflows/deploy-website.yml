@@ -103,7 +103,7 @@ jobs:
           VITE_CONFIG_URL: ${{ vars.VITE_CONFIG_URL }}
 
       - name: Upload dist artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist-${{ needs.resolve-env.outputs.target_env }}
           path: ./dist
@@ -123,7 +123,7 @@ jobs:
           sparse-checkout: wrangler.jsonc
 
       - name: Download dist artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: dist-${{ needs.resolve-env.outputs.target_env }}
           path: ./dist

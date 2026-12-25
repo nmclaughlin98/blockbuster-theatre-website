@@ -1,4 +1,4 @@
-export function CollectionArtwork({ collection, className, alt }) {
+export function CollectionArtwork({ collection, className, alt, loading }) {
   const imageUrl = collection.heroImageUrl || collection.posterUrl;
   if (!imageUrl) return null;
 
@@ -15,5 +15,5 @@ export function CollectionArtwork({ collection, className, alt }) {
     }
   }
 
-  return <img className={className} src={imageUrl} alt={alt} onError={handleError} />;
+  return <img className={className} src={imageUrl} alt={alt} loading={loading} onError={handleError} />;
 }

@@ -134,7 +134,7 @@ export default function App() {
 
   return (
     <>
-      <div className="app-shell" key={`${location.pathname}${location.search}`}>
+      <div className="app-shell" key={location.pathname === '/now-showing' ? location.pathname : `${location.pathname}${location.search}`}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/movie/:slug" element={<MovieDetail />} />

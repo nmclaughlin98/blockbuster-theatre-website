@@ -2,6 +2,7 @@ import styles from './Collections.module.css';
 import { CollectionCard } from './CollectionCard';
 import { CollectionsSkeleton } from './CollectionsSkeleton';
 import { HeroButton } from '../../components';
+import { PosterGrid } from '../../components/MoviePoster/PosterGrid';
 
 export function CollectionsView({ collections, loading, error, onRetry }) {
   const activeCollections = collections.filter((collection) => collection.isActive !== false);
@@ -23,11 +24,11 @@ export function CollectionsView({ collections, loading, error, onRetry }) {
 
   return (
     <div className={styles.root}>
-      <div className="collection-card-grid">
+      <PosterGrid>
         {activeCollections.map((collection) => (
           <CollectionCard collection={collection} key={collection.collectionId} />
         ))}
-      </div>
+      </PosterGrid>
     </div>
   );
 }

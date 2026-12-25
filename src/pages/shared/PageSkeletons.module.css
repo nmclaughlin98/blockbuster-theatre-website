@@ -72,14 +72,6 @@
     height: 0.8rem;
 }
 
-.collectionGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(8.125rem, 38vw, 12.5rem)), 1fr));
-    gap: clamp(0.8rem, 1.5vw, 0.9rem);
-    width: 100%;
-    margin: 0 auto;
-}
-
 .poster {
     aspect-ratio: 2 / 3;
     border-radius: var(--radius-md);

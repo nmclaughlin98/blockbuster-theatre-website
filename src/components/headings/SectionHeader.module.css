@@ -2,7 +2,7 @@
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 32px;
+    margin-bottom: 1.2rem;
     padding-bottom: 20px;
     border-bottom: 1px solid var(--border-subtle);
     flex-wrap: wrap;

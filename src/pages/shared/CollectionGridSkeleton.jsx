@@ -1,9 +1,10 @@
 import { SkeletonBlock } from '../../components/SkeletonBlock/SkeletonBlock';
+import { PosterGrid } from '../../components/MoviePoster/PosterGrid';
 import styles from './PageSkeletons.module.css';
 
 export function CollectionGridSkeleton({ count = 7 }) {
   return (
-    <div className={styles.collectionGrid} aria-hidden="true">
+    <PosterGrid>
       {Array.from({ length: count }, (_, index) => (
         <article className={styles.collectionCard} key={index}>
           <SkeletonBlock className={styles.collectionArtwork} />
@@ -14,6 +15,6 @@ export function CollectionGridSkeleton({ count = 7 }) {
           </div>
         </article>
       ))}
-    </div>
+    </PosterGrid>
   );
 }
