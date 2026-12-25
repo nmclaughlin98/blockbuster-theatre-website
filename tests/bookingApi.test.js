@@ -29,7 +29,7 @@ import {
   selectionKey,
   sortSeatIds,
   validateCheckout,
-} from '../src/pages/shared/bookingApi.js';
+} from '../src/api/booking-api.js';
 
 const movie = {
   type: 'movie',
@@ -129,7 +129,7 @@ test('keeps booking movies available from the catalog when film selections are u
     assert.equal(requestedUrls[0].pathname, '/film-selections');
     assert.equal(requestedUrls[0].searchParams.get('date'), '2026-11-01');
     assert.equal(requestedUrls[1].pathname, '/movies');
-    assert.equal(requestedUrls[1].searchParams.get('date'), '2026-11-01');
+    assert.equal(requestedUrls[1].searchParams.has('date'), false);
     assert.deepEqual(result.selections, [{
       type: 'movie',
       id: '42',
@@ -167,22 +167,22 @@ test('follows movie catalogue pagination tokens', async () => {
   }
 });
 
-test('loads the movie catalogue for the selected calendar date', async () => {
+test('does not send an unsupported date filter to the movie catalogue', async () => {
   let requestedUrl;
   const restoreFetch = mockFetch(async (url) => {
     requestedUrl = new URL(url);
     return new Response(JSON.stringify({ movies: [] }));
   });
   try {
-    await getMovies(undefined, '2026-11-01');
+    await getMovies();
     assert.equal(requestedUrl.pathname, '/movies');
-    assert.equal(requestedUrl.searchParams.get('date'), '2026-11-01');
+    assert.equal(requestedUrl.searchParams.has('date'), false);
   } finally {
     restoreFetch();
   }
 });
 
-test('loads date-specific showtime IDs for movies shown in the selected timetable weekday', async () => {
+test('selects exact dates from registry-backed movie summaries', async () => {
   const requestedUrls = [];
   const date = '2026-10-26';
   const showtime = {
@@ -199,20 +199,22 @@ test('loads date-specific showtime IDs for movies shown in the selected timetabl
         movies: [{
           movieId: 'movie-42',
           title: 'Example Film',
-          showtimes: { Monday: [{ time: '19:30', screen: '2' }] },
+          showtimes: { Monday: [showtime, {
+            date: '2026-11-02', showtimeId: '559924_2026-11-02_1930', time: '19:30', screen: '2',
+          }] },
         }],
       }));
     }
-    return new Response(JSON.stringify({ showtimes: { Monday: [showtime] } }));
+    throw new Error(`Unexpected request: ${requestedUrl}`);
   });
 
   try {
     const movies = await getMoviesForDate(date);
     assert.equal(movies.length, 1);
-    assert.equal(requestedUrls.length, 2);
-    assert.equal(requestedUrls[1].pathname, '/movies/movie-42');
-    assert.equal(requestedUrls[1].searchParams.get('date'), date);
-    assert.deepEqual(movies[0].showtimes, { [date]: [showtime] });
+    assert.equal(requestedUrls.length, 1);
+    assert.equal(requestedUrls[0].searchParams.has('date'), false);
+    assert.deepEqual(movies[0].showtimes, { Monday: [showtime] });
+    assert.deepEqual(await getMoviesForDate('2026-11-09'), []);
   } finally {
     restoreFetch();
   }
@@ -243,32 +245,37 @@ test('loads and combines showtimes for every requested timetable date', async ()
         movies: [{
           movieId: 'movie-42',
           title: 'Example Film',
-          showtimes: {
-            Monday: [{ time: '19:30', screen: '2' }],
-            Tuesday: [{ time: '20:15', screen: '3' }],
-          },
+          showtimes: { Monday: [showtimesByDate['2026-10-26']], Tuesday: [showtimesByDate['2026-10-27']] },
         }],
       }));
     }
-    const date = requestedUrl.searchParams.get('date');
-    return new Response(JSON.stringify({ showtimes: { [date]: [showtimesByDate[date]] } }));
+    throw new Error(`Unexpected request: ${requestedUrl}`);
   });
 
   try {
     const movies = await getMoviesForDates(dates);
     assert.equal(requestedUrls.filter((url) => url.pathname === '/movies').length, 1);
-    assert.deepEqual(
-      requestedUrls
-        .filter((url) => url.pathname === '/movies/movie-42')
-        .map((url) => url.searchParams.get('date'))
-        .sort(),
-      dates,
-    );
+    assert.equal(requestedUrls.length, 1);
     assert.equal(movies.length, 1);
     assert.deepEqual(movies[0].showtimes, {
-      '2026-10-26': [showtimesByDate['2026-10-26']],
-      '2026-10-27': [showtimesByDate['2026-10-27']],
+      Monday: [showtimesByDate['2026-10-26']],
+      Tuesday: [showtimesByDate['2026-10-27']],
     });
+  } finally {
+    restoreFetch();
+  }
+});
+
+test('preserves multiple requested dates that share a weekday', async () => {
+  const slots = ['2026-10-26', '2026-11-02', '2026-11-09'].map((date) => ({
+    date, showtimeId: `559924_${date}_1930`, time: '19:30', screen: '2',
+  }));
+  const restoreFetch = mockFetch(async () => new Response(JSON.stringify({
+    movies: [{ movieId: 42, title: 'Example Film', showtimes: { Monday: slots } }],
+  })));
+  try {
+    const [scheduledMovie] = await getMoviesForDates(['2026-10-26', '2026-11-02']);
+    assert.deepEqual(scheduledMovie.showtimes, { Monday: slots.slice(0, 2) });
   } finally {
     restoreFetch();
   }
@@ -775,16 +782,17 @@ test('loads date-specific showings and averages available seats for calendar dat
 test('loads offer showtimes for each calendar date before estimating availability', async () => {
   const dates = [{ isoDate: '2026-10-25' }, { isoDate: '2026-10-26' }];
   const requestedFilmSelectionDates = [];
+  let movieDetailRequests = 0;
   const restoreFetch = mockFetch(async (input) => {
     const url = new URL(input);
     if (url.pathname === '/film-selections') {
       const date = url.searchParams.get('date');
       requestedFilmSelectionDates.push(date);
-      const overrideShowtimes = date === '2026-10-25'
+      const overrideShowtimes = date === '2026-10-25' || !date
         ? {
-          [date]: [{
+          Sunday: [{
             showtimeId: '559924_2026-10-25_1215',
-            date,
+            date: '2026-10-25',
             time: '12:15',
             screen: '5',
           }],
@@ -795,8 +803,10 @@ test('loads offer showtimes for each calendar date before estimating availabilit
       }));
     }
     if (url.pathname === '/movies/movie-42') {
-      const date = url.searchParams.get('date');
-      return new Response(JSON.stringify({ showtimes: { [date]: [] } }));
+      movieDetailRequests += 1;
+      return new Response(JSON.stringify({ showtimes: { Monday: [{
+        date: '2026-10-26', showtimeId: '559924_2026-10-26_1215', time: '12:15', screen: '5',
+      }] } }));
     }
     if (url.pathname === '/api/v1/bookings/guest') {
       const date = url.searchParams.get('date');
@@ -811,10 +821,42 @@ test('loads offer showtimes for each calendar date before estimating availabilit
 
   try {
     const availability = await getSelectionDateAvailability(offer, dates);
-    assert.deepEqual(requestedFilmSelectionDates.sort(), ['2026-10-25', '2026-10-26']);
+    assert.deepEqual(requestedFilmSelectionDates.filter(Boolean).sort(), ['2026-10-25', '2026-10-26']);
+    assert.ok(requestedFilmSelectionDates.includes(null));
+    assert.equal(movieDetailRequests, 0);
     assert.deepEqual(availability, {
       '2026-10-25': { showtimesCount: 1, averageAvailableSeats: 71 },
       '2026-10-26': { showtimesCount: 0, averageAvailableSeats: null },
+    });
+
+  } finally {
+    restoreFetch();
+  }
+});
+
+test('uses the featured movie when an offer has no overrides on any day', async () => {
+  const date = '2026-10-26';
+  const restoreFetch = mockFetch(async (input) => {
+    const url = new URL(input);
+    if (url.pathname === '/film-selections') {
+      return new Response(JSON.stringify({ selections: [{ ...offer, overrideShowtimes: {} }] }));
+    }
+    if (url.pathname === '/movies/movie-42') {
+      assert.equal(url.searchParams.get('date'), date);
+      return new Response(JSON.stringify({ showtimes: { Monday: [{
+        date, showtimeId: '559924_2026-10-26_1215', time: '12:15', screen: '5',
+      }] } }));
+    }
+    if (url.pathname === '/api/v1/bookings/guest') {
+      return new Response(JSON.stringify({
+        showtimeId: url.searchParams.get('showtimeId'), date, bookedSeats: [],
+      }));
+    }
+    throw new Error(`Unexpected request: ${url}`);
+  });
+  try {
+    assert.deepEqual(await getSelectionDateAvailability(offer, [{ isoDate: date }]), {
+      [date]: { showtimesCount: 1, averageAvailableSeats: 71 },
     });
   } finally {
     restoreFetch();
@@ -898,11 +940,13 @@ test('requests pricing with exactly the selected type-specific ID and refreshes 
     }));
   });
   try {
-    await getTicketPricing(movie, 'Tuesday', '11:00');
-    await getTicketPricing(offer, 'Tuesday', '11:00');
-    await getTicketPricing(offer, 'Wednesday', '19:00');
+    await getTicketPricing(movie, '2026-10-27', '11:00');
+    await getTicketPricing(offer, '2026-10-27', '11:00');
+    await getTicketPricing(offer, '2026-10-28', '19:00');
 
     assert.equal(requestedUrls[0].searchParams.get('movieId'), 'movie-42');
+    assert.equal(requestedUrls[0].searchParams.get('date'), '2026-10-27');
+    assert.equal(requestedUrls[0].searchParams.get('day'), 'Tuesday');
     assert.equal(requestedUrls[0].searchParams.has('offerId'), false);
     assert.equal(requestedUrls[0].searchParams.has('screen'), false);
     assert.equal(requestedUrls[1].searchParams.get('offerId'), 'offer-42');
@@ -928,15 +972,16 @@ test('validates quantity changes without sending client prices and uses server t
     }));
   });
   try {
-    const oneTicket = createCheckoutPayload(movie, 'Tuesday', '11:00', { adult: 1 });
-    const twoTickets = createCheckoutPayload(movie, 'Tuesday', '11:00', { adult: 2 });
+    const oneTicket = createCheckoutPayload(movie, '2026-10-27', { time: '11:00', screen: '2' }, { adult: 1 });
+    const twoTickets = createCheckoutPayload(movie, '2026-10-27', { time: '11:00', screen: '2' }, { adult: 2 });
     const firstQuote = await validateCheckout(oneTicket);
     const secondQuote = await validateCheckout(twoTickets);
 
     assert.equal(requests[0].url.pathname, '/checkout/validate');
     assert.deepEqual(requests[0].payload, {
       movieId: 'movie-42',
-      showtime: { day: 'Tuesday', time: '11:00' },
+      date: '2026-10-27',
+      showtime: { day: 'Tuesday', time: '11:00', screen: '2' },
       tickets: [{ tierId: 'adult', quantity: 1 }],
     });
     assert.equal('price' in requests[0].payload.tickets[0], false);
@@ -944,10 +989,11 @@ test('validates quantity changes without sending client prices and uses server t
     assert.equal(secondQuote.total, 24);
     assert.equal(requests[1].payload.tickets[0].quantity, 2);
 
-    const offerPayload = createCheckoutPayload(offer, 'Tuesday', '11:00', { child: 2 });
+    const offerPayload = createCheckoutPayload(offer, '2026-10-27', { time: '11:00', screen: '2' }, { child: 2 });
     assert.deepEqual(offerPayload, {
       offerId: 'offer-42',
-      showtime: { day: 'Tuesday', time: '11:00' },
+      date: '2026-10-27',
+      showtime: { day: 'Tuesday', time: '11:00', screen: '2' },
       tickets: [{ tierId: 'child', quantity: 2 }],
     });
   } finally {
@@ -962,7 +1008,7 @@ test('surfaces the backend message when checkout validation fails', async () => 
   ));
   try {
     await assert.rejects(
-      validateCheckout(createCheckoutPayload(offer, 'Tuesday', '11:00', { child: 1 })),
+      validateCheckout(createCheckoutPayload(offer, '2026-10-27', { time: '11:00', screen: '2' }, { child: 1 })),
       { message: 'This offer is no longer available.' },
     );
   } finally {
@@ -1003,10 +1049,11 @@ test('stops if movie pagination repeats a continuation token', async () => {
 
 test('omits zero-quantity tiers from checkout payloads', () => {
   assert.deepEqual(
-    createCheckoutPayload(offer, 'Tuesday', '11:00', { child: 2, adult: 0 }),
+    createCheckoutPayload(offer, '2026-10-27', { time: '11:00', screen: '2' }, { child: 2, adult: 0 }),
     {
       offerId: 'offer-42',
-      showtime: { day: 'Tuesday', time: '11:00' },
+      date: '2026-10-27',
+      showtime: { day: 'Tuesday', time: '11:00', screen: '2' },
       tickets: [{ tierId: 'child', quantity: 2 }],
     },
   );

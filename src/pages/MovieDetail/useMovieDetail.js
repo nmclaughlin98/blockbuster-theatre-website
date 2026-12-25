@@ -34,29 +34,13 @@ export function useMovieDetail(identifier, dates = []) {
           return;
         }
 
-        const movieDates = dates.length ? dates : [undefined];
-        const results = await Promise.all(movieDates.map(async (date) => {
-          try {
-            return await getMovieDetail(id, controller.signal, date);
-          } catch (error) {
-            if (error.status === 404) return null;
-            throw error;
-          }
-        }));
-        const movie = results.find(Boolean);
-        if (!movie) {
-          setState({ movie: null, loading: false, error: null, requestKey });
-          return;
-        }
-
-        const showtimes = {};
-        movieDates.forEach((date, index) => {
-          if (!date) return;
+        const movie = await getMovieDetail(id, controller.signal);
+        const showtimes = dates.length ? {} : movie.showtimes;
+        dates.forEach((date) => {
+          const slots = getShowtimesForDate(movie.showtimes, date);
+          if (!slots.length) return;
           const weekday = getWeekdayForDate(date);
-          showtimes[weekday] = [
-            ...(showtimes[weekday] || []),
-            ...getShowtimesForDate(results[index]?.showtimes, date),
-          ];
+          showtimes[weekday] = [...(showtimes[weekday] || []), ...slots];
         });
         setState({ movie: { ...movie, showtimes }, loading: false, error: null, requestKey });
       } catch (error) {

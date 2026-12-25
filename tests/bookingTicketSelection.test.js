@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 import {
   getFirstAvailableDate,
   getSingleAvailableShowtime,
-} from '../src/pages/booking/bookingDates.js';
+} from '../src/utils/booking-showtrime-utils.js';
 
 test('finds the first available screening date', () => {
   const dates = [
@@ -50,7 +50,7 @@ test('keeps ticket selection visible with a subtle button loading state', async 
 
   try {
     const { TicketSelection } = await vite.ssrLoadModule(
-      '/src/pages/booking/TicketSelection.jsx',
+      '/src/pages/Booking/TicketSelection.jsx',
     );
     const { ConfigProvider } = await vite.ssrLoadModule('/src/context/ConfigContext.jsx');
     const selection = {
@@ -101,7 +101,7 @@ test('renders ticket card metadata and disables decrement at its minimum', async
 
   try {
     const { TicketTypeCard } = await vite.ssrLoadModule(
-      '/src/pages/booking/TicketTypeCard/TicketTypeCard.jsx',
+      '/src/pages/Booking/TicketTypeCard/TicketTypeCard.jsx',
     );
     const markup = renderToStaticMarkup(createElement(TicketTypeCard, {
       id: 'adult',
