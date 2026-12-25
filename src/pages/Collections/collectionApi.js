@@ -24,7 +24,7 @@ export async function getCollections(signal) {
       && !Array.isArray(collection)
       && typeof collection.collectionId === 'string'
       && /^\d+$/.test(collection.collectionId)
-      && typeof collection.name === 'string'
+      && typeof collection.collectionName === 'string'
       && typeof collection.description === 'string'
       && typeof collection.posterUrl === 'string'
       && typeof collection.heroImageUrl === 'string'
@@ -75,7 +75,7 @@ export async function getCollection(collectionId, signal) {
     || typeof collection !== 'object'
     || Array.isArray(collection)
     || collection.collectionId == null
-    || typeof collection.name !== 'string'
+    || typeof collection.collectionName !== 'string'
     || typeof collection.description !== 'string'
     || typeof collection.posterUrl !== 'string'
     || typeof collection.heroImageUrl !== 'string'
